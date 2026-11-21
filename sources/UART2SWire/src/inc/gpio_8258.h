@@ -104,7 +104,6 @@ typedef enum{
 	AS_CMP		= 12,
 	AS_ATS		= 13,
 
-#if 0
 	AS_PWM0 	= 20,
 	AS_PWM1		= 21,
 	AS_PWM2 	= 22,
@@ -117,10 +116,8 @@ typedef enum{
 	AS_PWM3_N	= 29,
 	AS_PWM4_N	= 30,
 	AS_PWM5_N	= 31,
-#else
     AS_PWM          = 40,
     AS_PWM_SECOND   = 41,   // only valid for PC1, PC4, PD5.  for other gpio, forbidden for others.
-#endif
 }GPIO_FuncTypeDef;
 
 #define GET_PWMID(gpio, func)     ((gpio==GPIO_PA0) ? 0 : (  \

@@ -1,55 +1,28 @@
 
 #pragma once
 
-/* Enable C linkage for C++ Compilers: */
-#if defined(__cplusplus)
-extern "C" {
-#endif
-
-#define	MCU_CORE_8266	1
-#define	MCU_CORE_8366	2
-#define MCU_CORE_8368	3
-#define	MCU_CORE_8267	4
-#define MCU_CORE_8263	5
-#define MCU_CORE_8261	6
-#define MCU_CORE_8269	7
-
-#define	CLOCK_TYPE_PLL	0
-#define	CLOCK_TYPE_OSC	1
-#define	CLOCK_TYPE_PAD	2
-#define	CLOCK_TYPE_ADC	3
-
-// reg_prod_id	REG_ADDR16(0x7e)
-enum {
-  MCU_PROD_ID_8266 = 0x5325,
-  MCU_PROD_ID_8267 = 0x5326,
-  MCU_PROD_ID_8269 = 0x5327,
-} MCU_PROD_ID;
-
-#define reg_mcu_id	REG_ADDR8(0x7e)
-enum {
-  MCU_PROD_ID__8266 = 0x25,
-  MCU_PROD_ID__8267 = 0x26,
-  MCU_PROD_ID__8269 = 0x27,
-} MCU_PROD__ID;
-
-/* Disable C linkage for C++ Compilers: */
-#if defined(__cplusplus)
-}
-#endif
-
 #include "app_config.h"
 #include "compiler.h"
 #include "types.h"
 #include "bit.h"
-#include "register_8267.h"
-#include "gpio_default_8267.h"
-#include "gpio.h"
-#include "utils.h"
-#include "analog.h"
-#include "irq_i.h"
+#include "register_8258.h"
+#include "gpio_8258.h"
+
+#define GPIO_RESET		GPIO_PD3
+/* GPIO_POWER:
+ * PA<5:7>, PB<0:3>: maximum=8mA (“DS”=1), minimum=4mA (“DS”=0)
+ * PB<4:7>: maximum=16mA (“DS”=1), minimum=12mA (“DS”=0)
+ * Other GPIOs (PA<0:4>, PC<0:7> and PD<0:7>): maximum=4mA (“DS”=1), minimum=2mA (“DS”=0)
+ */
+#define GPIO_POWER 		GPIO_PB4
+
+//-------- Options -------------//
+
+#define USE_SWIRE_SPI	1
+#define USE_IO_CRC		1
+
 #include "main.h"
-#if (USE_USB_CDC)
-#include "usb.h"
-#endif
+
+
+
 

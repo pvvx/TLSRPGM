@@ -14,6 +14,9 @@
  * notice must not be changed or removed and no warranty is either
  * expressed or implied by its publication or distribution.
  **********************************************************************/
+#include "common.h"
+#if USE_IO_CRC
+
 #include "compiler.h"
 #include "crc.h"
 
@@ -51,7 +54,6 @@
  * Returns:		The reflection of the original data.
  *
  *********************************************************************/
-_attribute_ram_code_
 static inline unsigned long reflect(unsigned long data, unsigned char nBits) {
 	unsigned long reflection = 0x00000000;
 	unsigned char bit;
@@ -86,7 +88,6 @@ static inline unsigned long reflect(unsigned long data, unsigned char nBits) {
  * Returns:		The CRC of the message.
  *
  *********************************************************************/
-_attribute_ram_code_
 crc crcSlow(unsigned char const message[], int nBytes) {
 	crc remainder = INITIAL_REMAINDER;
 	int byte;
@@ -207,3 +208,5 @@ crc crcFast(unsigned char const message[], int nBytes) {
 	return (REFLECT_REMAINDER(remainder) ^ FINAL_XOR_VALUE);
 
 } /* crcFast() */
+
+#endif // USE_IO_CRC

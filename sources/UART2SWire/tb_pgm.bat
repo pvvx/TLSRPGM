@@ -1,1 +1,1 @@
-python3 TlsrComProg.py -p COM6 -t500 -r 100 we 0 uart2swire.bin
+python3 TlsrComProg.py -p COM6 -t500 -r 100 we 0 bin\uart2swire.bin

@@ -12,6 +12,9 @@
 #include "crc.h"
 #include "main.h"
 #include "swire.h"
+#include "egpio.h"
+#include "swire_utils.h"
+#include "espi.h"
 
 /*
  * Calculator CRC-16/MODBUS: https://crccalc.com/
@@ -471,6 +474,7 @@ int main (void) {
 								else
 									utxb.pkt.head.count = swire_write_bytes(argv, urxb.pkt.data, rxlen);
 								break;
+#if 0
 							case CMD_SWIRE_AREAD: // analog register read (3.5 ms fifo read 256 bytes, 434 us - one byte no fifo)
 								tmp.uc[0] = (u8)argv;	//[0xb8] =  analog register address
 								if(rxlen == 0
@@ -533,34 +537,43 @@ int main (void) {
 									swire_write_bytes(0x00ba, &tmp.uc[3], 1); // end of access
 								}
 								break;
+#else
+							case CMD_SWIRE_AREAD: // Analog register read (3.5 ms fifo read 256 bytes, 434 us - one byte no fifo)
+								if(rxlen == 0 || urxb.pkt.rd.len > 256) {
+									utxb.pkt.head.err = ERR_LEN;
+								} else {
+									int ret = swire_read_ana((u8)argv, utxb.pkt.data, urxb.pkt.rd.len);
+									if(ret != ERR_NONE) {
+										utxb.pkt.head.err = (u8)ret;
+									} else {
+										utxb.pkt.head.count = urxb.pkt.rd.len;
+										utxb.len += utxb.pkt.head.count;
+									}
+								}
+								break;
+							case CMD_SWIRE_AWRITE: // Analog register write
+								if(rxlen == 0 || rxlen > 256) {
+									utxb.pkt.head.err = ERR_LEN;
+								} else {
+									int ret = swire_write_ana((u8)argv, urxb.pkt.data, rxlen);
+									if(ret != ERR_NONE) {
+										utxb.pkt.head.err = (u8)ret;
+									} else {
+										utxb.pkt.head.count = rxlen;
+										utxb.len += rxlen;
+									}
+								}
+								break;
+#endif
 							case CMD_FLASH_READ: // Flash read (1024 bytes - 267.134 ms)
 								if(rxlen == 0
 									|| urxb.pkt.rd.len > sizeof(utxb.pkt.data))
 									urxb.pkt.rd.len = sizeof(utxb.pkt.data);
-								//tmp.ud = 0x05; 			// reset mcu
-								//swire_write_bytes(0x0602, tmp.uc, 1); // [0x602]=0x05
-#if 0
-								_swire_fcmd_faddr(FLASH_READ_CMD, argv); 		// send flash read command + faddr
-								// spi read
-								tmp.ud = (FLD_MASTER_SPI_RD | FLD_MASTER_SPI_SDO) << 8;	// [0x0d]=0x0a set auto read mode
-								swire_write_bytes(0x000c, tmp.uc, 2); 	//[0x0c] = 0 launch first read, [0x0d]=x set auto read mode
-
-								rxlen = urxb.pkt.rd.len;
-								if(rxlen == 1)
-									utxb.pkt.head.count = swire_read_bytes(0x000c, utxb.pkt.data, rxlen);
-								else // swire fifo read
-									utxb.pkt.head.count = swire_fifo_read(0x000c, utxb.pkt.data, rxlen);
-								_swire_set_fcs_hi(); // flash chip select hi
-								if(utxb.pkt.head.count != rxlen)
-									utxb.pkt.head.err = ERR_READ;
-								utxb.len += utxb.pkt.head.count;
-#else
 								rxlen = urxb.pkt.rd.len;
 								utxb.pkt.head.count = read_flash(argv, utxb.pkt.data, rxlen);
 								if(utxb.pkt.head.count != rxlen)
 									utxb.pkt.head.err = ERR_READ;
 								utxb.len += utxb.pkt.head.count;
-#endif
 								break;
 							case CMD_FLASH_WRITE: // Flash write (max 256 bytes)
 								if(rxlen == 0
@@ -670,7 +683,7 @@ int main (void) {
 								else
 									utxb.pkt.head.count = crcFast(utxb.pkt.data, rxlen);
 								break;
-							case CMD_SDI_PRINT:
+							case CMD_SWS_PRINT:
 								if(rxlen > sizeof(urxb.pkt.data))
 									utxb.pkt.head.err = ERR_LEN;
 								else {
@@ -768,6 +781,58 @@ int main (void) {
 										break;
 								}
 								break;
+#if USE_SWIRE_SPI
+							case CMD_SPI_INIT:	//11 Ext.SPI Init
+								if(rxlen >= sizeof(urxb.pkt.espi)) {
+									int ret = espi_init(urxb.pkt.head.argv);
+									if(ret != ERR_NONE) {
+										utxb.pkt.head.err = (u8)ret;
+									}
+								} else {
+									utxb.pkt.head.err = ERR_LEN;
+								}
+								break;
+							case CMD_SPI_WRRD:	//12 Ext.SPI write-read (max 1024 bytes)
+								if(rxlen > DATA_BUFF_SIZE) {
+									utxb.pkt.head.err = ERR_LEN;
+								} else {
+									if(urxb.pkt.head.count > DATA_BUFF_SIZE)
+										urxb.pkt.head.count = DATA_BUFF_SIZE;
+									int ret = espi_wr_rd(urxb.pkt.data, rxlen,
+											utxb.pkt.data, urxb.pkt.head.count);
+									if(ret != ERR_NONE) {
+										utxb.pkt.head.err = (u8)ret;
+									} else {
+										utxb.pkt.head.count = urxb.pkt.head.count;
+										utxb.len += urxb.pkt.head.count;
+									}
+								}
+								break;
+#endif // USE_SWIRE_SPI
+							case CMD_GPIO_INIT: //13 Ext.GPIO Init
+								if(rxlen >= sizeof(urxb.pkt.egpio)) {
+									int ret = egpio_init(urxb.pkt.egpio.pin,
+											urxb.pkt.head.argv[0], // func
+											urxb.pkt.head.argv[1], // ie
+											urxb.pkt.head.argv[2], // oe
+											urxb.pkt.egpio.out_value);
+									if(ret != ERR_NONE) {
+										utxb.pkt.head.err = (u8)ret;
+									}
+								} else {
+									utxb.pkt.head.err = ERR_LEN;
+								}
+								break;
+							case CMD_GPIO_UDR: //14 Ext.GPIO set up/down resistor
+							 	{
+									int ret = egpio_set_up_down_resistor(urxb.pkt.head.count,
+										urxb.pkt.head.func);
+									if(ret != ERR_NONE) {
+										utxb.pkt.head.err = (u8)ret;
+									}
+								}
+								break;
+
 							default:	// error function number
 								utxb.pkt.head.err = ERR_FUNC;
 								utxb.len = 1;

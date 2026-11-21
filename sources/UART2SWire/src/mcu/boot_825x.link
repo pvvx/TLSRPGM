@@ -12,19 +12,26 @@ SECTIONS
         }
         .ram_code :
         {
+        _start_ram_code_ = ABSOLUTE(.);
         *(.ram_code)
         *(.ram_code.*)
+		. = ALIGN (4);
+		_end_ram_code_ = ABSOLUTE(.);        
         }
 	
         .text :
         {
+		_start_text_ = ABSOLUTE(.);        
         *(.text)
         *(.text.*)
+		_end_text_ = ABSOLUTE(.);         
         }
         .rodata :
         {
+		_start_rodata_ = ABSOLUTE(.);        
         *(.rodata)
         *(.rodata.*)
+		_end_rodata_ = ABSOLUTE(.);        
         }
     PROVIDE(_code_size_ = . );
     PROVIDE(_dstored_ = . );
@@ -35,6 +42,7 @@ SECTIONS
 	. = . + 0x100;
 	PROVIDE(_ictag_end_ = .);
 	. = . + 0x800;
+	_icdata_end_ = ABSOLUTE(.);
         .data :
           AT ( _dstored_ )
          {
