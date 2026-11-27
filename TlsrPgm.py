@@ -24,7 +24,7 @@ except ImportError:
 
 __progname__ = 'TLSR82xx TlsrPgm'
 __filename__ = 'TlsrPgm'
-__version__ = '18.11.26'
+__version__ = '27.11.26'
 
 DEFAULT_UART_BAUD = 230400
 
@@ -1501,7 +1501,7 @@ class TLSRPGM:
 		print('GPIO_P%c%d Init:'% (ps, pn))
 		found_item = next((item for item in self.B85_GPIO_Function if item["id"] == func), None)
 		if found_item:
-			print(f' Function: {found_item['name']}')
+			print(f' Function: {found_item["name"]}')
 		else:
 			print(' Function: (%d) - unknown!' % func)
 			return False
