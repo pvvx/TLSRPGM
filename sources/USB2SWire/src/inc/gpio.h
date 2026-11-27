@@ -362,4 +362,19 @@ static inline void gpio_set_interrupt_risc2(u32 pin, u32 falling){
 	}
 }
 
+#define rega_gpio_pull(pin) (0x0b+((pin>>8)<<1)-((pin&0x03)?1:0)+((pin&0xc0)?1:0))
+
+#define shl_gpio_pull(pin) (((pin & 0x11)?4:0)+((pin & 0x22)?6:0)+((pin & 0x88)?2:0))
+
+#if 1
+void gpio_setup_up_down_resistor(u32 gpio, u32 up_down);
+#define gpio_set_pull_resistor gpio_setup_up_down_resistor
+#else
+inline void gpio_set_pull_resistor(u32 gpio, u32 up_down) {
+	analog_write(rega_gpio_pull(gpio),
+		(analog_read(rega_gpio_pull(gpio))
+			& (~(0x03<<shl_gpio_pull(gpio)))) | up_down << shl_gpio_pull(gpio));
+}
+#endif
+
 #endif //GPIO_H 

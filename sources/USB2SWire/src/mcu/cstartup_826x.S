@@ -134,7 +134,7 @@ DAT0:
 	.word	0x12						@0 @IRQ
 	.word	0x13						@4 @SVC
 	.word	(irq_stk + IRQ_STK_SIZE)	@8 irq stack end
-	.word	(0x80c000)					@12 stack end
+	.word	(0x810000)					@12 stack end
 	.word	(_start_bss_)				@16
 	.word	(_end_bss_)					@20
 	.word	(0x80060c)					@24
@@ -145,7 +145,7 @@ DAT0:
 FLL_D:
 	.word	0xffffffff
 	.word	(_end_bss_)
-	.word	(0x80c000)
+	.word	(0x810000)
 
 	.align 4
 

@@ -129,6 +129,7 @@ enum{
 	FLD_SPI_DATA_OUT_DIS = 		BIT(2),
 	FLD_SPI_RD = 				BIT(3),
 	FLD_SPI_ADDR_AUTO =			BIT(4),
+	FLD_SPI_SHARE_MODE =		BIT(5),
 	FLD_SPI_BUSY = 				BIT(6),		// diff from doc,  bit 6 working
 };
 #define reg_spi_sp				REG_ADDR8(0x0a)
@@ -681,12 +682,11 @@ enum{
 #define reg_ana_data			REG_ADDR8(0xb9)
 #define reg_ana_ctrl			REG_ADDR8(0xba)
 
-// �ĵ�����ȷ����ʹ�����¶���
 enum{
 	FLD_ANA_BUSY  = 			BIT(0),
-	FLD_ANA_RSV	=				BIT(4),
+	FLD_ANA_RSV	=				BIT(4), // FLD_ANA_LS_CON
 	FLD_ANA_RW  = 				BIT(5),
-	FLD_ANA_START  = 			BIT(6),
+	FLD_ANA_START  = 			BIT(6), // FLD_ANA_CYC0
 	FLD_ANA_CYC  = 				BIT(7),
 };
 /****************************************************

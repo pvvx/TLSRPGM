@@ -1,1 +1,1 @@
-python3 TlsrComProg.py -p /dev/ttyUSB0 -t500 we 0 ./uart2swire.bin
+python3 TlsrComProg.py -p /dev/ttyUSB0 -t500 we 0 ./bin/uart2swire.bin

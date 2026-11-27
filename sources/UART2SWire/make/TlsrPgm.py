@@ -854,7 +854,7 @@ class TLSRPGM:
 							cnt_err -= 1
 							if cnt_err == 0:
 								print('\rError Erase sector at 0x%06x!' % offset, file=sys.stderr)
-								return False
+								return 0
 							print(' Error', cnt_err)
 						else:
 							if not self.WaitingFlashReady():
@@ -1368,7 +1368,8 @@ class TLSRPGM:
 		print('SPI Mode: %d' % mode) 
 		data = self.command(struct.pack('<BBBBH', self.CMD_SPI_INIT, gpio_group & 1, clk_div & 0x7f, mode & 3, gpio_cs & 0x0fff), 6)
 		if data == None:
-			print('Error Init Ext.SPI! (%d)' % self.err, file=sys.stderr) 
+			print('Error Write SWire data! (%d)' % self.err, file=sys.stderr) 
+			print('Error Init Ext.SPI!', file=sys.stderr)
 			return False
 		if gpio_group == 0:
 			print('SCK: GPIO_PA4')
@@ -1398,7 +1399,7 @@ class TLSRPGM:
 			return False
 		offset &= 0xffffff
 		print('-------------------------------------------------------')
-		print('\rDump Ext.FLASH:')
+		print('\rExt.FLASH:')
 		rdsize = self.MAX_BUF_READ_SIZE
 		while size > 0:
 			if rdsize > size:
@@ -1411,52 +1412,40 @@ class TLSRPGM:
 			offset += rdsize
 			size -= rdsize
 		return True
-	# Test 
+	# Release From Deep Power-Down
 	def TestExtFlash(self):
-		print('-------------------------------------------------------')
-		print('SPI-Flash search...')
 		if self.pgm_ver_int < 9:
 			print('Attention: this function requires PGM version 0.0.0.9 or higher!')
 			return False
 		if self.pgm_swaddrlen != 3:
 			print('\r\nExt.SPI function only for TLSR8258!')
 			return False
+		print('Test Flash: ')
 		rdsize = 4
 		data = self.command(struct.pack('<BBHB', self.CMD_SPI_WRRD, 0, rdsize,  0xAB), rdsize+6)
 		if data == None or self.wcnt != rdsize:
 			print('\rError Read SWire data! (%d)' % self.err, file=sys.stderr)
 			return False
+		#hex_dump(0, data[4:rdsize+4])
 		x = data[rdsize+3]
-		if x > 10 and x < 0x23:
-			rdsize = 2
-			data = self.command(struct.pack('<BBHBHB', self.CMD_SPI_WRRD, 0, rdsize,  0x90, 0, 0), rdsize+6)
+		if x != 0xff or x != 0 or x < 14:
+			print(' Found Flash: ', 128<<13, 'KB')
+			rdsize = 4
+			data = self.command(struct.pack('<BBHB', self.CMD_SPI_WRRD, 0, rdsize,  0x9f), rdsize+6)
+			#hex_dump(0, data[4:rdsize+4])
 			if data == None or self.wcnt != rdsize:
 				print('\rError Read SWire data! (%d)' % self.err, file=sys.stderr)
 				return False
-			m = data[4]
-			i = data[5]
-			if x == i:
-				rdsize = 3
-				data = self.command(struct.pack('<BBHB', self.CMD_SPI_WRRD, 0, rdsize,  0x9f), rdsize+6)
-				if data == None or self.wcnt != rdsize:
-					print('\rError Read SWire data! (%d)' % self.err, file=sys.stderr)
-					return False
-				if m == data[4]:
-					jedecid = (data[4]<<16) | (data[5]<<8) | data[6]
-					print(' Flash JEDEC ID: %06X, Size: %d kbytes' % (jedecid, (1<<(data[6]-10))))
-					print(' Unique ID: ', end='')
-					rdsize = 12
-					data = self.command(struct.pack('<BBHB', self.CMD_SPI_WRRD, 0, rdsize,  0x4B), rdsize+6)
-					if data == None or self.wcnt != rdsize:
-						print('\rError Read SWire data! (%d)' % self.err, file=sys.stderr)
-						return False
-					print(hex2str(data[8:rdsize+4]))
-				else:
-					hex_dump(0x9f, data[4:rdsize+4])
-			else:
-				hex_dump(0x90, data[4:rdsize+4])
+			jedecid = (data[4]<<16) | (data[5]<<8) | data[6]
+			print('Flash ID: %06X' % jedecid)
+			print('Unique ID:')
+			rdsize = 12
+			data = self.command(struct.pack('<BBHB', self.CMD_SPI_WRRD, 0, rdsize,  0x4B), rdsize+6)
+			if data == None or self.wcnt != rdsize:
+				print('\rError Read SWire data! (%d)' % self.err, file=sys.stderr)
+				return False
+			hex_dump(0, data[8:rdsize+8])
 		else:
-			hex_dump(0xAB, data[4:rdsize+4])
 			print('Flash not found!')
 		return True
 	# Read Blocks Flash to stream

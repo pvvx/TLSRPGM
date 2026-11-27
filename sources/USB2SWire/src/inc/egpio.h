@@ -8,8 +8,6 @@
 #ifndef SRC_INC_EGPIO_H_
 #define SRC_INC_EGPIO_H_
 
-#if CHIP_TYPE != MCU_CORE_825x
-
 typedef enum{
 	AS_GPIO 	=  0,
 	AS_MSPI 	=  1,
@@ -39,7 +37,6 @@ typedef enum{
 	AS_PWM4_N	= 30,
 	AS_PWM5_N	= 31,
 } GPIO_FuncTypeDef;
-#endif
 
 #define reg_b85_spi_data			0x08
 #define reg_b85_spi_ctrl			0x09

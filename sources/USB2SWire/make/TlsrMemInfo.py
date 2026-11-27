@@ -91,27 +91,23 @@ def main():
 		default=16384)
 	parser.add_argument('elffname', help='Name of elf file')		
 	args = parser.parse_args()
-   
-	print('%s version %s' % (__progname__, __version__))
 
-	e = ELFFile(args.elffname)
-	ram_start = e.get_symbol_addr(b"__RAM_START_ADDR")
-	
+	print('%s version %s' % (__progname__, __version__))
 	#            0                  1                2                 3                 4                 5                6                  7               8                9
 	sec_name = ["ramcode",          "text",          "rodata",         "data",           "nc",             "ictag",         "icdata",          "bss",          "stack",         "flash"]
 	sec_des = ["Resident Code SRAM","Code Flash","Read Only Data Flash","Init Data SRAM","Not Used! SRAM","Cache Table SRAM","Cache Data SRAM","BSS Data SRAM","CPU Stack SRAM","Bin Size Flash"]
-	sec_start = [b"__start",        b"_start_text_", b"_start_rodata_", b"_start_data_", b"_end_rodata_",    b"_ictag_start_", b"_ictag_end_",   b"_start_bss_", b"_end_bss_",    b"__start"]
+	sec_start = [b"__start",        b"_start_text_", b"_start_rodata_", b"_start_data_", b"_end_data_",    b"_ictag_start_", b"_ictag_end_",   b"_start_bss_", b"_end_bss_",    b"__start"]
 	sec_end   = [b"_end_ram_code_", b"_end_text_",   b"_end_rodata_",   b"_end_data_",   b"_ictag_start_", b"_ictag_end_",   b"_icdata_end_",  b"_end_bss_",   b"__chip_ram",   b"_bin_size_"]
 	#sec_start_def = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 	sec_start_add = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 	#sec_end_def =   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
-	sec_end_add =   [0, 0, 0, 0, 0, 0, 0, 0, ram_start + args.size, 0]
+	sec_end_add =   [0, 0, 0, 0, 0, 0, 0, 0, 0x808000 + args.size, 0]
 	sec_size = []
 	
-	#if e.get_symbol_addr(b"_ictag_start_") <  e.get_symbol_addr(b"_start_data_"):
-	#	sec_start[4] = b"_end_ram_code_"
-	sec_start_add[4] = ram_start
-    
+	e = ELFFile(args.elffname)
+	if e.get_symbol_addr(b"_ictag_start_") <  e.get_symbol_addr(b"_start_data_"):
+		sec_start[4] = b"_end_ram_code_"
+		sec_start_add[4] = 0x808000
 	print("===================================================================")
 	print("{0:>8}|{1:>21}|{2:>12}|{3:>12}|{4:>8}".format("Section", "Description", "Start (hex)", "End (hex)", "Used space"))
 	print("-------------------------------------------------------------------")
@@ -125,7 +121,7 @@ def main():
 		print("{0:>8}|{1:>21}|{2:>12X}|{3:>12X}|{4:>8d}".format(sec_name[i], sec_des[i], ss, se, sec_size[i]))
 	print("-------------------------------------------------------------------")
 
-	ram_used =  e.get_symbol_addr(b"_end_bss_") - ram_start
+	ram_used =  e.get_symbol_addr(b"_end_bss_") - 0x808000
 	print("{0} : {1:d}".format("Total Used SRAM", ram_used))
 	print("{0} : {1:d}{2}{3}{4}{5}".format("Total Free SRAM", sec_size[4], " + stack[", sec_size[8], '] = ',  sec_size[4] + sec_size[8]))
 	if sec_size[8] < 256:

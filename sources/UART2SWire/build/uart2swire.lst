@@ -1,0 +1,3899 @@
+
+./build/uart2swire.elf:     file format elf32-littletc32
+./build/uart2swire.elf
+architecture: tc32, flags 0x00000012:
+EXEC_P, HAS_SYMS
+start address 0x00000000
+
+Program Header:
+    LOAD off    0x00000074 vaddr 0x00000000 paddr 0x00000000 align 2**2
+         filesz 0x00001e6c memsz 0x00001e6c flags r-x
+    LOAD off    0x00001ee0 vaddr 0x00842800 paddr 0x00001e6c align 2**2
+         filesz 0x00000020 memsz 0x00000c6c flags rw-
+private flags = 0: [APCS-32] [FPA float format]
+
+Sections:
+Idx Name          Size      VMA       LMA       File off  Algn
+  0 .vectors      000000bc  00000000  00000000  00000074  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  1 .ram_code     000013ac  000000bc  000000bc  00000130  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  2 .text         00000998  00001468  00001468  000014dc  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, CODE
+  3 .rodata       0000006c  00001e00  00001e00  00001e74  2**2
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .data         00000020  00842800  00001e6c  00001ee0  2**2
+                  CONTENTS, ALLOC, LOAD, DATA
+  5 .bss          00000c4c  00842820  00001e8c  00001f00  2**2
+                  ALLOC
+  6 .comment      0000001a  00000000  00000000  00001f00  2**0
+                  CONTENTS, READONLY
+  7 .TC32.attributes 00000010  00000000  00000000  00001f1a  2**0
+                  CONTENTS, READONLY
+SYMBOL TABLE:
+00000000 l    d  .vectors	00000000 .vectors
+000000bc l    d  .ram_code	00000000 .ram_code
+00001468 l    d  .text	00000000 .text
+00001e00 l    d  .rodata	00000000 .rodata
+00842800 l    d  .data	00000000 .data
+00842820 l    d  .bss	00000000 .bss
+00000000 l    d  .comment	00000000 .comment
+00000000 l    d  .TC32.attributes	00000000 .TC32.attributes
+00000180 l       *ABS*	00000000 IRQ_STK_SIZE
+00000020 l       .vectors	00000000 FLASH_WAKEUP_BEGIN
+000000b8 l       .vectors	00000000 FLASH_RECOVER
+0000002e l       .vectors	00000000 TNOP
+0000008c l       .vectors	00000000 DAT0
+0000004e l       .vectors	00000000 ZERO
+00000058 l       .vectors	00000000 ZERO_END
+00000058 l       .vectors	00000000 ZERO_TAG
+0000005e l       .vectors	00000000 ZERO_TAG_BEGIN
+00000068 l       .vectors	00000000 ZERO_TAG_END
+00000068 l       .vectors	00000000 SETIC
+000000ac l       .vectors	00000000 DATA_I
+00000078 l       .vectors	00000000 COPY_DATA
+00000086 l       .vectors	00000000 COPY_DATA_END
+000000bc l       .vectors	00000000 ASMEND
+00000000 l    df *ABS*	00000000 main.c
+00000000 l    df *ABS*	00000000 swire.c
+00000000 l    df *ABS*	00000000 swire_utils.c
+00001054 l     F .ram_code	00000034 _swire_busy_ana
+00000000 l    df *ABS*	00000000 espi.c
+000011dc l     F .ram_code	00000044 _espi_busy
+00000000 l    df *ABS*	00000000 crc.c
+00000000 l    df *ABS*	00000000 analog.c
+00000000 l    df *ABS*	00000000 clock.c
+00000000 l    df *ABS*	00000000 egpio.c
+0084346c g       *ABS*	00000000 _end_bss_
+000000bc g       *ABS*	00000000 _start_ram_code_
+00843268 g     O .bss	00000001 spi_div
+00001e8c g       *ABS*	00000000 _bin_size_
+000014d0 g     F .text	00000034 egpio_gpio_en
+00000020 g       .vectors	00000000 __reset
+000001a4 g     F .ram_code	00000046 _swire_fcmd_faddr
+00000ea8 g     F .ram_code	00000058 swire_read
+00000160 g     F .ram_code	00000014 memcpy
+00001e6c g       *ABS*	00000000 _code_size_
+00001220 g     F .ram_code	00000110 espi_wr_rd
+00842800 g       *ABS*	00000000 _icdata_end_
+00842820 g       .data	00000000 _end_data_
+00842820 g     O .bss	00000002 MCU_PROD_ID
+00001018 g     F .ram_code	0000003c swire_fifo_read
+00842824 g     O .bss	00000206 sws_pr_txb
+00842820 g       .bss	00000000 _start_bss_
+00001c68 g     F .text	00000198 espi_init
+00842a2a g     O .bss	00000001 cur_uart_baud
+00001bcc g     F .text	0000005a egpio_set_up_down_resistor
+00000f00 g     F .ram_code	00000070 swire_write_bytes
+00842815 g     O .data	00000001 swire_addr_len
+00842814 g     O .data	00000001 new_uart_baud
+00842a2b g     O .bss	00000001 MCU_PROD__TID
+00001130 g     F .ram_code	0000007a swire_write_ana
+00842a2c g     O .bss	00000001 flg_wait_rx
+0000020c g     F .ram_code	0000004a read_flash
+00842800 g     O .data	00000012 uart_tab_baud
+00000000 g       .vectors	00000000 __start
+00842800 g       .data	00000000 _start_data_
+000000bc g     F .ram_code	000000a4 uart_init
+00001454 g     F .ram_code	00000014 sleep_us
+0000149c g     F .text	00000034 egpio_write
+00001504 g     F .text	00000098 egpio_set_input_en
+00000e6c g     F .ram_code	0000003c swire_write
+00842a30 g     O .bss	00000414 utxb
+00008000 g       *ABS*	00000000 __RAM_SIZE_MAX
+00000174 g     F .ram_code	00000018 _swire_set_fcs_low
+0000001f g       *ABS*	00000000 _ramcode_size_div_256_
+00001468 g       *ABS*	00000000 _end_ram_code_
+00001e00 g       *ABS*	00000000 _start_rodata_
+00001330 g     F .ram_code	00000050 crcInit
+00842e44 g     O .bss	00000001 MCU_PROD__ID
+0000159c g     F .text	00000630 egpio_set_func
+000002d4 g     F .ram_code	00000b98 main
+00001428 g     F .ram_code	0000002c analog_write
+00842818 g     O .data	00000006 swire_cmd_cpu_stop
+00001e6c g       *ABS*	00000000 _end_rodata_
+00000fdc g     F .ram_code	0000003c swire_fifo_write
+00000258 g     F .ram_code	0000007c task_sws_print
+000013fc g     F .ram_code	0000002c analog_read
+00842e48 g     O .bss	0000000c wrsp_buf
+000001ec g     F .ram_code	00000020 swire_fcmd
+00001380 g     F .ram_code	0000007c crcFast
+00001468 g       *ABS*	00000000 _start_text_
+00001e00 g       *ABS*	00000000 _end_text_
+00841f00 g       *ABS*	00000000 _ictag_start_
+0084326c g     O .bss	00000200 crcTable
+0000018c g     F .ram_code	00000018 _swire_set_fcs_hi
+000001f0 g       *ABS*	00000000 _ramcode_size_div_16_
+00842000 g       *ABS*	00000000 _ictag_end_
+000010bc g     F .ram_code	00000074 swire_read_ana
+00001e6c g       *ABS*	00000000 _dstored_
+00001468 g     F .text	00000034 egpio_set_output_en
+00842e54 g     O .bss	00000414 urxb
+0084326a g     O .bss	00000002 spi_cs_pin
+00840000 g       *ABS*	00000000 __RAM_START_ADDR
+00001088 g     F .ram_code	00000034 swire_and_or_reg
+00000f70 g     F .ram_code	0000006c swire_read_bytes
+000011ac g     F .ram_code	00000030 swire_and_or_ana
+00001c28 g     F .text	0000003e egpio_init
+
+
+
+Disassembly of section .vectors:
+
+00000000 <__start>:
+   0:	800e      	tj.n	20 <__reset>
+   2:	00001234 	tandeq	r1, r0, r4, lsr r2
+   6:	4e4b0000 	undefined instruction 0x4e4b0000
+   a:	01f0544c 	tmovnseq	r5, ip, asr #8
+   e:	80060088 	tandhi	r0, r6, r8, lsl #1
+  12:	0000      	tands	r0, r0
+  14:	0000      	tands	r0, r0
+  16:	0000      	tands	r0, r0
+  18:	00001e8c 	tandeq	r1, r0, ip, lsl #29
+  1c:	00000000 	tandeq	r0, r0, r0
+
+00000020 <__reset>:
+  20:	0825      	tloadr	r0, [pc, #148]	; (b8 <FLASH_RECOVER>)
+  22:	a100      	tmovs	r1, #0
+  24:	4041      	tstorerb	r1, [r0, #1]
+  26:	a1ab      	tmovs	r1, #171	; 0xab
+  28:	4001      	tstorerb	r1, [r0, #0]
+  2a:	a200      	tmovs	r2, #0
+  2c:	a306      	tmovs	r3, #6
+
+0000002e <TNOP>:
+  2e:	b201      	tadds	r2, #1
+  30:	029a      	tcmp	r2, r3
+  32:	cdfc      	tjle.n	2e <TNOP>
+  34:	a101      	tmovs	r1, #1
+  36:	4041      	tstorerb	r1, [r0, #1]
+  38:	a012      	tmovs	r0, #18
+  3a:	6bc0      	tmcsr	r0
+  3c:	0813      	tloadr	r0, [pc, #76]	; (8c <DAT0>)
+  3e:	0685      	tmov	sp, r0
+  40:	a013      	tmovs	r0, #19
+  42:	6bc0      	tmcsr	r0
+  44:	0812      	tloadr	r0, [pc, #72]	; (90 <DAT0+0x4>)
+  46:	0685      	tmov	sp, r0
+  48:	a000      	tmovs	r0, #0
+  4a:	0912      	tloadr	r1, [pc, #72]	; (94 <DAT0+0x8>)
+  4c:	0a12      	tloadr	r2, [pc, #72]	; (98 <DAT0+0xc>)
+
+0000004e <ZERO>:
+  4e:	0291      	tcmp	r1, r2
+  50:	ca02      	tjge.n	58 <ZERO_END>
+  52:	5008      	tstorer	r0, [r1, #0]
+  54:	b104      	tadds	r1, #4
+  56:	87fa      	tj.n	4e <ZERO>
+
+00000058 <ZERO_END>:
+  58:	a000      	tmovs	r0, #0
+  5a:	0912      	tloadr	r1, [pc, #72]	; (a4 <DAT0+0x18>)
+  5c:	0a12      	tloadr	r2, [pc, #72]	; (a8 <DAT0+0x1c>)
+
+0000005e <ZERO_TAG_BEGIN>:
+  5e:	0291      	tcmp	r1, r2
+  60:	ca02      	tjge.n	68 <SETIC>
+  62:	5008      	tstorer	r0, [r1, #0]
+  64:	b104      	tadds	r1, #4
+  66:	87fa      	tj.n	5e <ZERO_TAG_BEGIN>
+
+00000068 <SETIC>:
+  68:	090d      	tloadr	r1, [pc, #52]	; (a0 <DAT0+0x14>)
+  6a:	080c      	tloadr	r0, [pc, #48]	; (9c <DAT0+0x10>)
+  6c:	4008      	tstorerb	r0, [r1, #0]
+  6e:	b001      	tadds	r0, #1
+  70:	4048      	tstorerb	r0, [r1, #1]
+  72:	090e      	tloadr	r1, [pc, #56]	; (ac <DATA_I>)
+  74:	0a0e      	tloadr	r2, [pc, #56]	; (b0 <DATA_I+0x4>)
+  76:	0b0f      	tloadr	r3, [pc, #60]	; (b4 <DATA_I+0x8>)
+
+00000078 <COPY_DATA>:
+  78:	029a      	tcmp	r2, r3
+  7a:	ca04      	tjge.n	86 <COPY_DATA_END>
+  7c:	5808      	tloadr	r0, [r1, #0]
+  7e:	5010      	tstorer	r0, [r2, #0]
+  80:	b104      	tadds	r1, #4
+  82:	b204      	tadds	r2, #4
+  84:	87f8      	tj.n	78 <COPY_DATA>
+
+00000086 <COPY_DATA_END>:
+  86:	9000 9925 	tjl	2d4 <main>
+  8a:	46c0      	tnop			; (mov r8, r8)
+
+0000008c <DAT0>:
+  8c:	00848000 	taddeq	r8, r4, r0
+  90:	00847e80 	taddeq	r7, r4, r0, lsl #29
+  94:	00842820 	taddeq	r2, r4, r0, lsr #16
+  98:	0084346c 	taddeq	r3, r4, ip, ror #8
+  9c:	0000001f 	tandeq	r0, r0, pc, lsl r0
+  a0:	0080060c 	taddeq	r0, r0, ip, lsl #12
+  a4:	00841f00 	taddeq	r1, r4, r0, lsl #30
+  a8:	00842000 	taddeq	r2, r4, r0
+
+000000ac <DATA_I>:
+  ac:	00001e6c 	tandeq	r1, r0, ip, ror #28
+  b0:	00842800 	taddeq	r2, r4, r0, lsl #16
+  b4:	00842820 	taddeq	r2, r4, r0, lsr #16
+
+000000b8 <FLASH_RECOVER>:
+  b8:	0080000c 	taddeq	r0, r0, ip
+
+Disassembly of section .ram_code:
+
+000000bc <uart_init>:
+uart_init():
+      bc:	6510      	tpush	{r4, lr}
+      be:	0b1a      	tloadr	r3, [pc, #104]	; (128 <_start_ram_code_+0x6c>)
+      c0:	4819      	tloadrb	r1, [r3, #0]
+      c2:	0a1a      	tloadr	r2, [pc, #104]	; (12c <_start_ram_code_+0x70>)
+      c4:	f048      	tshftls	r0, r1, #1
+      c6:	e813      	tadds	r3, r2, r0
+      c8:	485c      	tloadrb	r4, [r3, #1]
+      ca:	1c82      	tloadrb	r2, [r0, r2]
+      cc:	0b18      	tloadr	r3, [pc, #96]	; (130 <_start_ram_code_+0x74>)
+      ce:	4019      	tstorerb	r1, [r3, #0]
+      d0:	a380      	tmovs	r3, #128	; 0x80
+      d2:	f21b      	tshftls	r3, r3, #8
+      d4:	0323      	tors	r3, r4
+      d6:	a10f      	tmovs	r1, #15
+      d8:	0011      	tands	r1, r2
+      da:	0816      	tloadr	r0, [pc, #88]	; (134 <_start_ram_code_+0x78>)
+      dc:	0301      	tors	r1, r0
+      de:	f409      	tshftls	r1, r1, #16
+      e0:	030b      	tors	r3, r1
+      e2:	0915      	tloadr	r1, [pc, #84]	; (138 <_start_ram_code_+0x7c>)
+      e4:	500b      	tstorer	r3, [r1, #0]
+      e6:	ec53      	tadds	r3, r2, #1
+      e8:	f05a      	tshftls	r2, r3, #1
+      ea:	e8d3      	tadds	r3, r2, r3
+      ec:	f09b      	tshftls	r3, r3, #2
+      ee:	a2ff      	tmovs	r2, #255	; 0xff
+      f0:	001a      	tands	r2, r3
+      f2:	a380      	tmovs	r3, #128	; 0x80
+      f4:	f05b      	tshftls	r3, r3, #1
+      f6:	0313      	tors	r3, r2
+      f8:	0a10      	tloadr	r2, [pc, #64]	; (13c <_start_ram_code_+0x80>)
+      fa:	2013      	tstorerh	r3, [r2, #0]
+      fc:	0a10      	tloadr	r2, [pc, #64]	; (140 <_start_ram_code_+0x84>)
+      fe:	f412      	tshftls	r2, r2, #16
+     100:	fc12      	tshftrs	r2, r2, #16
+     102:	0b10      	tloadr	r3, [pc, #64]	; (144 <_start_ram_code_+0x88>)
+     104:	031a      	tors	r2, r3
+     106:	0b10      	tloadr	r3, [pc, #64]	; (148 <_start_ram_code_+0x8c>)
+     108:	501a      	tstorer	r2, [r3, #0]
+     10a:	0a10      	tloadr	r2, [pc, #64]	; (14c <_start_ram_code_+0x90>)
+     10c:	f412      	tshftls	r2, r2, #16
+     10e:	fc12      	tshftrs	r2, r2, #16
+     110:	a382      	tmovs	r3, #130	; 0x82
+     112:	f3db      	tshftls	r3, r3, #15
+     114:	0313      	tors	r3, r2
+     116:	0a0e      	tloadr	r2, [pc, #56]	; (150 <_start_ram_code_+0x94>)
+     118:	5013      	tstorer	r3, [r2, #0]
+     11a:	0a0e      	tloadr	r2, [pc, #56]	; (154 <_start_ram_code_+0x98>)
+     11c:	0b0e      	tloadr	r3, [pc, #56]	; (158 <_start_ram_code_+0x9c>)
+     11e:	501a      	tstorer	r2, [r3, #0]
+     120:	0a0e      	tloadr	r2, [pc, #56]	; (15c <_start_ram_code_+0xa0>)
+     122:	bb20      	tsubs	r3, #32
+     124:	201a      	tstorerh	r2, [r3, #0]
+     126:	6d10      	tpop	{r4, pc}
+     128:	00842814 	taddeq	r2, r4, r4, lsl r8
+     12c:	00842800 	taddeq	r2, r4, r0, lsl #16
+     130:	00842a2a 	taddeq	r2, r4, sl, lsr #20
+     134:	00001030 	tandeq	r1, r0, r0, lsr r0
+     138:	00800094 	umulleq	r0, r0, r4, r0
+     13c:	0080009a 	umulleq	r0, r0, sl, r0
+     140:	00842e54 	taddeq	r2, r4, r4, asr lr
+     144:	01410000 	tcmpeq	r1, r0
+     148:	00800c00 	taddeq	r0, r0, r0, lsl #24
+     14c:	00842a30 	taddeq	r2, r4, r0, lsr sl
+     150:	00800c04 	taddeq	r0, r0, r4, lsl #24
+     154:	04040404 	tstorereq	r0, [r4], #-1028	; 0x404
+     158:	00800c40 	taddeq	r0, r0, r0, asr #24
+     15c:	00000303 	tandeq	r0, r0, r3, lsl #6
+
+00000160 <memcpy>:
+memcpy():
+     160:	6510      	tpush	{r4, lr}
+     162:	aa00      	tcmp	r2, #0
+     164:	c005      	tjeq.n	172 <memcpy+0x12>
+     166:	a300      	tmovs	r3, #0
+     168:	1ccc      	tloadrb	r4, [r1, r3]
+     16a:	14c4      	tstorerb	r4, [r0, r3]
+     16c:	b301      	tadds	r3, #1
+     16e:	0293      	tcmp	r3, r2
+     170:	c1fa      	tjne.n	168 <memcpy+0x8>
+     172:	6d10      	tpop	{r4, pc}
+
+00000174 <_swire_set_fcs_low>:
+_swire_set_fcs_low():
+     174:	6500      	tpush	{lr}
+     176:	6081      	tsub	sp, #4
+     178:	0669      	tmov	r1, sp
+     17a:	b103      	tadds	r1, #3
+     17c:	a300      	tmovs	r3, #0
+     17e:	400b      	tstorerb	r3, [r1, #0]
+     180:	a00d      	tmovs	r0, #13
+     182:	a201      	tmovs	r2, #1
+     184:	9000 9ebc 	tjl	f00 <swire_write_bytes>
+     188:	6001      	tadd	sp, #4
+     18a:	6d00      	tpop	{pc}
+
+0000018c <_swire_set_fcs_hi>:
+_swire_set_fcs_hi():
+     18c:	6500      	tpush	{lr}
+     18e:	6081      	tsub	sp, #4
+     190:	0669      	tmov	r1, sp
+     192:	b103      	tadds	r1, #3
+     194:	a301      	tmovs	r3, #1
+     196:	400b      	tstorerb	r3, [r1, #0]
+     198:	a00d      	tmovs	r0, #13
+     19a:	a201      	tmovs	r2, #1
+     19c:	9000 9eb0 	tjl	f00 <swire_write_bytes>
+     1a0:	6001      	tadd	sp, #4
+     1a2:	6d00      	tpop	{pc}
+
+000001a4 <_swire_fcmd_faddr>:
+_swire_fcmd_faddr():
+     1a4:	6570      	tpush	{r4, r5, r6, lr}
+     1a6:	6081      	tsub	sp, #4
+     1a8:	ec0e      	tadds	r6, r1, #0
+     1aa:	f605      	tshftls	r5, r0, #24
+     1ac:	fe2d      	tshftrs	r5, r5, #24
+     1ae:	97ff 9fe1 	tjl	174 <_swire_set_fcs_low>
+     1b2:	066c      	tmov	r4, sp
+     1b4:	3600      	tstorer	r6, [sp, #0]
+     1b6:	40e5      	tstorerb	r5, [r4, #3]
+     1b8:	a00c      	tmovs	r0, #12
+     1ba:	0669      	tmov	r1, sp
+     1bc:	b103      	tadds	r1, #3
+     1be:	a201      	tmovs	r2, #1
+     1c0:	9000 9e9e 	tjl	f00 <swire_write_bytes>
+     1c4:	a00c      	tmovs	r0, #12
+     1c6:	0669      	tmov	r1, sp
+     1c8:	b102      	tadds	r1, #2
+     1ca:	a201      	tmovs	r2, #1
+     1cc:	9000 9e98 	tjl	f00 <swire_write_bytes>
+     1d0:	a00c      	tmovs	r0, #12
+     1d2:	0669      	tmov	r1, sp
+     1d4:	b101      	tadds	r1, #1
+     1d6:	a201      	tmovs	r2, #1
+     1d8:	9000 9e92 	tjl	f00 <swire_write_bytes>
+     1dc:	a00c      	tmovs	r0, #12
+     1de:	0669      	tmov	r1, sp
+     1e0:	a201      	tmovs	r2, #1
+     1e2:	9000 9e8d 	tjl	f00 <swire_write_bytes>
+     1e6:	6001      	tadd	sp, #4
+     1e8:	6d70      	tpop	{r4, r5, r6, pc}
+     1ea:	46c0      	tnop			; (mov r8, r8)
+
+000001ec <swire_fcmd>:
+swire_fcmd():
+     1ec:	6510      	tpush	{r4, lr}
+     1ee:	6081      	tsub	sp, #4
+     1f0:	066c      	tmov	r4, sp
+     1f2:	b403      	tadds	r4, #3
+     1f4:	4020      	tstorerb	r0, [r4, #0]
+     1f6:	97ff 9fbd 	tjl	174 <_swire_set_fcs_low>
+     1fa:	a00c      	tmovs	r0, #12
+     1fc:	ec21      	tadds	r1, r4, #0
+     1fe:	a201      	tmovs	r2, #1
+     200:	9000 9e7e 	tjl	f00 <swire_write_bytes>
+     204:	97ff 9fc2 	tjl	18c <_swire_set_fcs_hi>
+     208:	6001      	tadd	sp, #4
+     20a:	6d10      	tpop	{r4, pc}
+
+0000020c <read_flash>:
+read_flash():
+     20c:	6530      	tpush	{r4, r5, lr}
+     20e:	6081      	tsub	sp, #4
+     210:	ec03      	tadds	r3, r0, #0
+     212:	ec0d      	tadds	r5, r1, #0
+     214:	ec14      	tadds	r4, r2, #0
+     216:	a003      	tmovs	r0, #3
+     218:	ec19      	tadds	r1, r3, #0
+     21a:	97ff 9fc3 	tjl	1a4 <_swire_fcmd_faddr>
+     21e:	a3a0      	tmovs	r3, #160	; 0xa0
+     220:	f11b      	tshftls	r3, r3, #4
+     222:	3300      	tstorer	r3, [sp, #0]
+     224:	a00c      	tmovs	r0, #12
+     226:	0669      	tmov	r1, sp
+     228:	a202      	tmovs	r2, #2
+     22a:	9000 9e69 	tjl	f00 <swire_write_bytes>
+     22e:	ac01      	tcmp	r4, #1
+     230:	c00a      	tjeq.n	248 <read_flash+0x3c>
+     232:	a00c      	tmovs	r0, #12
+     234:	ec29      	tadds	r1, r5, #0
+     236:	ec22      	tadds	r2, r4, #0
+     238:	9000 9eee 	tjl	1018 <swire_fifo_read>
+     23c:	3000      	tstorer	r0, [sp, #0]
+     23e:	97ff 9fa5 	tjl	18c <_swire_set_fcs_hi>
+     242:	3800      	tloadr	r0, [sp, #0]
+     244:	6001      	tadd	sp, #4
+     246:	6d30      	tpop	{r4, r5, pc}
+     248:	a00c      	tmovs	r0, #12
+     24a:	ec29      	tadds	r1, r5, #0
+     24c:	a201      	tmovs	r2, #1
+     24e:	9000 9e8f 	tjl	f70 <swire_read_bytes>
+     252:	3000      	tstorer	r0, [sp, #0]
+     254:	87f3      	tj.n	23e <read_flash+0x32>
+     256:	46c0      	tnop			; (mov r8, r8)
+
+00000258 <task_sws_print>:
+task_sws_print():
+     258:	65f0      	tpush	{r4, r5, r6, r7, lr}
+     25a:	6081      	tsub	sp, #4
+     25c:	ec06      	tadds	r6, r0, #0
+     25e:	ec0d      	tadds	r5, r1, #0
+     260:	066c      	tmov	r4, sp
+     262:	0669      	tmov	r1, sp
+     264:	a202      	tmovs	r2, #2
+     266:	9000 9e83 	tjl	f70 <swire_read_bytes>
+     26a:	a802      	tcmp	r0, #2
+     26c:	c002      	tjeq.n	274 <task_sws_print+0x1c>
+     26e:	48e8      	tloadrb	r0, [r5, #3]
+     270:	6001      	tadd	sp, #4
+     272:	6df0      	tpop	{r4, r5, r6, r7, pc}
+     274:	4823      	tloadrb	r3, [r4, #0]
+     276:	ab55      	tcmp	r3, #85	; 0x55
+     278:	c003      	tjeq.n	282 <task_sws_print+0x2a>
+     27a:	a300      	tmovs	r3, #0
+     27c:	40eb      	tstorerb	r3, [r5, #3]
+     27e:	a000      	tmovs	r0, #0
+     280:	87f6      	tj.n	270 <task_sws_print+0x18>
+     282:	4867      	tloadrb	r7, [r4, #1]
+     284:	af00      	tcmp	r7, #0
+     286:	c0f2      	tjeq.n	26e <task_sws_print+0x16>
+     288:	afff      	tcmp	r7, #255	; 0xff
+     28a:	c018      	tjeq.n	2be <task_sws_print+0x66>
+     28c:	eca9      	tadds	r1, r5, #2
+     28e:	ecba      	tadds	r2, r7, #2
+     290:	ec30      	tadds	r0, r6, #0
+     292:	9000 9e6d 	tjl	f70 <swire_read_bytes>
+     296:	b802      	tsubs	r0, #2
+     298:	0287      	tcmp	r7, r0
+     29a:	c1ee      	tjne.n	27a <task_sws_print+0x22>
+     29c:	48aa      	tloadrb	r2, [r5, #2]
+     29e:	4823      	tloadrb	r3, [r4, #0]
+     2a0:	029a      	tcmp	r2, r3
+     2a2:	c1ea      	tjne.n	27a <task_sws_print+0x22>
+     2a4:	48ea      	tloadrb	r2, [r5, #3]
+     2a6:	4863      	tloadrb	r3, [r4, #1]
+     2a8:	029a      	tcmp	r2, r3
+     2aa:	c1e6      	tjne.n	27a <task_sws_print+0x22>
+     2ac:	a300      	tmovs	r3, #0
+     2ae:	4063      	tstorerb	r3, [r4, #1]
+     2b0:	ec70      	tadds	r0, r6, #1
+     2b2:	0669      	tmov	r1, sp
+     2b4:	b101      	tadds	r1, #1
+     2b6:	a201      	tmovs	r2, #1
+     2b8:	9000 9e22 	tjl	f00 <swire_write_bytes>
+     2bc:	87d7      	tj.n	26e <task_sws_print+0x16>
+     2be:	a700      	tmovs	r7, #0
+     2c0:	4067      	tstorerb	r7, [r4, #1]
+     2c2:	ec70      	tadds	r0, r6, #1
+     2c4:	0669      	tmov	r1, sp
+     2c6:	b101      	tadds	r1, #1
+     2c8:	a201      	tmovs	r2, #1
+     2ca:	9000 9e19 	tjl	f00 <swire_write_bytes>
+     2ce:	40ef      	tstorerb	r7, [r5, #3]
+     2d0:	a000      	tmovs	r0, #0
+     2d2:	87cd      	tj.n	270 <task_sws_print+0x18>
+
+000002d4 <main>:
+main():
+     2d4:	65f0      	tpush	{r4, r5, r6, r7, lr}
+     2d6:	065f      	tmov	r7, fp
+     2d8:	0656      	tmov	r6, sl
+     2da:	064d      	tmov	r5, r9
+     2dc:	0644      	tmov	r4, r8
+     2de:	64f0      	tpush	{r4, r5, r6, r7}
+     2e0:	6085      	tsub	sp, #20
+     2e2:	a400      	tmovs	r4, #0
+     2e4:	3404      	tstorer	r4, [sp, #16]
+     2e6:	0be0      	tloadr	r3, [pc, #896]	; (668 <main+0x394>)
+     2e8:	401c      	tstorerb	r4, [r3, #0]
+     2ea:	a3ff      	tmovs	r3, #255	; 0xff
+     2ec:	f61b      	tshftls	r3, r3, #24
+     2ee:	0adf      	tloadr	r2, [pc, #892]	; (66c <main+0x398>)
+     2f0:	5013      	tstorer	r3, [r2, #0]
+     2f2:	a301      	tmovs	r3, #1
+     2f4:	025b      	tnegs	r3, r3
+     2f6:	b204      	tadds	r2, #4
+     2f8:	2013      	tstorerh	r3, [r2, #0]
+     2fa:	a082      	tmovs	r0, #130	; 0x82
+     2fc:	a164      	tmovs	r1, #100	; 0x64
+     2fe:	9001 9893 	tjl	1428 <analog_write>
+     302:	a052      	tmovs	r0, #82	; 0x52
+     304:	a180      	tmovs	r1, #128	; 0x80
+     306:	9001 988f 	tjl	1428 <analog_write>
+     30a:	a00b      	tmovs	r0, #11
+     30c:	a138      	tmovs	r1, #56	; 0x38
+     30e:	9001 988b 	tjl	1428 <analog_write>
+     312:	a08c      	tmovs	r0, #140	; 0x8c
+     314:	a102      	tmovs	r1, #2
+     316:	9001 9887 	tjl	1428 <analog_write>
+     31a:	a002      	tmovs	r0, #2
+     31c:	a1a2      	tmovs	r1, #162	; 0xa2
+     31e:	9001 9883 	tjl	1428 <analog_write>
+     322:	0bd3      	tloadr	r3, [pc, #844]	; (670 <main+0x39c>)
+     324:	401c      	tstorerb	r4, [r3, #0]
+     326:	a0c8      	tmovs	r0, #200	; 0xc8
+     328:	a180      	tmovs	r1, #128	; 0x80
+     32a:	9001 987d 	tjl	1428 <analog_write>
+     32e:	a030      	tmovs	r0, #48	; 0x30
+     330:	9001 9864 	tjl	13fc <analog_read>
+     334:	a380      	tmovs	r3, #128	; 0x80
+     336:	025b      	tnegs	r3, r3
+     338:	ec19      	tadds	r1, r3, #0
+     33a:	0301      	tors	r1, r0
+     33c:	f609      	tshftls	r1, r1, #24
+     33e:	fe09      	tshftrs	r1, r1, #24
+     340:	a030      	tmovs	r0, #48	; 0x30
+     342:	9001 9871 	tjl	1428 <analog_write>
+     346:	a0c7      	tmovs	r0, #199	; 0xc7
+     348:	a10e      	tmovs	r1, #14
+     34a:	9001 986d 	tjl	1428 <analog_write>
+     34e:	a0c7      	tmovs	r0, #199	; 0xc7
+     350:	a10f      	tmovs	r1, #15
+     352:	9001 9869 	tjl	1428 <analog_write>
+     356:	a0cf      	tmovs	r0, #207	; 0xcf
+     358:	9001 9850 	tjl	13fc <analog_read>
+     35c:	f601      	tshftls	r1, r0, #24
+     35e:	c5fa      	tjpl.n	356 <main+0x82>
+     360:	a0cb      	tmovs	r0, #203	; 0xcb
+     362:	9001 984b 	tjl	13fc <analog_read>
+     366:	ec01      	tadds	r1, r0, #0
+     368:	a033      	tmovs	r0, #51	; 0x33
+     36a:	9001 985d 	tjl	1428 <analog_write>
+     36e:	a030      	tmovs	r0, #48	; 0x30
+     370:	9001 9844 	tjl	13fc <analog_read>
+     374:	a17f      	tmovs	r1, #127	; 0x7f
+     376:	0001      	tands	r1, r0
+     378:	a030      	tmovs	r0, #48	; 0x30
+     37a:	9001 9855 	tjl	1428 <analog_write>
+     37e:	a0c7      	tmovs	r0, #199	; 0xc7
+     380:	a10e      	tmovs	r1, #14
+     382:	9001 9851 	tjl	1428 <analog_write>
+     386:	a385      	tmovs	r3, #133	; 0x85
+     388:	f61b      	tshftls	r3, r3, #24
+     38a:	0ab8      	tloadr	r2, [pc, #736]	; (66c <main+0x398>)
+     38c:	5013      	tstorer	r3, [r2, #0]
+     38e:	0ab9      	tloadr	r2, [pc, #740]	; (674 <main+0x3a0>)
+     390:	0bb9      	tloadr	r3, [pc, #740]	; (678 <main+0x3a4>)
+     392:	201a      	tstorerh	r2, [r3, #0]
+     394:	a286      	tmovs	r2, #134	; 0x86
+     396:	b302      	tadds	r3, #2
+     398:	401a      	tstorerb	r2, [r3, #0]
+     39a:	a200      	tmovs	r2, #0
+     39c:	b30a      	tadds	r3, #10
+     39e:	401a      	tstorerb	r2, [r3, #0]
+     3a0:	0bb6      	tloadr	r3, [pc, #728]	; (67c <main+0x3a8>)
+     3a2:	481a      	tloadrb	r2, [r3, #0]
+     3a4:	a503      	tmovs	r5, #3
+     3a6:	03aa      	tbclrs	r2, r5
+     3a8:	401a      	tstorerb	r2, [r3, #0]
+     3aa:	0ab5      	tloadr	r2, [pc, #724]	; (680 <main+0x3ac>)
+     3ac:	5811      	tloadr	r1, [r2, #0]
+     3ae:	a310      	tmovs	r3, #16
+     3b0:	0319      	tors	r1, r3
+     3b2:	5011      	tstorer	r1, [r2, #0]
+     3b4:	b206      	tadds	r2, #6
+     3b6:	4811      	tloadrb	r1, [r2, #0]
+     3b8:	0399      	tbclrs	r1, r3
+     3ba:	4011      	tstorerb	r1, [r2, #0]
+     3bc:	08b1      	tloadr	r0, [pc, #708]	; (684 <main+0x3b0>)
+     3be:	4802      	tloadrb	r2, [r0, #0]
+     3c0:	039a      	tbclrs	r2, r3
+     3c2:	4002      	tstorerb	r2, [r0, #0]
+     3c4:	09b0      	tloadr	r1, [pc, #704]	; (688 <main+0x3b4>)
+     3c6:	480a      	tloadrb	r2, [r1, #0]
+     3c8:	039a      	tbclrs	r2, r3
+     3ca:	400a      	tstorerb	r2, [r1, #0]
+     3cc:	0aaf      	tloadr	r2, [pc, #700]	; (68c <main+0x3b8>)
+     3ce:	4816      	tloadrb	r6, [r2, #0]
+     3d0:	a410      	tmovs	r4, #16
+     3d2:	0326      	tors	r6, r4
+     3d4:	f636      	tshftls	r6, r6, #24
+     3d6:	fe36      	tshftrs	r6, r6, #24
+     3d8:	4016      	tstorerb	r6, [r2, #0]
+     3da:	0ead      	tloadr	r6, [pc, #692]	; (690 <main+0x3bc>)
+     3dc:	4837      	tloadrb	r7, [r6, #0]
+     3de:	0327      	tors	r7, r4
+     3e0:	f63f      	tshftls	r7, r7, #24
+     3e2:	fe3f      	tshftrs	r7, r7, #24
+     3e4:	4037      	tstorerb	r7, [r6, #0]
+     3e6:	be01      	tsubs	r6, #1
+     3e8:	4837      	tloadrb	r7, [r6, #0]
+     3ea:	039f      	tbclrs	r7, r3
+     3ec:	4037      	tstorerb	r7, [r6, #0]
+     3ee:	0ba9      	tloadr	r3, [pc, #676]	; (694 <main+0x3c0>)
+     3f0:	481e      	tloadrb	r6, [r3, #0]
+     3f2:	0334      	tors	r4, r6
+     3f4:	f624      	tshftls	r4, r4, #24
+     3f6:	fe24      	tshftrs	r4, r4, #24
+     3f8:	401c      	tstorerb	r4, [r3, #0]
+     3fa:	4804      	tloadrb	r4, [r0, #0]
+     3fc:	a308      	tmovs	r3, #8
+     3fe:	031c      	tors	r4, r3
+     400:	f624      	tshftls	r4, r4, #24
+     402:	fe24      	tshftrs	r4, r4, #24
+     404:	4004      	tstorerb	r4, [r0, #0]
+     406:	4808      	tloadrb	r0, [r1, #0]
+     408:	a408      	tmovs	r4, #8
+     40a:	03a0      	tbclrs	r0, r4
+     40c:	4008      	tstorerb	r0, [r1, #0]
+     40e:	4811      	tloadrb	r1, [r2, #0]
+     410:	030b      	tors	r3, r1
+     412:	f61b      	tshftls	r3, r3, #24
+     414:	fe1b      	tshftrs	r3, r3, #24
+     416:	4013      	tstorerb	r3, [r2, #0]
+     418:	a401      	tmovs	r4, #1
+     41a:	a201      	tmovs	r2, #1
+     41c:	0b9e      	tloadr	r3, [pc, #632]	; (698 <main+0x3c4>)
+     41e:	401a      	tstorerb	r2, [r3, #0]
+     420:	9000 9f86 	tjl	1330 <crcInit>
+     424:	97ff 9e4a 	tjl	bc <uart_init>
+     428:	a00e      	tmovs	r0, #14
+     42a:	9000 9fe7 	tjl	13fc <analog_read>
+     42e:	ec01      	tadds	r1, r0, #0
+     430:	03a9      	tbclrs	r1, r5
+     432:	0321      	tors	r1, r4
+     434:	f609      	tshftls	r1, r1, #24
+     436:	fe09      	tshftrs	r1, r1, #24
+     438:	a00e      	tmovs	r0, #14
+     43a:	9000 9ff5 	tjl	1428 <analog_write>
+     43e:	a27e      	tmovs	r2, #126	; 0x7e
+     440:	0b96      	tloadr	r3, [pc, #600]	; (69c <main+0x3c8>)
+     442:	401a      	tstorerb	r2, [r3, #0]
+     444:	bb05      	tsubs	r3, #5
+     446:	481a      	tloadrb	r2, [r3, #0]
+     448:	0322      	tors	r2, r4
+     44a:	f612      	tshftls	r2, r2, #24
+     44c:	fe12      	tshftrs	r2, r2, #24
+     44e:	401a      	tstorerb	r2, [r3, #0]
+     450:	a202      	tmovs	r2, #2
+     452:	b327      	tadds	r3, #39	; 0x27
+     454:	401a      	tstorerb	r2, [r3, #0]
+     456:	bb1a      	tsubs	r3, #26
+     458:	4819      	tloadrb	r1, [r3, #0]
+     45a:	0391      	tbclrs	r1, r2
+     45c:	4019      	tstorerb	r1, [r3, #0]
+     45e:	a0bd      	tmovs	r0, #189	; 0xbd
+     460:	9000 9fcc 	tjl	13fc <analog_read>
+     464:	a302      	tmovs	r3, #2
+     466:	ec01      	tadds	r1, r0, #0
+     468:	0319      	tors	r1, r3
+     46a:	f609      	tshftls	r1, r1, #24
+     46c:	fe09      	tshftrs	r1, r1, #24
+     46e:	a0bd      	tmovs	r0, #189	; 0xbd
+     470:	9000 9fda 	tjl	1428 <analog_write>
+     474:	a204      	tmovs	r2, #4
+     476:	0b8a      	tloadr	r3, [pc, #552]	; (6a0 <main+0x3cc>)
+     478:	401a      	tstorerb	r2, [r3, #0]
+     47a:	0e8a      	tloadr	r6, [pc, #552]	; (6a4 <main+0x3d0>)
+     47c:	f433      	tshftls	r3, r6, #16
+     47e:	fc1b      	tshftrs	r3, r3, #16
+     480:	3303      	tstorer	r3, [sp, #12]
+     482:	0d89      	tloadr	r5, [pc, #548]	; (6a8 <main+0x3d4>)
+     484:	3502      	tstorer	r5, [sp, #8]
+     486:	a200      	tmovs	r2, #0
+     488:	3201      	tstorer	r2, [sp, #4]
+     48a:	0b88      	tloadr	r3, [pc, #544]	; (6ac <main+0x3d8>)
+     48c:	069a      	tmov	sl, r3
+     48e:	a002      	tmovs	r0, #2
+     490:	0683      	tmov	fp, r0
+     492:	0987      	tloadr	r1, [pc, #540]	; (6b0 <main+0x3dc>)
+     494:	0688      	tmov	r8, r1
+     496:	0f87      	tloadr	r7, [pc, #540]	; (6b4 <main+0x3e0>)
+     498:	a401      	tmovs	r4, #1
+     49a:	0652      	tmov	r2, sl
+     49c:	4813      	tloadrb	r3, [r2, #0]
+     49e:	ab00      	tcmp	r3, #0
+     4a0:	c100      	tjne.n	4a4 <main+0x1d0>
+     4a2:	809a      	tj.n	5da <main+0x306>
+     4a4:	0884      	tloadr	r0, [pc, #528]	; (6b8 <main+0x3e4>)
+     4a6:	4803      	tloadrb	r3, [r0, #0]
+     4a8:	0659      	tmov	r1, fp
+     4aa:	0219      	tnand	r1, r3
+     4ac:	c000      	tjeq.n	4b0 <main+0x1dc>
+     4ae:	8094      	tj.n	5da <main+0x306>
+     4b0:	0642      	tmov	r2, r8
+     4b2:	4813      	tloadrb	r3, [r2, #0]
+     4b4:	a002      	tmovs	r0, #2
+     4b6:	0303      	tors	r3, r0
+     4b8:	f61b      	tshftls	r3, r3, #24
+     4ba:	fe1b      	tshftrs	r3, r3, #24
+     4bc:	4013      	tstorerb	r3, [r2, #0]
+     4be:	483b      	tloadrb	r3, [r7, #0]
+     4c0:	021c      	tnand	r4, r3
+     4c2:	c0fc      	tjeq.n	4be <main+0x1ea>
+     4c4:	a081      	tmovs	r0, #129	; 0x81
+     4c6:	f041      	tshftls	r1, r0, #1
+     4c8:	0689      	tmov	r9, r1
+     4ca:	0652      	tmov	r2, sl
+     4cc:	4813      	tloadrb	r3, [r2, #0]
+     4ce:	ab01      	tcmp	r3, #1
+     4d0:	c137      	tjne.n	542 <main+0x26e>
+     4d2:	0979      	tloadr	r1, [pc, #484]	; (6b8 <main+0x3e4>)
+     4d4:	480b      	tloadrb	r3, [r1, #0]
+     4d6:	065a      	tmov	r2, fp
+     4d8:	0013      	tands	r3, r2
+     4da:	c11e      	tjne.n	51a <main+0x246>
+     4dc:	3802      	tloadr	r0, [sp, #8]
+     4de:	0649      	tmov	r1, r9
+     4e0:	1c42      	tloadrb	r2, [r0, r1]
+     4e2:	aa00      	tcmp	r2, #0
+     4e4:	c019      	tjeq.n	51a <main+0x246>
+     4e6:	1443      	tstorerb	r3, [r0, r1]
+     4e8:	0a6f      	tloadr	r2, [pc, #444]	; (6a8 <main+0x3d4>)
+     4ea:	0290      	tcmp	r0, r2
+     4ec:	c100      	tjne.n	4f0 <main+0x21c>
+     4ee:	8136      	tj.n	75e <main+0x48a>
+     4f0:	0b6d      	tloadr	r3, [pc, #436]	; (6a8 <main+0x3d4>)
+     4f2:	3302      	tstorer	r3, [sp, #8]
+     4f4:	0659      	tmov	r1, fp
+     4f6:	0640      	tmov	r0, r8
+     4f8:	4001      	tstorerb	r1, [r0, #0]
+     4fa:	3a02      	tloadr	r2, [sp, #8]
+     4fc:	0648      	tmov	r0, r9
+     4fe:	1c13      	tloadrb	r3, [r2, r0]
+     500:	ab00      	tcmp	r3, #0
+     502:	c00a      	tjeq.n	51a <main+0x246>
+     504:	483b      	tloadrb	r3, [r7, #0]
+     506:	021c      	tnand	r4, r3
+     508:	c0fc      	tjeq.n	504 <main+0x230>
+     50a:	3902      	tloadr	r1, [sp, #8]
+     50c:	f40b      	tshftls	r3, r1, #16
+     50e:	fc1b      	tshftrs	r3, r3, #16
+     510:	0a6a      	tloadr	r2, [pc, #424]	; (6bc <main+0x3e8>)
+     512:	2013      	tstorerh	r3, [r2, #0]
+     514:	0658      	tmov	r0, fp
+     516:	0b68      	tloadr	r3, [pc, #416]	; (6b8 <main+0x3e4>)
+     518:	4018      	tstorerb	r0, [r3, #0]
+     51a:	0649      	tmov	r1, r9
+     51c:	1c6b      	tloadrb	r3, [r5, r1]
+     51e:	ab00      	tcmp	r3, #0
+     520:	c100      	tjne.n	524 <main+0x250>
+     522:	80db      	tj.n	6dc <main+0x408>
+     524:	0640      	tmov	r0, r8
+     526:	4803      	tloadrb	r3, [r0, #0]
+     528:	021c      	tnand	r4, r3
+     52a:	c0ce      	tjeq.n	4ca <main+0x1f6>
+     52c:	0964      	tloadr	r1, [pc, #400]	; (6c0 <main+0x3ec>)
+     52e:	580b      	tloadr	r3, [r1, #0]
+     530:	ab00      	tcmp	r3, #0
+     532:	c000      	tjeq.n	536 <main+0x262>
+     534:	8117      	tj.n	766 <main+0x492>
+     536:	0643      	tmov	r3, r8
+     538:	401c      	tstorerb	r4, [r3, #0]
+     53a:	0652      	tmov	r2, sl
+     53c:	4813      	tloadrb	r3, [r2, #0]
+     53e:	ab01      	tcmp	r3, #1
+     540:	c0c7      	tjeq.n	4d2 <main+0x1fe>
+     542:	0860      	tloadr	r0, [pc, #384]	; (6c4 <main+0x3f0>)
+     544:	0681      	tmov	r9, r0
+     546:	a008      	tmovs	r0, #8
+     548:	0240      	tnegs	r0, r0
+     54a:	0481      	tadd	r9, r0
+     54c:	8003      	tj.n	556 <main+0x282>
+     54e:	0640      	tmov	r0, r8
+     550:	4803      	tloadrb	r3, [r0, #0]
+     552:	021c      	tnand	r4, r3
+     554:	c136      	tjne.n	5c4 <main+0x2f0>
+     556:	0651      	tmov	r1, sl
+     558:	480b      	tloadrb	r3, [r1, #0]
+     55a:	ab02      	tcmp	r3, #2
+     55c:	c13d      	tjne.n	5da <main+0x306>
+     55e:	3801      	tloadr	r0, [sp, #4]
+     560:	0958      	tloadr	r1, [pc, #352]	; (6c4 <main+0x3f0>)
+     562:	a204      	tmovs	r2, #4
+     564:	9000 9d04 	tjl	f70 <swire_read_bytes>
+     568:	f400      	tshftls	r0, r0, #16
+     56a:	fc00      	tshftrs	r0, r0, #16
+     56c:	064b      	tmov	r3, r9
+     56e:	20d8      	tstorerh	r0, [r3, #6]
+     570:	a804      	tcmp	r0, #4
+     572:	c1ec      	tjne.n	54e <main+0x27a>
+     574:	0854      	tloadr	r0, [pc, #336]	; (6c8 <main+0x3f4>)
+     576:	5802      	tloadr	r2, [r0, #0]
+     578:	aa00      	tcmp	r2, #0
+     57a:	c000      	tjeq.n	57e <main+0x2aa>
+     57c:	80e9      	tj.n	752 <main+0x47e>
+     57e:	a200      	tmovs	r2, #0
+     580:	0651      	tmov	r1, sl
+     582:	400a      	tstorerb	r2, [r1, #0]
+     584:	a308      	tmovs	r3, #8
+     586:	5033      	tstorer	r3, [r6, #0]
+     588:	5831      	tloadr	r1, [r6, #0]
+     58a:	0850      	tloadr	r0, [pc, #320]	; (6cc <main+0x3f8>)
+     58c:	9000 9ef8 	tjl	1380 <crcFast>
+     590:	5833      	tloadr	r3, [r6, #0]
+     592:	e8f2      	tadds	r2, r6, r3
+     594:	4110      	tstorerb	r0, [r2, #4]
+     596:	b301      	tadds	r3, #1
+     598:	5033      	tstorer	r3, [r6, #0]
+     59a:	5833      	tloadr	r3, [r6, #0]
+     59c:	e8f2      	tadds	r2, r6, r3
+     59e:	fa00      	tshftrs	r0, r0, #8
+     5a0:	4110      	tstorerb	r0, [r2, #4]
+     5a2:	b301      	tadds	r3, #1
+     5a4:	5033      	tstorer	r3, [r6, #0]
+     5a6:	483b      	tloadrb	r3, [r7, #0]
+     5a8:	021c      	tnand	r4, r3
+     5aa:	c0fc      	tjeq.n	5a6 <main+0x2d2>
+     5ac:	0668      	tmov	r0, sp
+     5ae:	a10c      	tmovs	r1, #12
+     5b0:	1a09      	tloadrh	r1, [r1, r0]
+     5b2:	0842      	tloadr	r0, [pc, #264]	; (6bc <main+0x3e8>)
+     5b4:	2001      	tstorerh	r1, [r0, #0]
+     5b6:	065b      	tmov	r3, fp
+     5b8:	0a3f      	tloadr	r2, [pc, #252]	; (6b8 <main+0x3e4>)
+     5ba:	4013      	tstorerb	r3, [r2, #0]
+     5bc:	0640      	tmov	r0, r8
+     5be:	4803      	tloadrb	r3, [r0, #0]
+     5c0:	021c      	tnand	r4, r3
+     5c2:	c0c8      	tjeq.n	556 <main+0x282>
+     5c4:	093e      	tloadr	r1, [pc, #248]	; (6c0 <main+0x3ec>)
+     5c6:	580b      	tloadr	r3, [r1, #0]
+     5c8:	ab00      	tcmp	r3, #0
+     5ca:	c000      	tjeq.n	5ce <main+0x2fa>
+     5cc:	80ee      	tj.n	7ac <main+0x4d8>
+     5ce:	0643      	tmov	r3, r8
+     5d0:	401c      	tstorerb	r4, [r3, #0]
+     5d2:	0651      	tmov	r1, sl
+     5d4:	480b      	tloadrb	r3, [r1, #0]
+     5d6:	ab02      	tcmp	r3, #2
+     5d8:	c0c1      	tjeq.n	55e <main+0x28a>
+     5da:	0a37      	tloadr	r2, [pc, #220]	; (6b8 <main+0x3e4>)
+     5dc:	4813      	tloadrb	r3, [r2, #0]
+     5de:	0658      	tmov	r0, fp
+     5e0:	0218      	tnand	r0, r3
+     5e2:	c000      	tjeq.n	5e6 <main+0x312>
+     5e4:	8759      	tj.n	49a <main+0x1c6>
+     5e6:	093a      	tloadr	r1, [pc, #232]	; (6d0 <main+0x3fc>)
+     5e8:	480b      	tloadrb	r3, [r1, #0]
+     5ea:	083a      	tloadr	r0, [pc, #232]	; (6d4 <main+0x400>)
+     5ec:	4802      	tloadrb	r2, [r0, #0]
+     5ee:	029a      	tcmp	r2, r3
+     5f0:	c005      	tjeq.n	5fe <main+0x32a>
+     5f2:	4003      	tstorerb	r3, [r0, #0]
+     5f4:	0838      	tloadr	r0, [pc, #224]	; (6d8 <main+0x404>)
+     5f6:	9000 9f2d 	tjl	1454 <sleep_us>
+     5fa:	97ff 9d5f 	tjl	bc <uart_init>
+     5fe:	0641      	tmov	r1, r8
+     600:	480b      	tloadrb	r3, [r1, #0]
+     602:	021c      	tnand	r4, r3
+     604:	c100      	tjne.n	608 <main+0x334>
+     606:	8748      	tj.n	49a <main+0x1c6>
+     608:	0a2d      	tloadr	r2, [pc, #180]	; (6c0 <main+0x3ec>)
+     60a:	5812      	tloadr	r2, [r2, #0]
+     60c:	0691      	tmov	r9, r2
+     60e:	a304      	tmovs	r3, #4
+     610:	5033      	tstorer	r3, [r6, #0]
+     612:	082b      	tloadr	r0, [pc, #172]	; (6c0 <main+0x3ec>)
+     614:	4903      	tloadrb	r3, [r0, #4]
+     616:	5073      	tstorer	r3, [r6, #4]
+     618:	a105      	tmovs	r1, #5
+     61a:	0589      	tcmp	r9, r1
+     61c:	c900      	tjls.n	620 <main+0x34c>
+     61e:	80a9      	tj.n	774 <main+0x4a0>
+     620:	065a      	tmov	r2, fp
+     622:	4172      	tstorerb	r2, [r6, #5]
+     624:	0642      	tmov	r2, r8
+     626:	4014      	tstorerb	r4, [r2, #0]
+     628:	5833      	tloadr	r3, [r6, #0]
+     62a:	ab00      	tcmp	r3, #0
+     62c:	c100      	tjne.n	630 <main+0x35c>
+     62e:	8734      	tj.n	49a <main+0x1c6>
+     630:	ec30      	tadds	r0, r6, #0
+     632:	d802      	tloadm	r0!, {r1}
+     634:	9000 9ea4 	tjl	1380 <crcFast>
+     638:	5833      	tloadr	r3, [r6, #0]
+     63a:	e8f2      	tadds	r2, r6, r3
+     63c:	4110      	tstorerb	r0, [r2, #4]
+     63e:	b301      	tadds	r3, #1
+     640:	5033      	tstorer	r3, [r6, #0]
+     642:	5833      	tloadr	r3, [r6, #0]
+     644:	e8f2      	tadds	r2, r6, r3
+     646:	fa00      	tshftrs	r0, r0, #8
+     648:	4110      	tstorerb	r0, [r2, #4]
+     64a:	b301      	tadds	r3, #1
+     64c:	5033      	tstorer	r3, [r6, #0]
+     64e:	483b      	tloadrb	r3, [r7, #0]
+     650:	021c      	tnand	r4, r3
+     652:	c0fc      	tjeq.n	64e <main+0x37a>
+     654:	0b19      	tloadr	r3, [pc, #100]	; (6bc <main+0x3e8>)
+     656:	0668      	tmov	r0, sp
+     658:	a10c      	tmovs	r1, #12
+     65a:	1a08      	tloadrh	r0, [r1, r0]
+     65c:	2018      	tstorerh	r0, [r3, #0]
+     65e:	065a      	tmov	r2, fp
+     660:	0915      	tloadr	r1, [pc, #84]	; (6b8 <main+0x3e4>)
+     662:	400a      	tstorerb	r2, [r1, #0]
+     664:	8719      	tj.n	49a <main+0x1c6>
+     666:	46c0      	tnop			; (mov r8, r8)
+     668:	00800643 	taddeq	r0, r0, r3, asr #12
+     66c:	00800060 	taddeq	r0, r0, r0, rrx
+     670:	00800c20 	taddeq	r0, r0, r0, lsr #24
+     674:	0000300f 	tandeq	r3, r0, pc
+     678:	00800064 	taddeq	r0, r0, r4, rrx
+     67c:	008005af 	taddeq	r0, r0, pc, lsr #11
+     680:	00800598 	umulleq	r0, r0, r8, r5
+     684:	0080059b 	umulleq	r0, r0, fp, r5
+     688:	0080059a 	umulleq	r0, r0, sl, r5
+     68c:	0080059d 	umulleq	r0, r0, sp, r5
+     690:	0080058b 	taddeq	r0, r0, fp, lsl #11
+     694:	0080058d 	taddeq	r0, r0, sp, lsl #11
+     698:	0080074f 	taddeq	r0, r0, pc, asr #14
+     69c:	00800586 	taddeq	r0, r0, r6, lsl #11
+     6a0:	008005aa 	taddeq	r0, r0, sl, lsr #11
+     6a4:	00842a30 	taddeq	r2, r4, r0, lsr sl
+     6a8:	00842824 	taddeq	r2, r4, r4, lsr #16
+     6ac:	00842a2c 	taddeq	r2, r4, ip, lsr #20
+     6b0:	00800c26 	taddeq	r0, r0, r6, lsr #24
+     6b4:	0080009e 	umulleq	r0, r0, lr, r0
+     6b8:	00800c24 	taddeq	r0, r0, r4, lsr #24
+     6bc:	00800c04 	taddeq	r0, r0, r4, lsl #24
+     6c0:	00842e54 	taddeq	r2, r4, r4, asr lr
+     6c4:	00842a38 	taddeq	r2, r4, r8, lsr sl
+     6c8:	00842e48 	taddeq	r2, r4, r8, asr #28
+     6cc:	00842a34 	taddeq	r2, r4, r4, lsr sl
+     6d0:	00842814 	taddeq	r2, r4, r4, lsl r8
+     6d4:	00842a2a 	taddeq	r2, r4, sl, lsr #20
+     6d8:	0000015f 	tandeq	r0, r0, pc, asr r1
+     6dc:	3801      	tloadr	r0, [sp, #4]
+     6de:	ec29      	tadds	r1, r5, #0
+     6e0:	97ff 9dba 	tjl	258 <task_sws_print>
+     6e4:	a3ff      	tmovs	r3, #255	; 0xff
+     6e6:	ec1a      	tadds	r2, r3, #0
+     6e8:	0002      	tands	r2, r0
+     6ea:	4829      	tloadrb	r1, [r5, #0]
+     6ec:	402a      	tstorerb	r2, [r5, #0]
+     6ee:	fa02      	tshftrs	r2, r0, #8
+     6f0:	001a      	tands	r2, r3
+     6f2:	4869      	tloadrb	r1, [r5, #1]
+     6f4:	406a      	tstorerb	r2, [r5, #1]
+     6f6:	fc02      	tshftrs	r2, r0, #16
+     6f8:	0013      	tands	r3, r2
+     6fa:	48aa      	tloadrb	r2, [r5, #2]
+     6fc:	40ab      	tstorerb	r3, [r5, #2]
+     6fe:	fe00      	tshftrs	r0, r0, #24
+     700:	48eb      	tloadrb	r3, [r5, #3]
+     702:	40e8      	tstorerb	r0, [r5, #3]
+     704:	482a      	tloadrb	r2, [r5, #0]
+     706:	486b      	tloadrb	r3, [r5, #1]
+     708:	f21b      	tshftls	r3, r3, #8
+     70a:	0313      	tors	r3, r2
+     70c:	48aa      	tloadrb	r2, [r5, #2]
+     70e:	f412      	tshftls	r2, r2, #16
+     710:	0313      	tors	r3, r2
+     712:	48ea      	tloadrb	r2, [r5, #3]
+     714:	f612      	tshftls	r2, r2, #24
+     716:	031a      	tors	r2, r3
+     718:	c100      	tjne.n	71c <main+0x448>
+     71a:	8703      	tj.n	524 <main+0x250>
+     71c:	064a      	tmov	r2, r9
+     71e:	14ac      	tstorerb	r4, [r5, r2]
+     720:	0acc      	tloadr	r2, [pc, #816]	; (a54 <main+0x780>)
+     722:	ec13      	tadds	r3, r2, #0
+     724:	029d      	tcmp	r5, r3
+     726:	c022      	tjeq.n	76e <main+0x49a>
+     728:	0648      	tmov	r0, r9
+     72a:	1c13      	tloadrb	r3, [r2, r0]
+     72c:	ab00      	tcmp	r3, #0
+     72e:	c10e      	tjne.n	74e <main+0x47a>
+     730:	065b      	tmov	r3, fp
+     732:	0641      	tmov	r1, r8
+     734:	400b      	tstorerb	r3, [r1, #0]
+     736:	483b      	tloadrb	r3, [r7, #0]
+     738:	021c      	tnand	r4, r3
+     73a:	c0fc      	tjeq.n	736 <main+0x462>
+     73c:	f42d      	tshftls	r5, r5, #16
+     73e:	fc2d      	tshftrs	r5, r5, #16
+     740:	08c5      	tloadr	r0, [pc, #788]	; (a58 <main+0x784>)
+     742:	2005      	tstorerh	r5, [r0, #0]
+     744:	065b      	tmov	r3, fp
+     746:	09c5      	tloadr	r1, [pc, #788]	; (a5c <main+0x788>)
+     748:	400b      	tstorerb	r3, [r1, #0]
+     74a:	ec15      	tadds	r5, r2, #0
+     74c:	86ea      	tj.n	524 <main+0x250>
+     74e:	ec15      	tadds	r5, r2, #0
+     750:	86e8      	tj.n	524 <main+0x250>
+     752:	5840      	tloadr	r0, [r0, #4]
+     754:	09c2      	tloadr	r1, [pc, #776]	; (a60 <main+0x78c>)
+     756:	b108      	tadds	r1, #8
+     758:	9000 9bd2 	tjl	f00 <swire_write_bytes>
+     75c:	870f      	tj.n	57e <main+0x2aa>
+     75e:	b004      	tadds	r0, #4
+     760:	b0ff      	tadds	r0, #255	; 0xff
+     762:	3002      	tstorer	r0, [sp, #8]
+     764:	86c6      	tj.n	4f4 <main+0x220>
+     766:	a300      	tmovs	r3, #0
+     768:	0652      	tmov	r2, sl
+     76a:	4013      	tstorerb	r3, [r2, #0]
+     76c:	86e9      	tj.n	542 <main+0x26e>
+     76e:	ed2a      	tadds	r2, r5, #4
+     770:	b2ff      	tadds	r2, #255	; 0xff
+     772:	87d9      	tj.n	728 <main+0x454>
+     774:	08bb      	tloadr	r0, [pc, #748]	; (a64 <main+0x790>)
+     776:	b004      	tadds	r0, #4
+     778:	ec11      	tadds	r1, r2, #0
+     77a:	9000 9e01 	tjl	1380 <crcFast>
+     77e:	a800      	tcmp	r0, #0
+     780:	c004      	tjeq.n	78c <main+0x4b8>
+     782:	4932      	tloadrb	r2, [r6, #4]
+     784:	a305      	tmovs	r3, #5
+     786:	0313      	tors	r3, r2
+     788:	4133      	tstorerb	r3, [r6, #4]
+     78a:	874b      	tj.n	624 <main+0x350>
+     78c:	09b5      	tloadr	r1, [pc, #724]	; (a64 <main+0x790>)
+     78e:	ec0b      	tadds	r3, r1, #0
+     790:	044b      	tadd	r3, r9
+     792:	4118      	tstorerb	r0, [r3, #4]
+     794:	584b      	tloadr	r3, [r1, #4]
+     796:	fa1b      	tshftrs	r3, r3, #8
+     798:	3301      	tstorer	r3, [sp, #4]
+     79a:	a306      	tmovs	r3, #6
+     79c:	025b      	tnegs	r3, r3
+     79e:	0499      	tadd	r9, r3
+     7a0:	490b      	tloadrb	r3, [r1, #4]
+     7a2:	ab14      	tcmp	r3, #20
+     7a4:	c906      	tjls.n	7b4 <main+0x4e0>
+     7a6:	4174      	tstorerb	r4, [r6, #5]
+     7a8:	5034      	tstorer	r4, [r6, #0]
+     7aa:	873b      	tj.n	624 <main+0x350>
+     7ac:	a300      	tmovs	r3, #0
+     7ae:	0652      	tmov	r2, sl
+     7b0:	4013      	tstorerb	r3, [r2, #0]
+     7b2:	8712      	tj.n	5da <main+0x306>
+     7b4:	f09b      	tshftls	r3, r3, #2
+     7b6:	08ac      	tloadr	r0, [pc, #688]	; (a68 <main+0x794>)
+     7b8:	18c3      	tloadr	r3, [r0, r3]
+     7ba:	069f      	tmov	pc, r3
+     7bc:	a002      	tmovs	r0, #2
+     7be:	0581      	tcmp	r9, r0
+     7c0:	c900      	tjls.n	7c4 <main+0x4f0>
+     7c2:	81f9      	tj.n	bb8 <main+0x8e4>
+     7c4:	0658      	tmov	r0, fp
+     7c6:	4170      	tstorerb	r0, [r6, #5]
+     7c8:	872c      	tj.n	624 <main+0x350>
+     7ca:	a380      	tmovs	r3, #128	; 0x80
+     7cc:	f0db      	tshftls	r3, r3, #3
+     7ce:	0599      	tcmp	r9, r3
+     7d0:	c900      	tjls.n	7d4 <main+0x500>
+     7d2:	8725      	tj.n	620 <main+0x34c>
+     7d4:	08a3      	tloadr	r0, [pc, #652]	; (a64 <main+0x790>)
+     7d6:	28c2      	tloadrh	r2, [r0, #6]
+     7d8:	029a      	tcmp	r2, r3
+     7da:	c900      	tjls.n	7de <main+0x50a>
+     7dc:	20c3      	tstorerh	r3, [r0, #6]
+     7de:	0aa1      	tloadr	r2, [pc, #644]	; (a64 <main+0x790>)
+     7e0:	28d3      	tloadrh	r3, [r2, #6]
+     7e2:	08a2      	tloadr	r0, [pc, #648]	; (a6c <main+0x798>)
+     7e4:	0649      	tmov	r1, r9
+     7e6:	0aa2      	tloadr	r2, [pc, #648]	; (a70 <main+0x79c>)
+     7e8:	9000 9d1a 	tjl	1220 <espi_wr_rd>
+     7ec:	a800      	tcmp	r0, #0
+     7ee:	c100      	tjne.n	7f2 <main+0x51e>
+     7f0:	8215      	tj.n	c1e <main+0x94a>
+     7f2:	0b9f      	tloadr	r3, [pc, #636]	; (a70 <main+0x79c>)
+     7f4:	bb08      	tsubs	r3, #8
+     7f6:	4158      	tstorerb	r0, [r3, #5]
+     7f8:	8714      	tj.n	624 <main+0x350>
+     7fa:	064b      	tmov	r3, r9
+     7fc:	ee5a      	tsubs	r2, r3, #1
+     7fe:	0193      	tsubcs	r3, r2
+     800:	a004      	tmovs	r0, #4
+     802:	0240      	tnegs	r0, r0
+     804:	ec02      	tadds	r2, r0, #0
+     806:	044a      	tadd	r2, r9
+     808:	aa03      	tcmp	r2, #3
+     80a:	c900      	tjls.n	80e <main+0x53a>
+     80c:	81e5      	tj.n	bda <main+0x906>
+     80e:	ab00      	tcmp	r3, #0
+     810:	c100      	tjne.n	814 <main+0x540>
+     812:	81e5      	tj.n	be0 <main+0x90c>
+     814:	0a95      	tloadr	r2, [pc, #596]	; (a6c <main+0x798>)
+     816:	4813      	tloadrb	r3, [r2, #0]
+     818:	0896      	tloadr	r0, [pc, #600]	; (a74 <main+0x7a0>)
+     81a:	4003      	tstorerb	r3, [r0, #0]
+     81c:	4853      	tloadrb	r3, [r2, #1]
+     81e:	4043      	tstorerb	r3, [r0, #1]
+     820:	4893      	tloadrb	r3, [r2, #2]
+     822:	4083      	tstorerb	r3, [r0, #2]
+     824:	a103      	tmovs	r1, #3
+     826:	0249      	tnegs	r1, r1
+     828:	ec0b      	tadds	r3, r1, #0
+     82a:	044b      	tadd	r3, r9
+     82c:	ec02      	tadds	r2, r0, #0
+     82e:	ba04      	tsubs	r2, #4
+     830:	5013      	tstorer	r3, [r2, #0]
+     832:	098e      	tloadr	r1, [pc, #568]	; (a6c <main+0x798>)
+     834:	b103      	tadds	r1, #3
+     836:	b208      	tadds	r2, #8
+     838:	ab00      	tcmp	r3, #0
+     83a:	c100      	tjne.n	83e <main+0x56a>
+     83c:	81d3      	tj.n	be6 <main+0x912>
+     83e:	bb01      	tsubs	r3, #1
+     840:	4808      	tloadrb	r0, [r1, #0]
+     842:	4010      	tstorerb	r0, [r2, #0]
+     844:	b201      	tadds	r2, #1
+     846:	b101      	tadds	r1, #1
+     848:	87f6      	tj.n	838 <main+0x564>
+     84a:	a001      	tmovs	r0, #1
+     84c:	0581      	tcmp	r9, r0
+     84e:	c975      	tjls.n	93c <main+0x668>
+     850:	0889      	tloadr	r0, [pc, #548]	; (a78 <main+0x7a4>)
+     852:	9001 9a09 	tjl	1c68 <espi_init>
+     856:	a800      	tcmp	r0, #0
+     858:	c100      	tjne.n	85c <main+0x588>
+     85a:	86e3      	tj.n	624 <main+0x350>
+     85c:	4170      	tstorerb	r0, [r6, #5]
+     85e:	86e1      	tj.n	624 <main+0x350>
+     860:	a380      	tmovs	r3, #128	; 0x80
+     862:	f0db      	tshftls	r3, r3, #3
+     864:	0599      	tcmp	r9, r3
+     866:	c800      	tjhi.n	86a <main+0x596>
+     868:	8181      	tj.n	b6e <main+0x89a>
+     86a:	065b      	tmov	r3, fp
+     86c:	4173      	tstorerb	r3, [r6, #5]
+     86e:	86d9      	tj.n	624 <main+0x350>
+     870:	a100      	tmovs	r1, #0
+     872:	0589      	tcmp	r9, r1
+     874:	c005      	tjeq.n	882 <main+0x5ae>
+     876:	a380      	tmovs	r3, #128	; 0x80
+     878:	f0db      	tshftls	r3, r3, #3
+     87a:	087a      	tloadr	r0, [pc, #488]	; (a64 <main+0x790>)
+     87c:	2902      	tloadrh	r2, [r0, #8]
+     87e:	029a      	tcmp	r2, r3
+     880:	c903      	tjls.n	88a <main+0x5b6>
+     882:	a380      	tmovs	r3, #128	; 0x80
+     884:	f0db      	tshftls	r3, r3, #3
+     886:	0977      	tloadr	r1, [pc, #476]	; (a64 <main+0x790>)
+     888:	210b      	tstorerh	r3, [r1, #8]
+     88a:	0a76      	tloadr	r2, [pc, #472]	; (a64 <main+0x790>)
+     88c:	2912      	tloadrh	r2, [r2, #8]
+     88e:	0691      	tmov	r9, r2
+     890:	3801      	tloadr	r0, [sp, #4]
+     892:	0977      	tloadr	r1, [pc, #476]	; (a70 <main+0x79c>)
+     894:	97ff 9cba 	tjl	20c <read_flash>
+     898:	ec01      	tadds	r1, r0, #0
+     89a:	0548      	tcmp	r0, r9
+     89c:	c100      	tjne.n	8a0 <main+0x5cc>
+     89e:	81ce      	tj.n	c3e <main+0x96a>
+     8a0:	0b73      	tloadr	r3, [pc, #460]	; (a70 <main+0x79c>)
+     8a2:	bb08      	tsubs	r3, #8
+     8a4:	a203      	tmovs	r2, #3
+     8a6:	415a      	tstorerb	r2, [r3, #5]
+     8a8:	86bc      	tj.n	624 <main+0x350>
+     8aa:	a305      	tmovs	r3, #5
+     8ac:	3304      	tstorer	r3, [sp, #16]
+     8ae:	97ff 9c61 	tjl	174 <_swire_set_fcs_low>
+     8b2:	a00c      	tmovs	r0, #12
+     8b4:	7904      	tadd	r1, sp, #16
+     8b6:	a201      	tmovs	r2, #1
+     8b8:	9000 9b22 	tjl	f00 <swire_write_bytes>
+     8bc:	a3a0      	tmovs	r3, #160	; 0xa0
+     8be:	f11b      	tshftls	r3, r3, #4
+     8c0:	3304      	tstorer	r3, [sp, #16]
+     8c2:	a00c      	tmovs	r0, #12
+     8c4:	7904      	tadd	r1, sp, #16
+     8c6:	a202      	tmovs	r2, #2
+     8c8:	9000 9b1a 	tjl	f00 <swire_write_bytes>
+     8cc:	a00c      	tmovs	r0, #12
+     8ce:	0968      	tloadr	r1, [pc, #416]	; (a70 <main+0x79c>)
+     8d0:	a201      	tmovs	r2, #1
+     8d2:	9000 9b4d 	tjl	f70 <swire_read_bytes>
+     8d6:	0966      	tloadr	r1, [pc, #408]	; (a70 <main+0x79c>)
+     8d8:	0689      	tmov	r9, r1
+     8da:	a108      	tmovs	r1, #8
+     8dc:	0249      	tnegs	r1, r1
+     8de:	0489      	tadd	r9, r1
+     8e0:	064a      	tmov	r2, r9
+     8e2:	20d0      	tstorerh	r0, [r2, #6]
+     8e4:	97ff 9c52 	tjl	18c <_swire_set_fcs_hi>
+     8e8:	0648      	tmov	r0, r9
+     8ea:	28c3      	tloadrh	r3, [r0, #6]
+     8ec:	ab01      	tcmp	r3, #1
+     8ee:	c001      	tjeq.n	8f4 <main+0x620>
+     8f0:	a203      	tmovs	r2, #3
+     8f2:	4142      	tstorerb	r2, [r0, #5]
+     8f4:	5832      	tloadr	r2, [r6, #0]
+     8f6:	e89b      	tadds	r3, r3, r2
+     8f8:	5033      	tstorer	r3, [r6, #0]
+     8fa:	8693      	tj.n	624 <main+0x350>
+     8fc:	a101      	tmovs	r1, #1
+     8fe:	0249      	tnegs	r1, r1
+     900:	ec0b      	tadds	r3, r1, #0
+     902:	044b      	tadd	r3, r9
+     904:	abff      	tcmp	r3, #255	; 0xff
+     906:	c900      	tjls.n	90a <main+0x636>
+     908:	868a      	tj.n	620 <main+0x34c>
+     90a:	3b01      	tloadr	r3, [sp, #4]
+     90c:	f618      	tshftls	r0, r3, #24
+     90e:	fe00      	tshftrs	r0, r0, #24
+     910:	0956      	tloadr	r1, [pc, #344]	; (a6c <main+0x798>)
+     912:	064a      	tmov	r2, r9
+     914:	9000 9c0c 	tjl	1130 <swire_write_ana>
+     918:	a800      	tcmp	r0, #0
+     91a:	c19f      	tjne.n	85c <main+0x588>
+     91c:	0648      	tmov	r0, r9
+     91e:	20f0      	tstorerh	r0, [r6, #6]
+     920:	5833      	tloadr	r3, [r6, #0]
+     922:	044b      	tadd	r3, r9
+     924:	5033      	tstorer	r3, [r6, #0]
+     926:	867d      	tj.n	624 <main+0x350>
+     928:	a300      	tmovs	r3, #0
+     92a:	0599      	tcmp	r9, r3
+     92c:	c006      	tjeq.n	93c <main+0x668>
+     92e:	084d      	tloadr	r0, [pc, #308]	; (a64 <main+0x790>)
+     930:	2902      	tloadrh	r2, [r0, #8]
+     932:	a380      	tmovs	r3, #128	; 0x80
+     934:	f05b      	tshftls	r3, r3, #1
+     936:	029a      	tcmp	r2, r3
+     938:	c800      	tjhi.n	93c <main+0x668>
+     93a:	815e      	tj.n	bfa <main+0x926>
+     93c:	0659      	tmov	r1, fp
+     93e:	4171      	tstorerb	r1, [r6, #5]
+     940:	8670      	tj.n	624 <main+0x350>
+     942:	a001      	tmovs	r0, #1
+     944:	0240      	tnegs	r0, r0
+     946:	ec03      	tadds	r3, r0, #0
+     948:	044b      	tadd	r3, r9
+     94a:	abff      	tcmp	r3, #255	; 0xff
+     94c:	c8f6      	tjhi.n	93c <main+0x668>
+     94e:	a006      	tmovs	r0, #6
+     950:	97ff 9c4c 	tjl	1ec <swire_fcmd>
+     954:	a002      	tmovs	r0, #2
+     956:	3901      	tloadr	r1, [sp, #4]
+     958:	97ff 9c24 	tjl	1a4 <_swire_fcmd_faddr>
+     95c:	a201      	tmovs	r2, #1
+     95e:	0591      	tcmp	r9, r2
+     960:	c100      	tjne.n	964 <main+0x690>
+     962:	8173      	tj.n	c4c <main+0x978>
+     964:	a00c      	tmovs	r0, #12
+     966:	0941      	tloadr	r1, [pc, #260]	; (a6c <main+0x798>)
+     968:	064a      	tmov	r2, r9
+     96a:	9000 9b37 	tjl	fdc <swire_fifo_write>
+     96e:	20f0      	tstorerh	r0, [r6, #6]
+     970:	806d      	tj.n	a4e <main+0x77a>
+     972:	a100      	tmovs	r1, #0
+     974:	0589      	tcmp	r9, r1
+     976:	c005      	tjeq.n	984 <main+0x6b0>
+     978:	a380      	tmovs	r3, #128	; 0x80
+     97a:	f0db      	tshftls	r3, r3, #3
+     97c:	0839      	tloadr	r0, [pc, #228]	; (a64 <main+0x790>)
+     97e:	2902      	tloadrh	r2, [r0, #8]
+     980:	029a      	tcmp	r2, r3
+     982:	c903      	tjls.n	98c <main+0x6b8>
+     984:	a380      	tmovs	r3, #128	; 0x80
+     986:	f0db      	tshftls	r3, r3, #3
+     988:	0936      	tloadr	r1, [pc, #216]	; (a64 <main+0x790>)
+     98a:	210b      	tstorerh	r3, [r1, #8]
+     98c:	0a35      	tloadr	r2, [pc, #212]	; (a64 <main+0x790>)
+     98e:	2912      	tloadrh	r2, [r2, #8]
+     990:	0691      	tmov	r9, r2
+     992:	3801      	tloadr	r0, [sp, #4]
+     994:	0936      	tloadr	r1, [pc, #216]	; (a70 <main+0x79c>)
+     996:	97ff 9c39 	tjl	20c <read_flash>
+     99a:	f403      	tshftls	r3, r0, #16
+     99c:	fc1b      	tshftrs	r3, r3, #16
+     99e:	0a34      	tloadr	r2, [pc, #208]	; (a70 <main+0x79c>)
+     9a0:	ba08      	tsubs	r2, #8
+     9a2:	20d3      	tstorerh	r3, [r2, #6]
+     9a4:	054b      	tcmp	r3, r9
+     9a6:	c0a5      	tjeq.n	8f4 <main+0x620>
+     9a8:	a103      	tmovs	r1, #3
+     9aa:	4151      	tstorerb	r1, [r2, #5]
+     9ac:	87a2      	tj.n	8f4 <main+0x620>
+     9ae:	a101      	tmovs	r1, #1
+     9b0:	0249      	tnegs	r1, r1
+     9b2:	ec0a      	tadds	r2, r1, #0
+     9b4:	044a      	tadd	r2, r9
+     9b6:	0b31      	tloadr	r3, [pc, #196]	; (a7c <main+0x7a8>)
+     9b8:	029a      	tcmp	r2, r3
+     9ba:	c900      	tjls.n	9be <main+0x6ea>
+     9bc:	8630      	tj.n	620 <main+0x34c>
+     9be:	3801      	tloadr	r0, [sp, #4]
+     9c0:	092a      	tloadr	r1, [pc, #168]	; (a6c <main+0x798>)
+     9c2:	064a      	tmov	r2, r9
+     9c4:	9000 9b0a 	tjl	fdc <swire_fifo_write>
+     9c8:	20f0      	tstorerh	r0, [r6, #6]
+     9ca:	862b      	tj.n	624 <main+0x350>
+     9cc:	a300      	tmovs	r3, #0
+     9ce:	0599      	tcmp	r9, r3
+     9d0:	c005      	tjeq.n	9de <main+0x70a>
+     9d2:	a380      	tmovs	r3, #128	; 0x80
+     9d4:	f0db      	tshftls	r3, r3, #3
+     9d6:	0823      	tloadr	r0, [pc, #140]	; (a64 <main+0x790>)
+     9d8:	2902      	tloadrh	r2, [r0, #8]
+     9da:	029a      	tcmp	r2, r3
+     9dc:	c903      	tjls.n	9e6 <main+0x712>
+     9de:	a380      	tmovs	r3, #128	; 0x80
+     9e0:	f0db      	tshftls	r3, r3, #3
+     9e2:	0920      	tloadr	r1, [pc, #128]	; (a64 <main+0x790>)
+     9e4:	210b      	tstorerh	r3, [r1, #8]
+     9e6:	0b1f      	tloadr	r3, [pc, #124]	; (a64 <main+0x790>)
+     9e8:	291a      	tloadrh	r2, [r3, #8]
+     9ea:	3801      	tloadr	r0, [sp, #4]
+     9ec:	0920      	tloadr	r1, [pc, #128]	; (a70 <main+0x79c>)
+     9ee:	9000 9b13 	tjl	1018 <swire_fifo_read>
+     9f2:	f403      	tshftls	r3, r0, #16
+     9f4:	fc1b      	tshftrs	r3, r3, #16
+     9f6:	0a1e      	tloadr	r2, [pc, #120]	; (a70 <main+0x79c>)
+     9f8:	ba08      	tsubs	r2, #8
+     9fa:	20d3      	tstorerh	r3, [r2, #6]
+     9fc:	0819      	tloadr	r0, [pc, #100]	; (a64 <main+0x790>)
+     9fe:	2901      	tloadrh	r1, [r0, #8]
+     a00:	0299      	tcmp	r1, r3
+     a02:	c1d1      	tjne.n	9a8 <main+0x6d4>
+     a04:	8776      	tj.n	8f4 <main+0x620>
+     a06:	a103      	tmovs	r1, #3
+     a08:	0249      	tnegs	r1, r1
+     a0a:	ec0a      	tadds	r2, r1, #0
+     a0c:	044a      	tadd	r2, r9
+     a0e:	0b1c      	tloadr	r3, [pc, #112]	; (a80 <main+0x7ac>)
+     a10:	029a      	tcmp	r2, r3
+     a12:	c901      	tjls.n	a18 <main+0x744>
+     a14:	065a      	tmov	r2, fp
+     a16:	4172      	tstorerb	r2, [r6, #5]
+     a18:	a302      	tmovs	r3, #2
+     a1a:	025b      	tnegs	r3, r3
+     a1c:	0499      	tadd	r9, r3
+     a1e:	a380      	tmovs	r3, #128	; 0x80
+     a20:	f0db      	tshftls	r3, r3, #3
+     a22:	0810      	tloadr	r0, [pc, #64]	; (a64 <main+0x790>)
+     a24:	2902      	tloadrh	r2, [r0, #8]
+     a26:	029a      	tcmp	r2, r3
+     a28:	c900      	tjls.n	a2c <main+0x758>
+     a2a:	2103      	tstorerh	r3, [r0, #8]
+     a2c:	97ff 9ba2 	tjl	174 <_swire_set_fcs_low>
+     a30:	a201      	tmovs	r2, #1
+     a32:	0591      	tcmp	r9, r2
+     a34:	c100      	tjne.n	a38 <main+0x764>
+     a36:	80f5      	tj.n	c24 <main+0x950>
+     a38:	a00c      	tmovs	r0, #12
+     a3a:	0912      	tloadr	r1, [pc, #72]	; (a84 <main+0x7b0>)
+     a3c:	064a      	tmov	r2, r9
+     a3e:	9000 9acd 	tjl	fdc <swire_fifo_write>
+     a42:	20f0      	tstorerh	r0, [r6, #6]
+     a44:	0807      	tloadr	r0, [pc, #28]	; (a64 <main+0x790>)
+     a46:	2903      	tloadrh	r3, [r0, #8]
+     a48:	ab00      	tcmp	r3, #0
+     a4a:	c000      	tjeq.n	a4e <main+0x77a>
+     a4c:	8095      	tj.n	b7a <main+0x8a6>
+     a4e:	97ff 9b9d 	tjl	18c <_swire_set_fcs_hi>
+     a52:	85e7      	tj.n	624 <main+0x350>
+     a54:	00842824 	taddeq	r2, r4, r4, lsr #16
+     a58:	00800c04 	taddeq	r0, r0, r4, lsl #24
+     a5c:	00800c24 	taddeq	r0, r0, r4, lsr #24
+     a60:	00842e48 	taddeq	r2, r4, r8, asr #28
+     a64:	00842e54 	taddeq	r2, r4, r4, asr lr
+     a68:	00001e00 	tandeq	r1, r0, r0, lsl #28
+     a6c:	00842e5c 	taddeq	r2, r4, ip, asr lr
+     a70:	00842a38 	taddeq	r2, r4, r8, lsr sl
+     a74:	00842e4c 	taddeq	r2, r4, ip, asr #28
+     a78:	00842e59 	taddeq	r2, r4, r9, asr lr
+     a7c:	000003ff 	undefined instruction 0x000003ff
+     a80:	00000103 	tandeq	r0, r0, r3, lsl #2
+     a84:	00842e5e 	taddeq	r2, r4, lr, asr lr
+     a88:	a101      	tmovs	r1, #1
+     a8a:	0249      	tnegs	r1, r1
+     a8c:	ec0a      	tadds	r2, r1, #0
+     a8e:	044a      	tadd	r2, r9
+     a90:	0bcc      	tloadr	r3, [pc, #816]	; (dc4 <main+0xaf0>)
+     a92:	029a      	tcmp	r2, r3
+     a94:	c900      	tjls.n	a98 <main+0x7c4>
+     a96:	85c3      	tj.n	620 <main+0x34c>
+     a98:	3801      	tloadr	r0, [sp, #4]
+     a9a:	09cb      	tloadr	r1, [pc, #812]	; (dc8 <main+0xaf4>)
+     a9c:	064a      	tmov	r2, r9
+     a9e:	9000 9a2f 	tjl	f00 <swire_write_bytes>
+     aa2:	20f0      	tstorerh	r0, [r6, #6]
+     aa4:	85be      	tj.n	624 <main+0x350>
+     aa6:	a100      	tmovs	r1, #0
+     aa8:	0589      	tcmp	r9, r1
+     aaa:	c005      	tjeq.n	ab8 <main+0x7e4>
+     aac:	a380      	tmovs	r3, #128	; 0x80
+     aae:	f0db      	tshftls	r3, r3, #3
+     ab0:	08c6      	tloadr	r0, [pc, #792]	; (dcc <main+0xaf8>)
+     ab2:	2902      	tloadrh	r2, [r0, #8]
+     ab4:	029a      	tcmp	r2, r3
+     ab6:	c903      	tjls.n	ac0 <main+0x7ec>
+     ab8:	a380      	tmovs	r3, #128	; 0x80
+     aba:	f0db      	tshftls	r3, r3, #3
+     abc:	09c3      	tloadr	r1, [pc, #780]	; (dcc <main+0xaf8>)
+     abe:	210b      	tstorerh	r3, [r1, #8]
+     ac0:	0bc2      	tloadr	r3, [pc, #776]	; (dcc <main+0xaf8>)
+     ac2:	291a      	tloadrh	r2, [r3, #8]
+     ac4:	3801      	tloadr	r0, [sp, #4]
+     ac6:	09c2      	tloadr	r1, [pc, #776]	; (dd0 <main+0xafc>)
+     ac8:	9000 9a52 	tjl	f70 <swire_read_bytes>
+     acc:	8791      	tj.n	9f2 <main+0x71e>
+     ace:	a006      	tmovs	r0, #6
+     ad0:	97ff 9b8c 	tjl	1ec <swire_fcmd>
+     ad4:	a060      	tmovs	r0, #96	; 0x60
+     ad6:	97ff 9b89 	tjl	1ec <swire_fcmd>
+     ada:	97ff 9b57 	tjl	18c <_swire_set_fcs_hi>
+     ade:	85a1      	tj.n	624 <main+0x350>
+     ae0:	a006      	tmovs	r0, #6
+     ae2:	97ff 9b83 	tjl	1ec <swire_fcmd>
+     ae6:	a020      	tmovs	r0, #32
+     ae8:	3901      	tloadr	r1, [sp, #4]
+     aea:	97ff 9b5b 	tjl	1a4 <_swire_fcmd_faddr>
+     aee:	87ae      	tj.n	a4e <main+0x77a>
+     af0:	a39f      	tmovs	r3, #159	; 0x9f
+     af2:	3304      	tstorer	r3, [sp, #16]
+     af4:	97ff 9b3e 	tjl	174 <_swire_set_fcs_low>
+     af8:	a00c      	tmovs	r0, #12
+     afa:	7904      	tadd	r1, sp, #16
+     afc:	a201      	tmovs	r2, #1
+     afe:	9000 99ff 	tjl	f00 <swire_write_bytes>
+     b02:	a3a0      	tmovs	r3, #160	; 0xa0
+     b04:	f11b      	tshftls	r3, r3, #4
+     b06:	3304      	tstorer	r3, [sp, #16]
+     b08:	a00c      	tmovs	r0, #12
+     b0a:	7904      	tadd	r1, sp, #16
+     b0c:	a202      	tmovs	r2, #2
+     b0e:	9000 99f7 	tjl	f00 <swire_write_bytes>
+     b12:	a00c      	tmovs	r0, #12
+     b14:	09ae      	tloadr	r1, [pc, #696]	; (dd0 <main+0xafc>)
+     b16:	a203      	tmovs	r2, #3
+     b18:	9000 9a7e 	tjl	1018 <swire_fifo_read>
+     b1c:	0bac      	tloadr	r3, [pc, #688]	; (dd0 <main+0xafc>)
+     b1e:	0699      	tmov	r9, r3
+     b20:	a308      	tmovs	r3, #8
+     b22:	025b      	tnegs	r3, r3
+     b24:	0499      	tadd	r9, r3
+     b26:	0649      	tmov	r1, r9
+     b28:	20c8      	tstorerh	r0, [r1, #6]
+     b2a:	97ff 9b2f 	tjl	18c <_swire_set_fcs_hi>
+     b2e:	064a      	tmov	r2, r9
+     b30:	28d3      	tloadrh	r3, [r2, #6]
+     b32:	ab03      	tcmp	r3, #3
+     b34:	c100      	tjne.n	b38 <main+0x864>
+     b36:	86dd      	tj.n	8f4 <main+0x620>
+     b38:	a203      	tmovs	r2, #3
+     b3a:	0648      	tmov	r0, r9
+     b3c:	4142      	tstorerb	r2, [r0, #5]
+     b3e:	86d9      	tj.n	8f4 <main+0x620>
+     b40:	3901      	tloadr	r1, [sp, #4]
+     b42:	fa09      	tshftrs	r1, r1, #8
+     b44:	3101      	tstorer	r1, [sp, #4]
+     b46:	0aa1      	tloadr	r2, [pc, #644]	; (dcc <main+0xaf8>)
+     b48:	4953      	tloadrb	r3, [r2, #5]
+     b4a:	ab05      	tcmp	r3, #5
+     b4c:	c90b      	tjls.n	b66 <main+0x892>
+     b4e:	4174      	tstorerb	r4, [r6, #5]
+     b50:	8568      	tj.n	624 <main+0x350>
+     b52:	099e      	tloadr	r1, [pc, #632]	; (dcc <main+0xaf8>)
+     b54:	28c8      	tloadrh	r0, [r1, #6]
+     b56:	4949      	tloadrb	r1, [r1, #5]
+     b58:	9001 9838 	tjl	1bcc <egpio_set_up_down_resistor>
+     b5c:	a800      	tcmp	r0, #0
+     b5e:	c100      	tjne.n	b62 <main+0x88e>
+     b60:	8560      	tj.n	624 <main+0x350>
+     b62:	4170      	tstorerb	r0, [r6, #5]
+     b64:	855e      	tj.n	624 <main+0x350>
+     b66:	f09b      	tshftls	r3, r3, #2
+     b68:	089a      	tloadr	r0, [pc, #616]	; (dd4 <main+0xb00>)
+     b6a:	18c3      	tloadr	r3, [r0, r3]
+     b6c:	069f      	tmov	pc, r3
+     b6e:	a000      	tmovs	r0, #0
+     b70:	0581      	tcmp	r9, r0
+     b72:	c15d      	tjne.n	c30 <main+0x95c>
+     b74:	0651      	tmov	r1, sl
+     b76:	400c      	tstorerb	r4, [r1, #0]
+     b78:	8554      	tj.n	624 <main+0x350>
+     b7a:	a3a0      	tmovs	r3, #160	; 0xa0
+     b7c:	f11b      	tshftls	r3, r3, #4
+     b7e:	3304      	tstorer	r3, [sp, #16]
+     b80:	a00c      	tmovs	r0, #12
+     b82:	7904      	tadd	r1, sp, #16
+     b84:	a202      	tmovs	r2, #2
+     b86:	9000 99bb 	tjl	f00 <swire_write_bytes>
+     b8a:	0990      	tloadr	r1, [pc, #576]	; (dcc <main+0xaf8>)
+     b8c:	290a      	tloadrh	r2, [r1, #8]
+     b8e:	aa01      	tcmp	r2, #1
+     b90:	c02d      	tjeq.n	bee <main+0x91a>
+     b92:	a00c      	tmovs	r0, #12
+     b94:	098e      	tloadr	r1, [pc, #568]	; (dd0 <main+0xafc>)
+     b96:	9000 9a3f 	tjl	1018 <swire_fifo_read>
+     b9a:	3004      	tstorer	r0, [sp, #16]
+     b9c:	3b04      	tloadr	r3, [sp, #16]
+     b9e:	28f2      	tloadrh	r2, [r6, #6]
+     ba0:	e89a      	tadds	r2, r3, r2
+     ba2:	20f2      	tstorerh	r2, [r6, #6]
+     ba4:	0889      	tloadr	r0, [pc, #548]	; (dcc <main+0xaf8>)
+     ba6:	2902      	tloadrh	r2, [r0, #8]
+     ba8:	0293      	tcmp	r3, r2
+     baa:	c001      	tjeq.n	bb0 <main+0x8dc>
+     bac:	a203      	tmovs	r2, #3
+     bae:	4172      	tstorerb	r2, [r6, #5]
+     bb0:	5832      	tloadr	r2, [r6, #0]
+     bb2:	e8d3      	tadds	r3, r2, r3
+     bb4:	5033      	tstorer	r3, [r6, #0]
+     bb6:	874a      	tj.n	a4e <main+0x77a>
+     bb8:	0984      	tloadr	r1, [pc, #528]	; (dcc <main+0xaf8>)
+     bba:	2908      	tloadrh	r0, [r1, #8]
+     bbc:	4949      	tloadrb	r1, [r1, #5]
+     bbe:	0b83      	tloadr	r3, [pc, #524]	; (dcc <main+0xaf8>)
+     bc0:	499a      	tloadrb	r2, [r3, #6]
+     bc2:	49db      	tloadrb	r3, [r3, #7]
+     bc4:	069c      	tmov	ip, r3
+     bc6:	0b81      	tloadr	r3, [pc, #516]	; (dcc <main+0xaf8>)
+     bc8:	4a9b      	tloadrb	r3, [r3, #10]
+     bca:	3300      	tstorer	r3, [sp, #0]
+     bcc:	0663      	tmov	r3, ip
+     bce:	9001 982b 	tjl	1c28 <egpio_init>
+     bd2:	a800      	tcmp	r0, #0
+     bd4:	c100      	tjne.n	bd8 <main+0x904>
+     bd6:	8525      	tj.n	624 <main+0x350>
+     bd8:	8640      	tj.n	85c <main+0x588>
+     bda:	ab00      	tcmp	r3, #0
+     bdc:	c000      	tjeq.n	be0 <main+0x90c>
+     bde:	86ad      	tj.n	93c <main+0x668>
+     be0:	a300      	tmovs	r3, #0
+     be2:	0a7d      	tloadr	r2, [pc, #500]	; (dd8 <main+0xb04>)
+     be4:	5013      	tstorer	r3, [r2, #0]
+     be6:	0658      	tmov	r0, fp
+     be8:	0653      	tmov	r3, sl
+     bea:	4018      	tstorerb	r0, [r3, #0]
+     bec:	851a      	tj.n	624 <main+0x350>
+     bee:	a00c      	tmovs	r0, #12
+     bf0:	0977      	tloadr	r1, [pc, #476]	; (dd0 <main+0xafc>)
+     bf2:	9000 99bd 	tjl	f70 <swire_read_bytes>
+     bf6:	3004      	tstorer	r0, [sp, #16]
+     bf8:	87d0      	tj.n	b9c <main+0x8c8>
+     bfa:	3b01      	tloadr	r3, [sp, #4]
+     bfc:	f618      	tshftls	r0, r3, #24
+     bfe:	fe00      	tshftrs	r0, r0, #24
+     c00:	0973      	tloadr	r1, [pc, #460]	; (dd0 <main+0xafc>)
+     c02:	9000 9a5b 	tjl	10bc <swire_read_ana>
+     c06:	a800      	tcmp	r0, #0
+     c08:	c000      	tjeq.n	c0c <main+0x938>
+     c0a:	85f2      	tj.n	7f2 <main+0x51e>
+     c0c:	086f      	tloadr	r0, [pc, #444]	; (dcc <main+0xaf8>)
+     c0e:	2902      	tloadrh	r2, [r0, #8]
+     c10:	0b6f      	tloadr	r3, [pc, #444]	; (dd0 <main+0xafc>)
+     c12:	bb08      	tsubs	r3, #8
+     c14:	20da      	tstorerh	r2, [r3, #6]
+     c16:	5819      	tloadr	r1, [r3, #0]
+     c18:	e852      	tadds	r2, r2, r1
+     c1a:	501a      	tstorer	r2, [r3, #0]
+     c1c:	8502      	tj.n	624 <main+0x350>
+     c1e:	0b6b      	tloadr	r3, [pc, #428]	; (dcc <main+0xaf8>)
+     c20:	28da      	tloadrh	r2, [r3, #6]
+     c22:	87f5      	tj.n	c10 <main+0x93c>
+     c24:	a00c      	tmovs	r0, #12
+     c26:	096d      	tloadr	r1, [pc, #436]	; (ddc <main+0xb08>)
+     c28:	9000 996a 	tjl	f00 <swire_write_bytes>
+     c2c:	20f0      	tstorerh	r0, [r6, #6]
+     c2e:	8709      	tj.n	a44 <main+0x770>
+     c30:	3801      	tloadr	r0, [sp, #4]
+     c32:	0965      	tloadr	r1, [pc, #404]	; (dc8 <main+0xaf4>)
+     c34:	064a      	tmov	r2, r9
+     c36:	9000 9963 	tjl	f00 <swire_write_bytes>
+     c3a:	20f0      	tstorerh	r0, [r6, #6]
+     c3c:	879a      	tj.n	b74 <main+0x8a0>
+     c3e:	0864      	tloadr	r0, [pc, #400]	; (dd0 <main+0xafc>)
+     c40:	9000 9b9e 	tjl	1380 <crcFast>
+     c44:	0b62      	tloadr	r3, [pc, #392]	; (dd0 <main+0xafc>)
+     c46:	bb08      	tsubs	r3, #8
+     c48:	20d8      	tstorerh	r0, [r3, #6]
+     c4a:	84eb      	tj.n	624 <main+0x350>
+     c4c:	a00c      	tmovs	r0, #12
+     c4e:	095e      	tloadr	r1, [pc, #376]	; (dc8 <main+0xaf4>)
+     c50:	9000 9956 	tjl	f00 <swire_write_bytes>
+     c54:	20f0      	tstorerh	r0, [r6, #6]
+     c56:	86fa      	tj.n	a4e <main+0x77a>
+     c58:	0b61      	tloadr	r3, [pc, #388]	; (de0 <main+0xb0c>)
+     c5a:	481a      	tloadrb	r2, [r3, #0]
+     c5c:	a110      	tmovs	r1, #16
+     c5e:	038a      	tbclrs	r2, r1
+     c60:	401a      	tstorerb	r2, [r3, #0]
+     c62:	bb03      	tsubs	r3, #3
+     c64:	4819      	tloadrb	r1, [r3, #0]
+     c66:	a208      	tmovs	r2, #8
+     c68:	030a      	tors	r2, r1
+     c6a:	f612      	tshftls	r2, r2, #24
+     c6c:	fe12      	tshftrs	r2, r2, #24
+     c6e:	401a      	tstorerb	r2, [r3, #0]
+     c70:	bb10      	tsubs	r3, #16
+     c72:	4819      	tloadrb	r1, [r3, #0]
+     c74:	a210      	tmovs	r2, #16
+     c76:	030a      	tors	r2, r1
+     c78:	f612      	tshftls	r2, r2, #24
+     c7a:	fe12      	tshftrs	r2, r2, #24
+     c7c:	401a      	tstorerb	r2, [r3, #0]
+     c7e:	a0ff      	tmovs	r0, #255	; 0xff
+     c80:	a105      	tmovs	r1, #5
+     c82:	9000 98f3 	tjl	e6c <swire_write>
+     c86:	a0ff      	tmovs	r0, #255	; 0xff
+     c88:	a105      	tmovs	r1, #5
+     c8a:	9000 98ef 	tjl	e6c <swire_write>
+     c8e:	0b55      	tloadr	r3, [pc, #340]	; (de4 <main+0xb10>)
+     c90:	0699      	tmov	r9, r3
+     c92:	a305      	tmovs	r3, #5
+     c94:	0499      	tadd	r9, r3
+     c96:	800e      	tj.n	cb6 <main+0x9e2>
+     c98:	0952      	tloadr	r1, [pc, #328]	; (de4 <main+0xb10>)
+     c9a:	4848      	tloadrb	r0, [r1, #1]
+     c9c:	f400      	tshftls	r0, r0, #16
+     c9e:	488b      	tloadrb	r3, [r1, #2]
+     ca0:	f21b      	tshftls	r3, r3, #8
+     ca2:	0318      	tors	r0, r3
+     ca4:	48cb      	tloadrb	r3, [r1, #3]
+     ca6:	0318      	tors	r0, r3
+     ca8:	0649      	tmov	r1, r9
+     caa:	a201      	tmovs	r2, #1
+     cac:	9000 9928 	tjl	f00 <swire_write_bytes>
+     cb0:	3a01      	tloadr	r2, [sp, #4]
+     cb2:	ba01      	tsubs	r2, #1
+     cb4:	3201      	tstorer	r2, [sp, #4]
+     cb6:	3b01      	tloadr	r3, [sp, #4]
+     cb8:	ab00      	tcmp	r3, #0
+     cba:	c1ed      	tjne.n	c98 <main+0x9c4>
+     cbc:	084a      	tloadr	r0, [pc, #296]	; (de8 <main+0xb14>)
+     cbe:	0944      	tloadr	r1, [pc, #272]	; (dd0 <main+0xafc>)
+     cc0:	a204      	tmovs	r2, #4
+     cc2:	9000 9955 	tjl	f70 <swire_read_bytes>
+     cc6:	f403      	tshftls	r3, r0, #16
+     cc8:	fc1b      	tshftrs	r3, r3, #16
+     cca:	0a41      	tloadr	r2, [pc, #260]	; (dd0 <main+0xafc>)
+     ccc:	ba08      	tsubs	r2, #8
+     cce:	20d3      	tstorerh	r3, [r2, #6]
+     cd0:	ab04      	tcmp	r3, #4
+     cd2:	c001      	tjeq.n	cd8 <main+0xa04>
+     cd4:	a103      	tmovs	r1, #3
+     cd6:	4151      	tstorerb	r1, [r2, #5]
+     cd8:	5832      	tloadr	r2, [r6, #0]
+     cda:	e89b      	tadds	r3, r3, r2
+     cdc:	5033      	tstorer	r3, [r6, #0]
+     cde:	a001      	tmovs	r0, #1
+     ce0:	0240      	tnegs	r0, r0
+     ce2:	3001      	tstorer	r0, [sp, #4]
+     ce4:	849e      	tj.n	624 <main+0x350>
+     ce6:	3a01      	tloadr	r2, [sp, #4]
+     ce8:	aa00      	tcmp	r2, #0
+     cea:	c01c      	tjeq.n	d26 <main+0xa52>
+     cec:	0b3c      	tloadr	r3, [pc, #240]	; (de0 <main+0xb0c>)
+     cee:	481a      	tloadrb	r2, [r3, #0]
+     cf0:	a110      	tmovs	r1, #16
+     cf2:	038a      	tbclrs	r2, r1
+     cf4:	401a      	tstorerb	r2, [r3, #0]
+     cf6:	bb03      	tsubs	r3, #3
+     cf8:	4819      	tloadrb	r1, [r3, #0]
+     cfa:	a208      	tmovs	r2, #8
+     cfc:	030a      	tors	r2, r1
+     cfe:	f612      	tshftls	r2, r2, #24
+     d00:	fe12      	tshftrs	r2, r2, #24
+     d02:	401a      	tstorerb	r2, [r3, #0]
+     d04:	bb10      	tsubs	r3, #16
+     d06:	4819      	tloadrb	r1, [r3, #0]
+     d08:	a210      	tmovs	r2, #16
+     d0a:	030a      	tors	r2, r1
+     d0c:	f612      	tshftls	r2, r2, #24
+     d0e:	fe12      	tshftrs	r2, r2, #24
+     d10:	401a      	tstorerb	r2, [r3, #0]
+     d12:	0b36      	tloadr	r3, [pc, #216]	; (dec <main+0xb18>)
+     d14:	481b      	tloadrb	r3, [r3, #0]
+     d16:	f71b      	tshftls	r3, r3, #28
+     d18:	ffdb      	tshftrs	r3, r3, #31
+     d1a:	4233      	tstorerb	r3, [r6, #8]
+     d1c:	20f4      	tstorerh	r4, [r6, #6]
+     d1e:	5833      	tloadr	r3, [r6, #0]
+     d20:	b301      	tadds	r3, #1
+     d22:	5033      	tstorer	r3, [r6, #0]
+     d24:	847e      	tj.n	624 <main+0x350>
+     d26:	0b2e      	tloadr	r3, [pc, #184]	; (de0 <main+0xb0c>)
+     d28:	4819      	tloadrb	r1, [r3, #0]
+     d2a:	a210      	tmovs	r2, #16
+     d2c:	030a      	tors	r2, r1
+     d2e:	f612      	tshftls	r2, r2, #24
+     d30:	fe12      	tshftrs	r2, r2, #24
+     d32:	401a      	tstorerb	r2, [r3, #0]
+     d34:	bb03      	tsubs	r3, #3
+     d36:	481a      	tloadrb	r2, [r3, #0]
+     d38:	a108      	tmovs	r1, #8
+     d3a:	038a      	tbclrs	r2, r1
+     d3c:	401a      	tstorerb	r2, [r3, #0]
+     d3e:	bb10      	tsubs	r3, #16
+     d40:	481a      	tloadrb	r2, [r3, #0]
+     d42:	a110      	tmovs	r1, #16
+     d44:	038a      	tbclrs	r2, r1
+     d46:	401a      	tstorerb	r2, [r3, #0]
+     d48:	87e3      	tj.n	d12 <main+0xa3e>
+     d4a:	a200      	tmovs	r2, #0
+     d4c:	0591      	tcmp	r9, r2
+     d4e:	c01f      	tjeq.n	d90 <main+0xabc>
+     d50:	a301      	tmovs	r3, #1
+     d52:	025b      	tnegs	r3, r3
+     d54:	ec19      	tadds	r1, r3, #0
+     d56:	0449      	tadd	r1, r9
+     d58:	081c      	tloadr	r0, [pc, #112]	; (dcc <main+0xaf8>)
+     d5a:	4a02      	tloadrb	r2, [r0, #8]
+     d5c:	0b24      	tloadr	r3, [pc, #144]	; (df0 <main+0xb1c>)
+     d5e:	401a      	tstorerb	r2, [r3, #0]
+     d60:	a900      	tcmp	r1, #0
+     d62:	c015      	tjeq.n	d90 <main+0xabc>
+     d64:	4a43      	tloadrb	r3, [r0, #9]
+     d66:	ab02      	tcmp	r3, #2
+     d68:	c024      	tjeq.n	db4 <main+0xae0>
+     d6a:	a303      	tmovs	r3, #3
+     d6c:	0821      	tloadr	r0, [pc, #132]	; (df4 <main+0xb20>)
+     d6e:	4003      	tstorerb	r3, [r0, #0]
+     d70:	b901      	tsubs	r1, #1
+     d72:	a900      	tcmp	r1, #0
+     d74:	c00c      	tjeq.n	d90 <main+0xabc>
+     d76:	a906      	tcmp	r1, #6
+     d78:	c900      	tjls.n	d7c <main+0xaa8>
+     d7a:	a106      	tmovs	r1, #6
+     d7c:	0a17      	tloadr	r2, [pc, #92]	; (ddc <main+0xb08>)
+     d7e:	a300      	tmovs	r3, #0
+     d80:	0689      	tmov	r9, r1
+     d82:	4811      	tloadrb	r1, [r2, #0]
+     d84:	0817      	tloadr	r0, [pc, #92]	; (de4 <main+0xb10>)
+     d86:	14c1      	tstorerb	r1, [r0, r3]
+     d88:	b201      	tadds	r2, #1
+     d8a:	b301      	tadds	r3, #1
+     d8c:	0599      	tcmp	r9, r3
+     d8e:	c1f8      	tjne.n	d82 <main+0xaae>
+     d90:	0b17      	tloadr	r3, [pc, #92]	; (df0 <main+0xb1c>)
+     d92:	481b      	tloadrb	r3, [r3, #0]
+     d94:	4233      	tstorerb	r3, [r6, #8]
+     d96:	0917      	tloadr	r1, [pc, #92]	; (df4 <main+0xb20>)
+     d98:	480b      	tloadrb	r3, [r1, #0]
+     d9a:	4273      	tstorerb	r3, [r6, #9]
+     d9c:	ec30      	tadds	r0, r6, #0
+     d9e:	b00a      	tadds	r0, #10
+     da0:	0910      	tloadr	r1, [pc, #64]	; (de4 <main+0xb10>)
+     da2:	a206      	tmovs	r2, #6
+     da4:	97ff 99dc 	tjl	160 <memcpy>
+     da8:	a308      	tmovs	r3, #8
+     daa:	20f3      	tstorerh	r3, [r6, #6]
+     dac:	5833      	tloadr	r3, [r6, #0]
+     dae:	b308      	tadds	r3, #8
+     db0:	5033      	tstorer	r3, [r6, #0]
+     db2:	8437      	tj.n	624 <main+0x350>
+     db4:	0a0f      	tloadr	r2, [pc, #60]	; (df4 <main+0xb20>)
+     db6:	4013      	tstorerb	r3, [r2, #0]
+     db8:	87da      	tj.n	d70 <main+0xa9c>
+     dba:	a220      	tmovs	r2, #32
+     dbc:	0b0e      	tloadr	r3, [pc, #56]	; (df8 <main+0xb24>)
+     dbe:	401a      	tstorerb	r2, [r3, #0]
+     dc0:	8430      	tj.n	624 <main+0x350>
+     dc2:	46c0      	tnop			; (mov r8, r8)
+     dc4:	000003ff 	undefined instruction 0x000003ff
+     dc8:	00842e5c 	taddeq	r2, r4, ip, asr lr
+     dcc:	00842e54 	taddeq	r2, r4, r4, asr lr
+     dd0:	00842a38 	taddeq	r2, r4, r8, lsr sl
+     dd4:	00001e54 	tandeq	r1, r0, r4, asr lr
+     dd8:	00842e48 	taddeq	r2, r4, r8, asr #28
+     ddc:	00842e5e 	taddeq	r2, r4, lr, asr lr
+     de0:	0080059e 	umulleq	r0, r0, lr, r5
+     de4:	00842818 	taddeq	r2, r4, r8, lsl r8
+     de8:	000006bc 	undefined instruction 0x000006bc
+     dec:	00800598 	umulleq	r0, r0, r8, r5
+     df0:	008000b2 	tstorerheq	r0, [r0], r2
+     df4:	00842815 	taddeq	r2, r4, r5, lsl r8
+     df8:	0080006f 	taddeq	r0, r0, pc, rrx
+     dfc:	a309      	tmovs	r3, #9
+     dfe:	2133      	tstorerh	r3, [r6, #8]
+     e00:	0b14      	tloadr	r3, [pc, #80]	; (e54 <main+0xb80>)
+     e02:	281b      	tloadrh	r3, [r3, #0]
+     e04:	2173      	tstorerh	r3, [r6, #10]
+     e06:	0b14      	tloadr	r3, [pc, #80]	; (e58 <main+0xb84>)
+     e08:	481b      	tloadrb	r3, [r3, #0]
+     e0a:	f71b      	tshftls	r3, r3, #28
+     e0c:	ffdb      	tshftrs	r3, r3, #31
+     e0e:	4333      	tstorerb	r3, [r6, #12]
+     e10:	0b12      	tloadr	r3, [pc, #72]	; (e5c <main+0xb88>)
+     e12:	481b      	tloadrb	r3, [r3, #0]
+     e14:	4373      	tstorerb	r3, [r6, #13]
+     e16:	0912      	tloadr	r1, [pc, #72]	; (e60 <main+0xb8c>)
+     e18:	480b      	tloadrb	r3, [r1, #0]
+     e1a:	43b3      	tstorerb	r3, [r6, #14]
+     e1c:	ec30      	tadds	r0, r6, #0
+     e1e:	b00f      	tadds	r0, #15
+     e20:	0910      	tloadr	r1, [pc, #64]	; (e64 <main+0xb90>)
+     e22:	a206      	tmovs	r2, #6
+     e24:	97ff 999c 	tjl	160 <memcpy>
+     e28:	a30d      	tmovs	r3, #13
+     e2a:	20f3      	tstorerh	r3, [r6, #6]
+     e2c:	5833      	tloadr	r3, [r6, #0]
+     e2e:	b30d      	tadds	r3, #13
+     e30:	5033      	tstorer	r3, [r6, #0]
+     e32:	97ff 9bf7 	tjl	624 <main+0x350>
+     e36:	3901      	tloadr	r1, [sp, #4]
+     e38:	a908      	tcmp	r1, #8
+     e3a:	c903      	tjls.n	e44 <main+0xb70>
+     e3c:	a306      	tmovs	r3, #6
+     e3e:	4173      	tstorerb	r3, [r6, #5]
+     e40:	97ff 9bf0 	tjl	624 <main+0x350>
+     e44:	066a      	tmov	r2, sp
+     e46:	ed13      	tadds	r3, r2, #4
+     e48:	481b      	tloadrb	r3, [r3, #0]
+     e4a:	0a07      	tloadr	r2, [pc, #28]	; (e68 <main+0xb94>)
+     e4c:	4013      	tstorerb	r3, [r2, #0]
+     e4e:	97ff 9be9 	tjl	624 <main+0x350>
+     e52:	46c0      	tnop			; (mov r8, r8)
+     e54:	0080007e 	taddeq	r0, r0, lr, ror r0
+     e58:	00800598 	umulleq	r0, r0, r8, r5
+     e5c:	008000b2 	tstorerheq	r0, [r0], r2
+     e60:	00842815 	taddeq	r2, r4, r5, lsl r8
+     e64:	00842818 	taddeq	r2, r4, r8, lsl r8
+     e68:	00842814 	taddeq	r2, r4, r4, lsl r8
+
+00000e6c <swire_write>:
+swire_write():
+     e6c:	f600      	tshftls	r0, r0, #24
+     e6e:	fe00      	tshftrs	r0, r0, #24
+     e70:	f609      	tshftls	r1, r1, #24
+     e72:	fe09      	tshftrs	r1, r1, #24
+     e74:	0b09      	tloadr	r3, [pc, #36]	; (e9c <swire_write+0x30>)
+     e76:	481b      	tloadrb	r3, [r3, #0]
+     e78:	f11b      	tshftls	r3, r3, #4
+     e7a:	0a09      	tloadr	r2, [pc, #36]	; (ea0 <swire_write+0x34>)
+     e7c:	4010      	tstorerb	r0, [r2, #0]
+     e7e:	0809      	tloadr	r0, [pc, #36]	; (ea4 <swire_write+0x38>)
+     e80:	4001      	tstorerb	r1, [r0, #0]
+     e82:	a101      	tmovs	r1, #1
+     e84:	8002      	tj.n	e8c <swire_write+0x20>
+     e86:	ab00      	tcmp	r3, #0
+     e88:	c004      	tjeq.n	e94 <swire_write+0x28>
+     e8a:	bb01      	tsubs	r3, #1
+     e8c:	4802      	tloadrb	r2, [r0, #0]
+     e8e:	0211      	tnand	r1, r2
+     e90:	c1f9      	tjne.n	e86 <swire_write+0x1a>
+     e92:	0770      	tjex	lr
+     e94:	0a03      	tloadr	r2, [pc, #12]	; (ea4 <swire_write+0x38>)
+     e96:	4013      	tstorerb	r3, [r2, #0]
+     e98:	87fb      	tj.n	e92 <swire_write+0x26>
+     e9a:	46c0      	tnop			; (mov r8, r8)
+     e9c:	008000b2 	tstorerheq	r0, [r0], r2
+     ea0:	008000b0 	tstorerheq	r0, [r0], r0
+     ea4:	008000b1 	tstorerheq	r0, [r0], r1
+
+00000ea8 <swire_read>:
+swire_read():
+     ea8:	65f0      	tpush	{r4, r5, r6, r7, lr}
+     eaa:	0647      	tmov	r7, r8
+     eac:	6480      	tpush	{r7}
+     eae:	ec03      	tadds	r3, r0, #0
+     eb0:	a000      	tmovs	r0, #0
+     eb2:	a900      	tcmp	r1, #0
+     eb4:	c013      	tjeq.n	ede <swire_read+0x36>
+     eb6:	0a0f      	tloadr	r2, [pc, #60]	; (ef4 <swire_read+0x4c>)
+     eb8:	0694      	tmov	ip, r2
+     eba:	0d0f      	tloadr	r5, [pc, #60]	; (ef8 <swire_read+0x50>)
+     ebc:	a602      	tmovs	r6, #2
+     ebe:	a702      	tmovs	r7, #2
+     ec0:	0c0e      	tloadr	r4, [pc, #56]	; (efc <swire_read+0x54>)
+     ec2:	06a0      	tmov	r8, r4
+     ec4:	0664      	tmov	r4, ip
+     ec6:	4822      	tloadrb	r2, [r4, #0]
+     ec8:	f112      	tshftls	r2, r2, #4
+     eca:	402f      	tstorerb	r7, [r5, #0]
+     ecc:	8000      	tj.n	ed0 <swire_read+0x28>
+     ece:	ba01      	tsubs	r2, #1
+     ed0:	482c      	tloadrb	r4, [r5, #0]
+     ed2:	0226      	tnand	r6, r4
+     ed4:	c006      	tjeq.n	ee4 <swire_read+0x3c>
+     ed6:	aa00      	tcmp	r2, #0
+     ed8:	c1f9      	tjne.n	ece <swire_read+0x26>
+     eda:	0b07      	tloadr	r3, [pc, #28]	; (ef8 <swire_read+0x50>)
+     edc:	401a      	tstorerb	r2, [r3, #0]
+     ede:	6c04      	tpop	{r2}
+     ee0:	0690      	tmov	r8, r2
+     ee2:	6df0      	tpop	{r4, r5, r6, r7, pc}
+     ee4:	0644      	tmov	r4, r8
+     ee6:	4822      	tloadrb	r2, [r4, #0]
+     ee8:	141a      	tstorerb	r2, [r3, r0]
+     eea:	b001      	tadds	r0, #1
+     eec:	0281      	tcmp	r1, r0
+     eee:	c8e9      	tjhi.n	ec4 <swire_read+0x1c>
+     ef0:	87f5      	tj.n	ede <swire_read+0x36>
+     ef2:	46c0      	tnop			; (mov r8, r8)
+     ef4:	008000b2 	tstorerheq	r0, [r0], r2
+     ef8:	008000b1 	tstorerheq	r0, [r0], r1
+     efc:	008000b0 	tstorerheq	r0, [r0], r0
+
+00000f00 <swire_write_bytes>:
+swire_write_bytes():
+     f00:	65f0      	tpush	{r4, r5, r6, r7, lr}
+     f02:	ec06      	tadds	r6, r0, #0
+     f04:	ec0d      	tadds	r5, r1, #0
+     f06:	ec14      	tadds	r4, r2, #0
+     f08:	0b17      	tloadr	r3, [pc, #92]	; (f68 <swire_write_bytes+0x68>)
+     f0a:	491a      	tloadrb	r2, [r3, #4]
+     f0c:	a77f      	tmovs	r7, #127	; 0x7f
+     f0e:	0017      	tands	r7, r2
+     f10:	4818      	tloadrb	r0, [r3, #0]
+     f12:	a105      	tmovs	r1, #5
+     f14:	97ff 9faa 	tjl	e6c <swire_write>
+     f18:	0b14      	tloadr	r3, [pc, #80]	; (f6c <swire_write_bytes+0x6c>)
+     f1a:	481b      	tloadrb	r3, [r3, #0]
+     f1c:	ab03      	tcmp	r3, #3
+     f1e:	c01d      	tjeq.n	f5c <swire_write_bytes+0x5c>
+     f20:	f430      	tshftls	r0, r6, #16
+     f22:	fe00      	tshftrs	r0, r0, #24
+     f24:	a101      	tmovs	r1, #1
+     f26:	97ff 9fa1 	tjl	e6c <swire_write>
+     f2a:	f636      	tshftls	r6, r6, #24
+     f2c:	fe30      	tshftrs	r0, r6, #24
+     f2e:	a101      	tmovs	r1, #1
+     f30:	97ff 9f9c 	tjl	e6c <swire_write>
+     f34:	ec38      	tadds	r0, r7, #0
+     f36:	a101      	tmovs	r1, #1
+     f38:	97ff 9f98 	tjl	e6c <swire_write>
+     f3c:	ac00      	tcmp	r4, #0
+     f3e:	c007      	tjeq.n	f50 <swire_write_bytes+0x50>
+     f40:	a600      	tmovs	r6, #0
+     f42:	1da8      	tloadrb	r0, [r5, r6]
+     f44:	a101      	tmovs	r1, #1
+     f46:	97ff 9f91 	tjl	e6c <swire_write>
+     f4a:	b601      	tadds	r6, #1
+     f4c:	02b4      	tcmp	r4, r6
+     f4e:	c1f8      	tjne.n	f42 <swire_write_bytes+0x42>
+     f50:	a0ff      	tmovs	r0, #255	; 0xff
+     f52:	a105      	tmovs	r1, #5
+     f54:	97ff 9f8a 	tjl	e6c <swire_write>
+     f58:	ec20      	tadds	r0, r4, #0
+     f5a:	6df0      	tpop	{r4, r5, r6, r7, pc}
+     f5c:	f230      	tshftls	r0, r6, #8
+     f5e:	fe00      	tshftrs	r0, r0, #24
+     f60:	a101      	tmovs	r1, #1
+     f62:	97ff 9f83 	tjl	e6c <swire_write>
+     f66:	87db      	tj.n	f20 <swire_write_bytes+0x20>
+     f68:	00842818 	taddeq	r2, r4, r8, lsl r8
+     f6c:	00842815 	taddeq	r2, r4, r5, lsl r8
+
+00000f70 <swire_read_bytes>:
+swire_read_bytes():
+     f70:	65f0      	tpush	{r4, r5, r6, r7, lr}
+     f72:	ec04      	tadds	r4, r0, #0
+     f74:	ec0d      	tadds	r5, r1, #0
+     f76:	ec17      	tadds	r7, r2, #0
+     f78:	0a16      	tloadr	r2, [pc, #88]	; (fd4 <swire_read_bytes+0x64>)
+     f7a:	4916      	tloadrb	r6, [r2, #4]
+     f7c:	a380      	tmovs	r3, #128	; 0x80
+     f7e:	025b      	tnegs	r3, r3
+     f80:	0333      	tors	r3, r6
+     f82:	f61e      	tshftls	r6, r3, #24
+     f84:	fe36      	tshftrs	r6, r6, #24
+     f86:	4810      	tloadrb	r0, [r2, #0]
+     f88:	a105      	tmovs	r1, #5
+     f8a:	97ff 9f6f 	tjl	e6c <swire_write>
+     f8e:	0b12      	tloadr	r3, [pc, #72]	; (fd8 <swire_read_bytes+0x68>)
+     f90:	481b      	tloadrb	r3, [r3, #0]
+     f92:	ab03      	tcmp	r3, #3
+     f94:	c018      	tjeq.n	fc8 <swire_read_bytes+0x58>
+     f96:	f420      	tshftls	r0, r4, #16
+     f98:	fe00      	tshftrs	r0, r0, #24
+     f9a:	a101      	tmovs	r1, #1
+     f9c:	97ff 9f66 	tjl	e6c <swire_write>
+     fa0:	f624      	tshftls	r4, r4, #24
+     fa2:	fe20      	tshftrs	r0, r4, #24
+     fa4:	a101      	tmovs	r1, #1
+     fa6:	97ff 9f61 	tjl	e6c <swire_write>
+     faa:	ec30      	tadds	r0, r6, #0
+     fac:	a101      	tmovs	r1, #1
+     fae:	97ff 9f5d 	tjl	e6c <swire_write>
+     fb2:	ec28      	tadds	r0, r5, #0
+     fb4:	ec39      	tadds	r1, r7, #0
+     fb6:	97ff 9f77 	tjl	ea8 <swire_read>
+     fba:	ec04      	tadds	r4, r0, #0
+     fbc:	a0ff      	tmovs	r0, #255	; 0xff
+     fbe:	a105      	tmovs	r1, #5
+     fc0:	97ff 9f54 	tjl	e6c <swire_write>
+     fc4:	ec20      	tadds	r0, r4, #0
+     fc6:	6df0      	tpop	{r4, r5, r6, r7, pc}
+     fc8:	f220      	tshftls	r0, r4, #8
+     fca:	fe00      	tshftrs	r0, r0, #24
+     fcc:	a101      	tmovs	r1, #1
+     fce:	97ff 9f4d 	tjl	e6c <swire_write>
+     fd2:	87e0      	tj.n	f96 <swire_read_bytes+0x26>
+     fd4:	00842818 	taddeq	r2, r4, r8, lsl r8
+     fd8:	00842815 	taddeq	r2, r4, r5, lsl r8
+
+00000fdc <swire_fifo_write>:
+swire_fifo_write():
+     fdc:	65f0      	tpush	{r4, r5, r6, r7, lr}
+     fde:	6081      	tsub	sp, #4
+     fe0:	ec06      	tadds	r6, r0, #0
+     fe2:	ec0d      	tadds	r5, r1, #0
+     fe4:	ec17      	tadds	r7, r2, #0
+     fe6:	066c      	tmov	r4, sp
+     fe8:	b403      	tadds	r4, #3
+     fea:	a380      	tmovs	r3, #128	; 0x80
+     fec:	4023      	tstorerb	r3, [r4, #0]
+     fee:	a0b3      	tmovs	r0, #179	; 0xb3
+     ff0:	ec21      	tadds	r1, r4, #0
+     ff2:	a201      	tmovs	r2, #1
+     ff4:	97ff 9f84 	tjl	f00 <swire_write_bytes>
+     ff8:	ec30      	tadds	r0, r6, #0
+     ffa:	ec29      	tadds	r1, r5, #0
+     ffc:	ec3a      	tadds	r2, r7, #0
+     ffe:	97ff 9f7f 	tjl	f00 <swire_write_bytes>
+    1002:	ec05      	tadds	r5, r0, #0
+    1004:	a300      	tmovs	r3, #0
+    1006:	4023      	tstorerb	r3, [r4, #0]
+    1008:	a0b3      	tmovs	r0, #179	; 0xb3
+    100a:	ec21      	tadds	r1, r4, #0
+    100c:	a201      	tmovs	r2, #1
+    100e:	97ff 9f77 	tjl	f00 <swire_write_bytes>
+    1012:	ec28      	tadds	r0, r5, #0
+    1014:	6001      	tadd	sp, #4
+    1016:	6df0      	tpop	{r4, r5, r6, r7, pc}
+
+00001018 <swire_fifo_read>:
+swire_fifo_read():
+    1018:	65f0      	tpush	{r4, r5, r6, r7, lr}
+    101a:	6081      	tsub	sp, #4
+    101c:	ec06      	tadds	r6, r0, #0
+    101e:	ec0d      	tadds	r5, r1, #0
+    1020:	ec17      	tadds	r7, r2, #0
+    1022:	066c      	tmov	r4, sp
+    1024:	b403      	tadds	r4, #3
+    1026:	a380      	tmovs	r3, #128	; 0x80
+    1028:	4023      	tstorerb	r3, [r4, #0]
+    102a:	a0b3      	tmovs	r0, #179	; 0xb3
+    102c:	ec21      	tadds	r1, r4, #0
+    102e:	a201      	tmovs	r2, #1
+    1030:	97ff 9f66 	tjl	f00 <swire_write_bytes>
+    1034:	ec30      	tadds	r0, r6, #0
+    1036:	ec29      	tadds	r1, r5, #0
+    1038:	ec3a      	tadds	r2, r7, #0
+    103a:	97ff 9f99 	tjl	f70 <swire_read_bytes>
+    103e:	ec05      	tadds	r5, r0, #0
+    1040:	a300      	tmovs	r3, #0
+    1042:	4023      	tstorerb	r3, [r4, #0]
+    1044:	a0b3      	tmovs	r0, #179	; 0xb3
+    1046:	ec21      	tadds	r1, r4, #0
+    1048:	a201      	tmovs	r2, #1
+    104a:	97ff 9f59 	tjl	f00 <swire_write_bytes>
+    104e:	ec28      	tadds	r0, r5, #0
+    1050:	6001      	tadd	sp, #4
+    1052:	6df0      	tpop	{r4, r5, r6, r7, pc}
+
+00001054 <_swire_busy_ana>:
+_swire_busy_ana():
+    1054:	6530      	tpush	{r4, r5, lr}
+    1056:	6081      	tsub	sp, #4
+    1058:	a407      	tmovs	r4, #7
+    105a:	066d      	tmov	r5, sp
+    105c:	b503      	tadds	r5, #3
+    105e:	8000      	tj.n	1062 <_swire_busy_ana+0xe>
+    1060:	bc01      	tsubs	r4, #1
+    1062:	a0ba      	tmovs	r0, #186	; 0xba
+    1064:	ec29      	tadds	r1, r5, #0
+    1066:	a201      	tmovs	r2, #1
+    1068:	97ff 9f82 	tjl	f70 <swire_read_bytes>
+    106c:	a801      	tcmp	r0, #1
+    106e:	c107      	tjne.n	1080 <_swire_busy_ana+0x2c>
+    1070:	482b      	tloadrb	r3, [r5, #0]
+    1072:	0218      	tnand	r0, r3
+    1074:	c006      	tjeq.n	1084 <_swire_busy_ana+0x30>
+    1076:	ac00      	tcmp	r4, #0
+    1078:	c1f2      	tjne.n	1060 <_swire_busy_ana+0xc>
+    107a:	a004      	tmovs	r0, #4
+    107c:	6001      	tadd	sp, #4
+    107e:	6d30      	tpop	{r4, r5, pc}
+    1080:	a003      	tmovs	r0, #3
+    1082:	87fb      	tj.n	107c <_swire_busy_ana+0x28>
+    1084:	a000      	tmovs	r0, #0
+    1086:	87f9      	tj.n	107c <_swire_busy_ana+0x28>
+
+00001088 <swire_and_or_reg>:
+swire_and_or_reg():
+    1088:	65f0      	tpush	{r4, r5, r6, r7, lr}
+    108a:	6081      	tsub	sp, #4
+    108c:	ec05      	tadds	r5, r0, #0
+    108e:	ec0e      	tadds	r6, r1, #0
+    1090:	ec17      	tadds	r7, r2, #0
+    1092:	0669      	tmov	r1, sp
+    1094:	a201      	tmovs	r2, #1
+    1096:	97ff 9f6b 	tjl	f70 <swire_read_bytes>
+    109a:	a303      	tmovs	r3, #3
+    109c:	a801      	tcmp	r0, #1
+    109e:	c002      	tjeq.n	10a6 <swire_and_or_reg+0x1e>
+    10a0:	ec18      	tadds	r0, r3, #0
+    10a2:	6001      	tadd	sp, #4
+    10a4:	6df0      	tpop	{r4, r5, r6, r7, pc}
+    10a6:	3b00      	tloadr	r3, [sp, #0]
+    10a8:	001e      	tands	r6, r3
+    10aa:	0337      	tors	r7, r6
+    10ac:	3700      	tstorer	r7, [sp, #0]
+    10ae:	ec28      	tadds	r0, r5, #0
+    10b0:	0669      	tmov	r1, sp
+    10b2:	a201      	tmovs	r2, #1
+    10b4:	97ff 9f24 	tjl	f00 <swire_write_bytes>
+    10b8:	a300      	tmovs	r3, #0
+    10ba:	87f1      	tj.n	10a0 <swire_and_or_reg+0x18>
+
+000010bc <swire_read_ana>:
+swire_read_ana():
+    10bc:	65f0      	tpush	{r4, r5, r6, r7, lr}
+    10be:	6081      	tsub	sp, #4
+    10c0:	ec0f      	tadds	r7, r1, #0
+    10c2:	ec16      	tadds	r6, r2, #0
+    10c4:	066c      	tmov	r4, sp
+    10c6:	4020      	tstorerb	r0, [r4, #0]
+    10c8:	a300      	tmovs	r3, #0
+    10ca:	4063      	tstorerb	r3, [r4, #1]
+    10cc:	aa01      	tcmp	r2, #1
+    10ce:	c91b      	tjls.n	1108 <swire_read_ana+0x4c>
+    10d0:	a350      	tmovs	r3, #80	; 0x50
+    10d2:	40a3      	tstorerb	r3, [r4, #2]
+    10d4:	a0b8      	tmovs	r0, #184	; 0xb8
+    10d6:	0669      	tmov	r1, sp
+    10d8:	a203      	tmovs	r2, #3
+    10da:	97ff 9f11 	tjl	f00 <swire_write_bytes>
+    10de:	a0b9      	tmovs	r0, #185	; 0xb9
+    10e0:	ec39      	tadds	r1, r7, #0
+    10e2:	ec32      	tadds	r2, r6, #0
+    10e4:	97ff 9f98 	tjl	1018 <swire_fifo_read>
+    10e8:	a503      	tmovs	r5, #3
+    10ea:	eb86      	tsubs	r6, r0, r6
+    10ec:	ee73      	tsubs	r3, r6, #1
+    10ee:	019e      	tsubcs	r6, r3
+    10f0:	0276      	tnegs	r6, r6
+    10f2:	0035      	tands	r5, r6
+    10f4:	a300      	tmovs	r3, #0
+    10f6:	4023      	tstorerb	r3, [r4, #0]
+    10f8:	a0ba      	tmovs	r0, #186	; 0xba
+    10fa:	0669      	tmov	r1, sp
+    10fc:	a201      	tmovs	r2, #1
+    10fe:	97ff 9eff 	tjl	f00 <swire_write_bytes>
+    1102:	ec28      	tadds	r0, r5, #0
+    1104:	6001      	tadd	sp, #4
+    1106:	6df0      	tpop	{r4, r5, r6, r7, pc}
+    1108:	a340      	tmovs	r3, #64	; 0x40
+    110a:	40a3      	tstorerb	r3, [r4, #2]
+    110c:	a0b8      	tmovs	r0, #184	; 0xb8
+    110e:	0669      	tmov	r1, sp
+    1110:	a203      	tmovs	r2, #3
+    1112:	97ff 9ef5 	tjl	f00 <swire_write_bytes>
+    1116:	97ff 9f9d 	tjl	1054 <_swire_busy_ana>
+    111a:	ee05      	tsubs	r5, r0, #0
+    111c:	c1ea      	tjne.n	10f4 <swire_read_ana+0x38>
+    111e:	a0b9      	tmovs	r0, #185	; 0xb9
+    1120:	ec39      	tadds	r1, r7, #0
+    1122:	a201      	tmovs	r2, #1
+    1124:	97ff 9f24 	tjl	f70 <swire_read_bytes>
+    1128:	a801      	tcmp	r0, #1
+    112a:	c0e3      	tjeq.n	10f4 <swire_read_ana+0x38>
+    112c:	a503      	tmovs	r5, #3
+    112e:	87e1      	tj.n	10f4 <swire_read_ana+0x38>
+
+00001130 <swire_write_ana>:
+swire_write_ana():
+    1130:	65f0      	tpush	{r4, r5, r6, r7, lr}
+    1132:	0647      	tmov	r7, r8
+    1134:	6480      	tpush	{r7}
+    1136:	6081      	tsub	sp, #4
+    1138:	ec0d      	tadds	r5, r1, #0
+    113a:	ec14      	tadds	r4, r2, #0
+    113c:	066f      	tmov	r7, sp
+    113e:	4038      	tstorerb	r0, [r7, #0]
+    1140:	aa01      	tcmp	r2, #1
+    1142:	c925      	tjls.n	1190 <swire_write_ana+0x60>
+    1144:	a0b8      	tmovs	r0, #184	; 0xb8
+    1146:	0669      	tmov	r1, sp
+    1148:	a201      	tmovs	r2, #1
+    114a:	97ff 9ed9 	tjl	f00 <swire_write_bytes>
+    114e:	a370      	tmovs	r3, #112	; 0x70
+    1150:	40bb      	tstorerb	r3, [r7, #2]
+    1152:	a301      	tmovs	r3, #1
+    1154:	046b      	tadd	r3, sp
+    1156:	0698      	tmov	r8, r3
+    1158:	482b      	tloadrb	r3, [r5, #0]
+    115a:	407b      	tstorerb	r3, [r7, #1]
+    115c:	a0b9      	tmovs	r0, #185	; 0xb9
+    115e:	0641      	tmov	r1, r8
+    1160:	a202      	tmovs	r2, #2
+    1162:	97ff 9ecd 	tjl	f00 <swire_write_bytes>
+    1166:	97ff 9f75 	tjl	1054 <_swire_busy_ana>
+    116a:	ec06      	tadds	r6, r0, #0
+    116c:	bc01      	tsubs	r4, #1
+    116e:	a800      	tcmp	r0, #0
+    1170:	c102      	tjne.n	1178 <swire_write_ana+0x48>
+    1172:	b501      	tadds	r5, #1
+    1174:	ac00      	tcmp	r4, #0
+    1176:	c1ef      	tjne.n	1158 <swire_write_ana+0x28>
+    1178:	a300      	tmovs	r3, #0
+    117a:	403b      	tstorerb	r3, [r7, #0]
+    117c:	a0ba      	tmovs	r0, #186	; 0xba
+    117e:	0669      	tmov	r1, sp
+    1180:	a201      	tmovs	r2, #1
+    1182:	97ff 9ebd 	tjl	f00 <swire_write_bytes>
+    1186:	ec30      	tadds	r0, r6, #0
+    1188:	6001      	tadd	sp, #4
+    118a:	6c04      	tpop	{r2}
+    118c:	0690      	tmov	r8, r2
+    118e:	6df0      	tpop	{r4, r5, r6, r7, pc}
+    1190:	480b      	tloadrb	r3, [r1, #0]
+    1192:	407b      	tstorerb	r3, [r7, #1]
+    1194:	a360      	tmovs	r3, #96	; 0x60
+    1196:	40bb      	tstorerb	r3, [r7, #2]
+    1198:	a0b8      	tmovs	r0, #184	; 0xb8
+    119a:	0669      	tmov	r1, sp
+    119c:	a203      	tmovs	r2, #3
+    119e:	97ff 9eaf 	tjl	f00 <swire_write_bytes>
+    11a2:	97ff 9f57 	tjl	1054 <_swire_busy_ana>
+    11a6:	ec06      	tadds	r6, r0, #0
+    11a8:	87e6      	tj.n	1178 <swire_write_ana+0x48>
+    11aa:	46c0      	tnop			; (mov r8, r8)
+
+000011ac <swire_and_or_ana>:
+swire_and_or_ana():
+    11ac:	65f0      	tpush	{r4, r5, r6, r7, lr}
+    11ae:	6081      	tsub	sp, #4
+    11b0:	ec0e      	tadds	r6, r1, #0
+    11b2:	ec17      	tadds	r7, r2, #0
+    11b4:	f605      	tshftls	r5, r0, #24
+    11b6:	fe2d      	tshftrs	r5, r5, #24
+    11b8:	ec28      	tadds	r0, r5, #0
+    11ba:	0669      	tmov	r1, sp
+    11bc:	a201      	tmovs	r2, #1
+    11be:	97ff 9f7d 	tjl	10bc <swire_read_ana>
+    11c2:	a800      	tcmp	r0, #0
+    11c4:	c108      	tjne.n	11d8 <swire_and_or_ana+0x2c>
+    11c6:	3b00      	tloadr	r3, [sp, #0]
+    11c8:	001e      	tands	r6, r3
+    11ca:	0337      	tors	r7, r6
+    11cc:	3700      	tstorer	r7, [sp, #0]
+    11ce:	ec28      	tadds	r0, r5, #0
+    11d0:	0669      	tmov	r1, sp
+    11d2:	a201      	tmovs	r2, #1
+    11d4:	97ff 9fac 	tjl	1130 <swire_write_ana>
+    11d8:	6001      	tadd	sp, #4
+    11da:	6df0      	tpop	{r4, r5, r6, r7, pc}
+
+000011dc <_espi_busy>:
+_espi_busy():
+    11dc:	6570      	tpush	{r4, r5, r6, lr}
+    11de:	6081      	tsub	sp, #4
+    11e0:	0b0e      	tloadr	r3, [pc, #56]	; (121c <_espi_busy+0x40>)
+    11e2:	481c      	tloadrb	r4, [r3, #0]
+    11e4:	a000      	tmovs	r0, #0
+    11e6:	ac10      	tcmp	r4, #16
+    11e8:	c911      	tjls.n	120e <_espi_busy+0x32>
+    11ea:	066d      	tmov	r5, sp
+    11ec:	b503      	tadds	r5, #3
+    11ee:	a640      	tmovs	r6, #64	; 0x40
+    11f0:	8005      	tj.n	11fe <_espi_busy+0x22>
+    11f2:	482b      	tloadrb	r3, [r5, #0]
+    11f4:	021e      	tnand	r6, r3
+    11f6:	c00c      	tjeq.n	1212 <_espi_busy+0x36>
+    11f8:	ac00      	tcmp	r4, #0
+    11fa:	c00c      	tjeq.n	1216 <_espi_busy+0x3a>
+    11fc:	bc01      	tsubs	r4, #1
+    11fe:	a009      	tmovs	r0, #9
+    1200:	ec29      	tadds	r1, r5, #0
+    1202:	a201      	tmovs	r2, #1
+    1204:	97ff 9eb4 	tjl	f70 <swire_read_bytes>
+    1208:	a801      	tcmp	r0, #1
+    120a:	c0f2      	tjeq.n	11f2 <_espi_busy+0x16>
+    120c:	a003      	tmovs	r0, #3
+    120e:	6001      	tadd	sp, #4
+    1210:	6d70      	tpop	{r4, r5, r6, pc}
+    1212:	a000      	tmovs	r0, #0
+    1214:	87fb      	tj.n	120e <_espi_busy+0x32>
+    1216:	a004      	tmovs	r0, #4
+    1218:	87f9      	tj.n	120e <_espi_busy+0x32>
+    121a:	46c0      	tnop			; (mov r8, r8)
+    121c:	00843268 	taddeq	r3, r4, r8, ror #4
+
+00001220 <espi_wr_rd>:
+espi_wr_rd():
+    1220:	65f0      	tpush	{r4, r5, r6, r7, lr}
+    1222:	0657      	tmov	r7, sl
+    1224:	064e      	tmov	r6, r9
+    1226:	0645      	tmov	r5, r8
+    1228:	64e0      	tpush	{r5, r6, r7}
+    122a:	6081      	tsub	sp, #4
+    122c:	0682      	tmov	sl, r0
+    122e:	ec0e      	tadds	r6, r1, #0
+    1230:	0690      	tmov	r8, r2
+    1232:	0699      	tmov	r9, r3
+    1234:	0f3c      	tloadr	r7, [pc, #240]	; (1328 <espi_wr_rd+0x108>)
+    1236:	2838      	tloadrh	r0, [r7, #0]
+    1238:	a800      	tcmp	r0, #0
+    123a:	c005      	tjeq.n	1248 <espi_wr_rd+0x28>
+    123c:	a100      	tmovs	r1, #0
+    123e:	9000 992d 	tjl	149c <egpio_write>
+    1242:	a403      	tmovs	r4, #3
+    1244:	a800      	tcmp	r0, #0
+    1246:	cb07      	tjlt.n	1258 <espi_wr_rd+0x38>
+    1248:	ae00      	tcmp	r6, #0
+    124a:	c142      	tjne.n	12d2 <espi_wr_rd+0xb2>
+    124c:	a400      	tmovs	r4, #0
+    124e:	05a1      	tcmp	r9, r4
+    1250:	c110      	tjne.n	1274 <espi_wr_rd+0x54>
+    1252:	2838      	tloadrh	r0, [r7, #0]
+    1254:	a800      	tcmp	r0, #0
+    1256:	c106      	tjne.n	1266 <espi_wr_rd+0x46>
+    1258:	ec20      	tadds	r0, r4, #0
+    125a:	6001      	tadd	sp, #4
+    125c:	6c1c      	tpop	{r2, r3, r4}
+    125e:	0690      	tmov	r8, r2
+    1260:	0699      	tmov	r9, r3
+    1262:	06a2      	tmov	sl, r4
+    1264:	6df0      	tpop	{r4, r5, r6, r7, pc}
+    1266:	a101      	tmovs	r1, #1
+    1268:	9000 9918 	tjl	149c <egpio_write>
+    126c:	a800      	tcmp	r0, #0
+    126e:	caf3      	tjge.n	1258 <espi_wr_rd+0x38>
+    1270:	a403      	tmovs	r4, #3
+    1272:	87f1      	tj.n	1258 <espi_wr_rd+0x38>
+    1274:	066e      	tmov	r6, sp
+    1276:	b603      	tadds	r6, #3
+    1278:	a30e      	tmovs	r3, #14
+    127a:	4033      	tstorerb	r3, [r6, #0]
+    127c:	a009      	tmovs	r0, #9
+    127e:	ec31      	tadds	r1, r6, #0
+    1280:	a201      	tmovs	r2, #1
+    1282:	97ff 9e3d 	tjl	f00 <swire_write_bytes>
+    1286:	a008      	tmovs	r0, #8
+    1288:	ec31      	tadds	r1, r6, #0
+    128a:	a201      	tmovs	r2, #1
+    128c:	97ff 9e70 	tjl	f70 <swire_read_bytes>
+    1290:	a403      	tmovs	r4, #3
+    1292:	a801      	tcmp	r0, #1
+    1294:	c1dd      	tjne.n	1252 <espi_wr_rd+0x32>
+    1296:	a307      	tmovs	r3, #7
+    1298:	4033      	tstorerb	r3, [r6, #0]
+    129a:	bb08      	tsubs	r3, #8
+    129c:	ec1d      	tadds	r5, r3, #0
+    129e:	044d      	tadd	r5, r9
+    12a0:	800b      	tj.n	12ba <espi_wr_rd+0x9a>
+    12a2:	a008      	tmovs	r0, #8
+    12a4:	0641      	tmov	r1, r8
+    12a6:	a201      	tmovs	r2, #1
+    12a8:	97ff 9e62 	tjl	f70 <swire_read_bytes>
+    12ac:	a801      	tcmp	r0, #1
+    12ae:	c133      	tjne.n	1318 <espi_wr_rd+0xf8>
+    12b0:	ad00      	tcmp	r5, #0
+    12b2:	c0ce      	tjeq.n	1252 <espi_wr_rd+0x32>
+    12b4:	a301      	tmovs	r3, #1
+    12b6:	0498      	tadd	r8, r3
+    12b8:	bd01      	tsubs	r5, #1
+    12ba:	97ff 9f8f 	tjl	11dc <_espi_busy>
+    12be:	ee04      	tsubs	r4, r0, #0
+    12c0:	c1c7      	tjne.n	1252 <espi_wr_rd+0x32>
+    12c2:	ad00      	tcmp	r5, #0
+    12c4:	c1ed      	tjne.n	12a2 <espi_wr_rd+0x82>
+    12c6:	a009      	tmovs	r0, #9
+    12c8:	ec31      	tadds	r1, r6, #0
+    12ca:	a201      	tmovs	r2, #1
+    12cc:	97ff 9e18 	tjl	f00 <swire_write_bytes>
+    12d0:	87e7      	tj.n	12a2 <espi_wr_rd+0x82>
+    12d2:	0669      	tmov	r1, sp
+    12d4:	b103      	tadds	r1, #3
+    12d6:	a302      	tmovs	r3, #2
+    12d8:	400b      	tstorerb	r3, [r1, #0]
+    12da:	a009      	tmovs	r0, #9
+    12dc:	a201      	tmovs	r2, #1
+    12de:	97ff 9e0f 	tjl	f00 <swire_write_bytes>
+    12e2:	ae01      	tcmp	r6, #1
+    12e4:	cd16      	tjle.n	1314 <espi_wr_rd+0xf4>
+    12e6:	0b11      	tloadr	r3, [pc, #68]	; (132c <espi_wr_rd+0x10c>)
+    12e8:	481b      	tloadrb	r3, [r3, #0]
+    12ea:	a500      	tmovs	r5, #0
+    12ec:	ab10      	tcmp	r3, #16
+    12ee:	c803      	tjhi.n	12f8 <espi_wr_rd+0xd8>
+    12f0:	8014      	tj.n	131c <espi_wr_rd+0xfc>
+    12f2:	b501      	tadds	r5, #1
+    12f4:	02ae      	tcmp	r6, r5
+    12f6:	c0a9      	tjeq.n	124c <espi_wr_rd+0x2c>
+    12f8:	ec29      	tadds	r1, r5, #0
+    12fa:	0451      	tadd	r1, sl
+    12fc:	a008      	tmovs	r0, #8
+    12fe:	a201      	tmovs	r2, #1
+    1300:	97ff 9dfe 	tjl	f00 <swire_write_bytes>
+    1304:	97ff 9f6a 	tjl	11dc <_espi_busy>
+    1308:	ee04      	tsubs	r4, r0, #0
+    130a:	c0f2      	tjeq.n	12f2 <espi_wr_rd+0xd2>
+    130c:	2838      	tloadrh	r0, [r7, #0]
+    130e:	a800      	tcmp	r0, #0
+    1310:	c0a2      	tjeq.n	1258 <espi_wr_rd+0x38>
+    1312:	87a8      	tj.n	1266 <espi_wr_rd+0x46>
+    1314:	a500      	tmovs	r5, #0
+    1316:	87ef      	tj.n	12f8 <espi_wr_rd+0xd8>
+    1318:	a403      	tmovs	r4, #3
+    131a:	879a      	tj.n	1252 <espi_wr_rd+0x32>
+    131c:	a008      	tmovs	r0, #8
+    131e:	0651      	tmov	r1, sl
+    1320:	ec32      	tadds	r2, r6, #0
+    1322:	97ff 9e5b 	tjl	fdc <swire_fifo_write>
+    1326:	8791      	tj.n	124c <espi_wr_rd+0x2c>
+    1328:	0084326a 	taddeq	r3, r4, sl, ror #4
+    132c:	00843268 	taddeq	r3, r4, r8, ror #4
+
+00001330 <crcInit>:
+crcInit():
+    1330:	6570      	tpush	{r4, r5, r6, lr}
+    1332:	0c11      	tloadr	r4, [pc, #68]	; (1378 <crcInit+0x48>)
+    1334:	a000      	tmovs	r0, #0
+    1336:	0d11      	tloadr	r5, [pc, #68]	; (137c <crcInit+0x4c>)
+    1338:	a680      	tmovs	r6, #128	; 0x80
+    133a:	f076      	tshftls	r6, r6, #1
+    133c:	f603      	tshftls	r3, r0, #24
+    133e:	fc1b      	tshftrs	r3, r3, #16
+    1340:	a208      	tmovs	r2, #8
+    1342:	8006      	tj.n	1352 <crcInit+0x22>
+    1344:	f45b      	tshftls	r3, r3, #17
+    1346:	fc1b      	tshftrs	r3, r3, #16
+    1348:	ba01      	tsubs	r2, #1
+    134a:	f612      	tshftls	r2, r2, #24
+    134c:	fe12      	tshftrs	r2, r2, #24
+    134e:	aa00      	tcmp	r2, #0
+    1350:	c00b      	tjeq.n	136a <crcInit+0x3a>
+    1352:	f419      	tshftls	r1, r3, #16
+    1354:	a900      	tcmp	r1, #0
+    1356:	caf5      	tjge.n	1344 <crcInit+0x14>
+    1358:	f05b      	tshftls	r3, r3, #1
+    135a:	006b      	txors	r3, r5
+    135c:	f41b      	tshftls	r3, r3, #16
+    135e:	fc1b      	tshftrs	r3, r3, #16
+    1360:	ba01      	tsubs	r2, #1
+    1362:	f612      	tshftls	r2, r2, #24
+    1364:	fe12      	tshftrs	r2, r2, #24
+    1366:	aa00      	tcmp	r2, #0
+    1368:	c1f3      	tjne.n	1352 <crcInit+0x22>
+    136a:	2023      	tstorerh	r3, [r4, #0]
+    136c:	b001      	tadds	r0, #1
+    136e:	b402      	tadds	r4, #2
+    1370:	02b0      	tcmp	r0, r6
+    1372:	c1e3      	tjne.n	133c <crcInit+0xc>
+    1374:	6d70      	tpop	{r4, r5, r6, pc}
+    1376:	46c0      	tnop			; (mov r8, r8)
+    1378:	0084326c 	taddeq	r3, r4, ip, ror #4
+    137c:	ffff8005 	undefined instruction 0xffff8005
+
+00001380 <crcFast>:
+crcFast():
+    1380:	65f0      	tpush	{r4, r5, r6, r7, lr}
+    1382:	0647      	tmov	r7, r8
+    1384:	6480      	tpush	{r7}
+    1386:	068c      	tmov	ip, r1
+    1388:	a300      	tmovs	r3, #0
+    138a:	059c      	tcmp	ip, r3
+    138c:	cd2f      	tjle.n	13ee <crcFast+0x6e>
+    138e:	a700      	tmovs	r7, #0
+    1390:	0918      	tloadr	r1, [pc, #96]	; (13f4 <crcFast+0x74>)
+    1392:	0b19      	tloadr	r3, [pc, #100]	; (13f8 <crcFast+0x78>)
+    1394:	0698      	tmov	r8, r3
+    1396:	a401      	tmovs	r4, #1
+    1398:	1dc2      	tloadrb	r2, [r0, r7]
+    139a:	a307      	tmovs	r3, #7
+    139c:	a500      	tmovs	r5, #0
+    139e:	8000      	tj.n	13a2 <crcFast+0x22>
+    13a0:	f852      	tshftrs	r2, r2, #1
+    13a2:	0214      	tnand	r4, r2
+    13a4:	c002      	tjeq.n	13ac <crcFast+0x2c>
+    13a6:	ec26      	tadds	r6, r4, #0
+    13a8:	009e      	tshftls	r6, r3
+    13aa:	0335      	tors	r5, r6
+    13ac:	bb01      	tsubs	r3, #1
+    13ae:	c2f7      	tjcs.n	13a0 <crcFast+0x20>
+    13b0:	fa0b      	tshftrs	r3, r1, #8
+    13b2:	005d      	txors	r5, r3
+    13b4:	f62d      	tshftls	r5, r5, #24
+    13b6:	fded      	tshftrs	r5, r5, #23
+    13b8:	f20a      	tshftls	r2, r1, #8
+    13ba:	0643      	tmov	r3, r8
+    13bc:	1b59      	tloadrh	r1, [r3, r5]
+    13be:	004a      	txors	r2, r1
+    13c0:	f412      	tshftls	r2, r2, #16
+    13c2:	fc11      	tshftrs	r1, r2, #16
+    13c4:	b701      	tadds	r7, #1
+    13c6:	0567      	tcmp	r7, ip
+    13c8:	c1e6      	tjne.n	1398 <crcFast+0x18>
+    13ca:	ec0a      	tadds	r2, r1, #0
+    13cc:	a30f      	tmovs	r3, #15
+    13ce:	a000      	tmovs	r0, #0
+    13d0:	a101      	tmovs	r1, #1
+    13d2:	8000      	tj.n	13d6 <crcFast+0x56>
+    13d4:	f852      	tshftrs	r2, r2, #1
+    13d6:	0211      	tnand	r1, r2
+    13d8:	c002      	tjeq.n	13e0 <crcFast+0x60>
+    13da:	ec0c      	tadds	r4, r1, #0
+    13dc:	009c      	tshftls	r4, r3
+    13de:	0320      	tors	r0, r4
+    13e0:	bb01      	tsubs	r3, #1
+    13e2:	c2f7      	tjcs.n	13d4 <crcFast+0x54>
+    13e4:	f400      	tshftls	r0, r0, #16
+    13e6:	fc00      	tshftrs	r0, r0, #16
+    13e8:	6c04      	tpop	{r2}
+    13ea:	0690      	tmov	r8, r2
+    13ec:	6df0      	tpop	{r4, r5, r6, r7, pc}
+    13ee:	0a01      	tloadr	r2, [pc, #4]	; (13f4 <crcFast+0x74>)
+    13f0:	87ec      	tj.n	13cc <crcFast+0x4c>
+    13f2:	46c0      	tnop			; (mov r8, r8)
+    13f4:	0000ffff 	undefined instruction 0x0000ffff
+    13f8:	0084326c 	taddeq	r3, r4, ip, ror #4
+
+000013fc <analog_read>:
+analog_read():
+    13fc:	f600      	tshftls	r0, r0, #24
+    13fe:	fe00      	tshftrs	r0, r0, #24
+    1400:	0b06      	tloadr	r3, [pc, #24]	; (141c <analog_read+0x20>)
+    1402:	4018      	tstorerb	r0, [r3, #0]
+    1404:	0906      	tloadr	r1, [pc, #24]	; (1420 <analog_read+0x24>)
+    1406:	a340      	tmovs	r3, #64	; 0x40
+    1408:	400b      	tstorerb	r3, [r1, #0]
+    140a:	a201      	tmovs	r2, #1
+    140c:	480b      	tloadrb	r3, [r1, #0]
+    140e:	0013      	tands	r3, r2
+    1410:	c1fc      	tjne.n	140c <analog_read+0x10>
+    1412:	0a04      	tloadr	r2, [pc, #16]	; (1424 <analog_read+0x28>)
+    1414:	4810      	tloadrb	r0, [r2, #0]
+    1416:	b201      	tadds	r2, #1
+    1418:	4013      	tstorerb	r3, [r2, #0]
+    141a:	0770      	tjex	lr
+    141c:	008000b8 	tstorerheq	r0, [r0], r8
+    1420:	008000ba 	tstorerheq	r0, [r0], sl
+    1424:	008000b9 	tstorerheq	r0, [r0], r9
+
+00001428 <analog_write>:
+analog_write():
+    1428:	f600      	tshftls	r0, r0, #24
+    142a:	fe00      	tshftrs	r0, r0, #24
+    142c:	f609      	tshftls	r1, r1, #24
+    142e:	fe09      	tshftrs	r1, r1, #24
+    1430:	0b06      	tloadr	r3, [pc, #24]	; (144c <analog_write+0x24>)
+    1432:	4018      	tstorerb	r0, [r3, #0]
+    1434:	b301      	tadds	r3, #1
+    1436:	4019      	tstorerb	r1, [r3, #0]
+    1438:	0905      	tloadr	r1, [pc, #20]	; (1450 <analog_write+0x28>)
+    143a:	a360      	tmovs	r3, #96	; 0x60
+    143c:	400b      	tstorerb	r3, [r1, #0]
+    143e:	a201      	tmovs	r2, #1
+    1440:	480b      	tloadrb	r3, [r1, #0]
+    1442:	0013      	tands	r3, r2
+    1444:	c1fc      	tjne.n	1440 <analog_write+0x18>
+    1446:	0a02      	tloadr	r2, [pc, #8]	; (1450 <analog_write+0x28>)
+    1448:	4013      	tstorerb	r3, [r2, #0]
+    144a:	0770      	tjex	lr
+    144c:	008000b8 	tstorerheq	r0, [r0], r8
+    1450:	008000ba 	tstorerheq	r0, [r0], sl
+
+00001454 <sleep_us>:
+sleep_us():
+    1454:	0a03      	tloadr	r2, [pc, #12]	; (1464 <sleep_us+0x10>)
+    1456:	5811      	tloadr	r1, [r2, #0]
+    1458:	f100      	tshftls	r0, r0, #4
+    145a:	5813      	tloadr	r3, [r2, #0]
+    145c:	ea5b      	tsubs	r3, r3, r1
+    145e:	0298      	tcmp	r0, r3
+    1460:	c2fb      	tjcs.n	145a <sleep_us+0x6>
+    1462:	0770      	tjex	lr
+    1464:	00800740 	taddeq	r0, r0, r0, asr #14
+
+Disassembly of section .text:
+
+00001468 <egpio_set_output_en>:
+egpio_set_output_en():
+    1468:	6500      	tpush	{lr}
+    146a:	f400      	tshftls	r0, r0, #16
+    146c:	f202      	tshftls	r2, r0, #8
+    146e:	fe12      	tshftrs	r2, r2, #24
+    1470:	a900      	tcmp	r1, #0
+    1472:	c008      	tjeq.n	1486 <egpio_set_output_en+0x1e>
+    1474:	fe00      	tshftrs	r0, r0, #24
+    1476:	f0c0      	tshftls	r0, r0, #3
+    1478:	0b07      	tloadr	r3, [pc, #28]	; (1498 <_end_ram_code_+0x30>)
+    147a:	e8c0      	tadds	r0, r0, r3
+    147c:	03d1      	tmovns	r1, r2
+    147e:	a200      	tmovs	r2, #0
+    1480:	97ff 9e02 	tjl	1088 <swire_and_or_reg>
+    1484:	6d00      	tpop	{pc}
+    1486:	fe00      	tshftrs	r0, r0, #24
+    1488:	f0c0      	tshftls	r0, r0, #3
+    148a:	0b03      	tloadr	r3, [pc, #12]	; (1498 <_end_ram_code_+0x30>)
+    148c:	e8c0      	tadds	r0, r0, r3
+    148e:	a1ff      	tmovs	r1, #255	; 0xff
+    1490:	97ff 9dfa 	tjl	1088 <swire_and_or_reg>
+    1494:	87f6      	tj.n	1484 <egpio_set_output_en+0x1c>
+    1496:	46c0      	tnop			; (mov r8, r8)
+    1498:	00000582 	tandeq	r0, r0, r2, lsl #11
+
+0000149c <egpio_write>:
+egpio_write():
+    149c:	6500      	tpush	{lr}
+    149e:	f400      	tshftls	r0, r0, #16
+    14a0:	f202      	tshftls	r2, r0, #8
+    14a2:	fe12      	tshftrs	r2, r2, #24
+    14a4:	a900      	tcmp	r1, #0
+    14a6:	c108      	tjne.n	14ba <egpio_write+0x1e>
+    14a8:	fe00      	tshftrs	r0, r0, #24
+    14aa:	f0c0      	tshftls	r0, r0, #3
+    14ac:	0b07      	tloadr	r3, [pc, #28]	; (14cc <egpio_write+0x30>)
+    14ae:	e8c0      	tadds	r0, r0, r3
+    14b0:	03d1      	tmovns	r1, r2
+    14b2:	a200      	tmovs	r2, #0
+    14b4:	97ff 9de8 	tjl	1088 <swire_and_or_reg>
+    14b8:	6d00      	tpop	{pc}
+    14ba:	fe00      	tshftrs	r0, r0, #24
+    14bc:	f0c0      	tshftls	r0, r0, #3
+    14be:	0b03      	tloadr	r3, [pc, #12]	; (14cc <egpio_write+0x30>)
+    14c0:	e8c0      	tadds	r0, r0, r3
+    14c2:	a1ff      	tmovs	r1, #255	; 0xff
+    14c4:	97ff 9de0 	tjl	1088 <swire_and_or_reg>
+    14c8:	87f6      	tj.n	14b8 <egpio_write+0x1c>
+    14ca:	46c0      	tnop			; (mov r8, r8)
+    14cc:	00000583 	tandeq	r0, r0, r3, lsl #11
+
+000014d0 <egpio_gpio_en>:
+egpio_gpio_en():
+    14d0:	6500      	tpush	{lr}
+    14d2:	f400      	tshftls	r0, r0, #16
+    14d4:	f202      	tshftls	r2, r0, #8
+    14d6:	fe12      	tshftrs	r2, r2, #24
+    14d8:	a900      	tcmp	r1, #0
+    14da:	c108      	tjne.n	14ee <egpio_gpio_en+0x1e>
+    14dc:	fe00      	tshftrs	r0, r0, #24
+    14de:	f0c0      	tshftls	r0, r0, #3
+    14e0:	0b07      	tloadr	r3, [pc, #28]	; (1500 <egpio_gpio_en+0x30>)
+    14e2:	e8c0      	tadds	r0, r0, r3
+    14e4:	03d1      	tmovns	r1, r2
+    14e6:	a200      	tmovs	r2, #0
+    14e8:	97ff 9dce 	tjl	1088 <swire_and_or_reg>
+    14ec:	6d00      	tpop	{pc}
+    14ee:	fe00      	tshftrs	r0, r0, #24
+    14f0:	f0c0      	tshftls	r0, r0, #3
+    14f2:	0b03      	tloadr	r3, [pc, #12]	; (1500 <egpio_gpio_en+0x30>)
+    14f4:	e8c0      	tadds	r0, r0, r3
+    14f6:	a1ff      	tmovs	r1, #255	; 0xff
+    14f8:	97ff 9dc6 	tjl	1088 <swire_and_or_reg>
+    14fc:	87f6      	tj.n	14ec <egpio_gpio_en+0x1c>
+    14fe:	46c0      	tnop			; (mov r8, r8)
+    1500:	00000586 	tandeq	r0, r0, r6, lsl #11
+
+00001504 <egpio_set_input_en>:
+egpio_set_input_en():
+    1504:	6530      	tpush	{r4, r5, lr}
+    1506:	f400      	tshftls	r0, r0, #16
+    1508:	fc00      	tshftrs	r0, r0, #16
+    150a:	f602      	tshftls	r2, r0, #24
+    150c:	fe12      	tshftrs	r2, r2, #24
+    150e:	a3f0      	tmovs	r3, #240	; 0xf0
+    1510:	f11b      	tshftls	r3, r3, #4
+    1512:	0003      	tands	r3, r0
+    1514:	0d1f      	tloadr	r5, [pc, #124]	; (1594 <egpio_set_input_en+0x90>)
+    1516:	e95c      	tadds	r4, r3, r5
+    1518:	ac00      	tcmp	r4, #0
+    151a:	c001      	tjeq.n	1520 <egpio_set_input_en+0x1c>
+    151c:	ab00      	tcmp	r3, #0
+    151e:	c10a      	tjne.n	1536 <egpio_set_input_en+0x32>
+    1520:	a900      	tcmp	r1, #0
+    1522:	c11d      	tjne.n	1560 <egpio_set_input_en+0x5c>
+    1524:	fa00      	tshftrs	r0, r0, #8
+    1526:	f0c0      	tshftls	r0, r0, #3
+    1528:	0d1b      	tloadr	r5, [pc, #108]	; (1598 <egpio_set_input_en+0x94>)
+    152a:	e940      	tadds	r0, r0, r5
+    152c:	03d1      	tmovns	r1, r2
+    152e:	a200      	tmovs	r2, #0
+    1530:	97ff 9daa 	tjl	1088 <swire_and_or_reg>
+    1534:	6d30      	tpop	{r4, r5, pc}
+    1536:	a480      	tmovs	r4, #128	; 0x80
+    1538:	f0e4      	tshftls	r4, r4, #3
+    153a:	02a3      	tcmp	r3, r4
+    153c:	c0f0      	tjeq.n	1520 <egpio_set_input_en+0x1c>
+    153e:	a080      	tmovs	r0, #128	; 0x80
+    1540:	f040      	tshftls	r0, r0, #1
+    1542:	0283      	tcmp	r3, r0
+    1544:	c014      	tjeq.n	1570 <egpio_set_input_en+0x6c>
+    1546:	a480      	tmovs	r4, #128	; 0x80
+    1548:	f0a4      	tshftls	r4, r4, #2
+    154a:	a001      	tmovs	r0, #1
+    154c:	02a3      	tcmp	r3, r4
+    154e:	c1f1      	tjne.n	1534 <egpio_set_input_en+0x30>
+    1550:	a900      	tcmp	r1, #0
+    1552:	c11a      	tjne.n	158a <egpio_set_input_en+0x86>
+    1554:	03d1      	tmovns	r1, r2
+    1556:	a0c0      	tmovs	r0, #192	; 0xc0
+    1558:	a200      	tmovs	r2, #0
+    155a:	97ff 9e27 	tjl	11ac <swire_and_or_ana>
+    155e:	87e9      	tj.n	1534 <egpio_set_input_en+0x30>
+    1560:	fa00      	tshftrs	r0, r0, #8
+    1562:	f0c0      	tshftls	r0, r0, #3
+    1564:	0b0c      	tloadr	r3, [pc, #48]	; (1598 <egpio_set_input_en+0x94>)
+    1566:	e8c0      	tadds	r0, r0, r3
+    1568:	a1ff      	tmovs	r1, #255	; 0xff
+    156a:	97ff 9d8d 	tjl	1088 <swire_and_or_reg>
+    156e:	87e1      	tj.n	1534 <egpio_set_input_en+0x30>
+    1570:	a900      	tcmp	r1, #0
+    1572:	c004      	tjeq.n	157e <egpio_set_input_en+0x7a>
+    1574:	a0bd      	tmovs	r0, #189	; 0xbd
+    1576:	a1ff      	tmovs	r1, #255	; 0xff
+    1578:	97ff 9e18 	tjl	11ac <swire_and_or_ana>
+    157c:	87da      	tj.n	1534 <egpio_set_input_en+0x30>
+    157e:	03d1      	tmovns	r1, r2
+    1580:	a0bd      	tmovs	r0, #189	; 0xbd
+    1582:	a200      	tmovs	r2, #0
+    1584:	97ff 9e12 	tjl	11ac <swire_and_or_ana>
+    1588:	87d4      	tj.n	1534 <egpio_set_input_en+0x30>
+    158a:	a0c0      	tmovs	r0, #192	; 0xc0
+    158c:	a1ff      	tmovs	r1, #255	; 0xff
+    158e:	97ff 9e0d 	tjl	11ac <swire_and_or_ana>
+    1592:	87cf      	tj.n	1534 <egpio_set_input_en+0x30>
+    1594:	fffffd00 	undefined instruction 0xfffffd00
+    1598:	00000581 	tandeq	r0, r0, r1, lsl #11
+
+0000159c <egpio_set_func>:
+egpio_set_func():
+    159c:	6570      	tpush	{r4, r5, r6, lr}
+    159e:	f404      	tshftls	r4, r0, #16
+    15a0:	fc24      	tshftrs	r4, r4, #16
+    15a2:	f60d      	tshftls	r5, r1, #24
+    15a4:	fe2d      	tshftrs	r5, r5, #24
+    15a6:	ad00      	tcmp	r5, #0
+    15a8:	c03d      	tjeq.n	1626 <egpio_set_func+0x8a>
+    15aa:	a3c0      	tmovs	r3, #192	; 0xc0
+    15ac:	f05b      	tshftls	r3, r3, #1
+    15ae:	029c      	tcmp	r4, r3
+    15b0:	c020      	tjeq.n	15f4 <egpio_set_func+0x58>
+    15b2:	029c      	tcmp	r4, r3
+    15b4:	c93d      	tjls.n	1632 <egpio_set_func+0x96>
+    15b6:	a3a0      	tmovs	r3, #160	; 0xa0
+    15b8:	f09b      	tshftls	r3, r3, #2
+    15ba:	029c      	tcmp	r4, r3
+    15bc:	c100      	tjne.n	15c0 <egpio_set_func+0x24>
+    15be:	8165      	tj.n	188c <egpio_set_func+0x2f0>
+    15c0:	029c      	tcmp	r4, r3
+    15c2:	c853      	tjhi.n	166c <egpio_set_func+0xd0>
+    15c4:	a382      	tmovs	r3, #130	; 0x82
+    15c6:	f09b      	tshftls	r3, r3, #2
+    15c8:	029c      	tcmp	r4, r3
+    15ca:	c100      	tjne.n	15ce <egpio_set_func+0x32>
+    15cc:	8096      	tj.n	16fc <egpio_set_func+0x160>
+    15ce:	029c      	tcmp	r4, r3
+    15d0:	c900      	tjls.n	15d4 <egpio_set_func+0x38>
+    15d2:	8103      	tj.n	17dc <egpio_set_func+0x240>
+    15d4:	0bb8      	tloadr	r3, [pc, #736]	; (18b8 <egpio_set_func+0x31c>)
+    15d6:	029c      	tcmp	r4, r3
+    15d8:	c100      	tjne.n	15dc <egpio_set_func+0x40>
+    15da:	81d1      	tj.n	1980 <egpio_set_func+0x3e4>
+    15dc:	a381      	tmovs	r3, #129	; 0x81
+    15de:	f09b      	tshftls	r3, r3, #2
+    15e0:	029c      	tcmp	r4, r3
+    15e2:	c100      	tjne.n	15e6 <egpio_set_func+0x4a>
+    15e4:	819b      	tj.n	191e <egpio_set_func+0x382>
+    15e6:	0bb5      	tloadr	r3, [pc, #724]	; (18bc <egpio_set_func+0x320>)
+    15e8:	029c      	tcmp	r4, r3
+    15ea:	c100      	tjne.n	15ee <egpio_set_func+0x52>
+    15ec:	818c      	tj.n	1908 <egpio_set_func+0x36c>
+    15ee:	a200      	tmovs	r2, #0
+    15f0:	a1ff      	tmovs	r1, #255	; 0xff
+    15f2:	800a      	tj.n	160a <egpio_set_func+0x6e>
+    15f4:	ad09      	tcmp	r5, #9
+    15f6:	c100      	tjne.n	15fa <egpio_set_func+0x5e>
+    15f8:	821f      	tj.n	1a3a <egpio_set_func+0x49e>
+    15fa:	ad05      	tcmp	r5, #5
+    15fc:	c100      	tjne.n	1600 <egpio_set_func+0x64>
+    15fe:	8285      	tj.n	1b0c <egpio_set_func+0x570>
+    1600:	ad03      	tcmp	r5, #3
+    1602:	c100      	tjne.n	1606 <egpio_set_func+0x6a>
+    1604:	82dc      	tj.n	1bc0 <egpio_set_func+0x624>
+    1606:	a200      	tmovs	r2, #0
+    1608:	a13f      	tmovs	r1, #63	; 0x3f
+    160a:	fa23      	tshftrs	r3, r4, #8
+    160c:	f05b      	tshftls	r3, r3, #1
+    160e:	a0b5      	tmovs	r0, #181	; 0xb5
+    1610:	f0c0      	tshftls	r0, r0, #3
+    1612:	e81b      	tadds	r3, r3, r0
+    1614:	a0f0      	tmovs	r0, #240	; 0xf0
+    1616:	0020      	tands	r0, r4
+    1618:	ee46      	tsubs	r6, r0, #1
+    161a:	01b0      	tsubcs	r0, r6
+    161c:	e818      	tadds	r0, r3, r0
+    161e:	97ff 9d33 	tjl	1088 <swire_and_or_reg>
+    1622:	a800      	tcmp	r0, #0
+    1624:	c104      	tjne.n	1630 <egpio_set_func+0x94>
+    1626:	0269      	tnegs	r1, r5
+    1628:	0169      	taddcs	r1, r5
+    162a:	ec20      	tadds	r0, r4, #0
+    162c:	97ff 9f50 	tjl	14d0 <egpio_gpio_en>
+    1630:	6d70      	tpop	{r4, r5, r6, pc}
+    1632:	ac80      	tcmp	r4, #128	; 0x80
+    1634:	c100      	tjne.n	1638 <egpio_set_func+0x9c>
+    1636:	8120      	tj.n	187a <egpio_set_func+0x2de>
+    1638:	ac80      	tcmp	r4, #128	; 0x80
+    163a:	c833      	tjhi.n	16a4 <egpio_set_func+0x108>
+    163c:	ac08      	tcmp	r4, #8
+    163e:	c069      	tjeq.n	1714 <egpio_set_func+0x178>
+    1640:	ac08      	tcmp	r4, #8
+    1642:	c87f      	tjhi.n	1744 <egpio_set_func+0x1a8>
+    1644:	ac02      	tcmp	r4, #2
+    1646:	c100      	tjne.n	164a <egpio_set_func+0xae>
+    1648:	80ff      	tj.n	184a <egpio_set_func+0x2ae>
+    164a:	ac04      	tcmp	r4, #4
+    164c:	c100      	tjne.n	1650 <egpio_set_func+0xb4>
+    164e:	8126      	tj.n	189e <egpio_set_func+0x302>
+    1650:	ac01      	tcmp	r4, #1
+    1652:	c1cc      	tjne.n	15ee <egpio_set_func+0x52>
+    1654:	ad08      	tcmp	r5, #8
+    1656:	c100      	tjne.n	165a <egpio_set_func+0xbe>
+    1658:	81f2      	tj.n	1a40 <egpio_set_func+0x4a4>
+    165a:	ad1a      	tcmp	r5, #26
+    165c:	c100      	tjne.n	1660 <egpio_set_func+0xc4>
+    165e:	8219      	tj.n	1a94 <egpio_set_func+0x4f8>
+    1660:	ad03      	tcmp	r5, #3
+    1662:	c100      	tjne.n	1666 <egpio_set_func+0xca>
+    1664:	82a6      	tj.n	1bb4 <egpio_set_func+0x618>
+    1666:	a200      	tmovs	r2, #0
+    1668:	a1fc      	tmovs	r1, #252	; 0xfc
+    166a:	87ce      	tj.n	160a <egpio_set_func+0x6e>
+    166c:	a3c2      	tmovs	r3, #194	; 0xc2
+    166e:	f09b      	tshftls	r3, r3, #2
+    1670:	029c      	tcmp	r4, r3
+    1672:	c037      	tjeq.n	16e4 <egpio_set_func+0x148>
+    1674:	029c      	tcmp	r4, r3
+    1676:	c900      	tjls.n	167a <egpio_set_func+0xde>
+    1678:	8097      	tj.n	17aa <egpio_set_func+0x20e>
+    167a:	0b91      	tloadr	r3, [pc, #580]	; (18c0 <egpio_set_func+0x324>)
+    167c:	029c      	tcmp	r4, r3
+    167e:	c100      	tjne.n	1682 <egpio_set_func+0xe6>
+    1680:	813a      	tj.n	18f8 <egpio_set_func+0x35c>
+    1682:	a3c1      	tmovs	r3, #193	; 0xc1
+    1684:	f09b      	tshftls	r3, r3, #2
+    1686:	029c      	tcmp	r4, r3
+    1688:	c100      	tjne.n	168c <egpio_set_func+0xf0>
+    168a:	8129      	tj.n	18e0 <egpio_set_func+0x344>
+    168c:	0b8d      	tloadr	r3, [pc, #564]	; (18c4 <egpio_set_func+0x328>)
+    168e:	029c      	tcmp	r4, r3
+    1690:	c1ad      	tjne.n	15ee <egpio_set_func+0x52>
+    1692:	ad0c      	tcmp	r5, #12
+    1694:	c100      	tjne.n	1698 <egpio_set_func+0xfc>
+    1696:	81d6      	tj.n	1a46 <egpio_set_func+0x4aa>
+    1698:	ad03      	tcmp	r5, #3
+    169a:	c100      	tjne.n	169e <egpio_set_func+0x102>
+    169c:	8239      	tj.n	1b12 <egpio_set_func+0x576>
+    169e:	a200      	tmovs	r2, #0
+    16a0:	a1fc      	tmovs	r1, #252	; 0xfc
+    16a2:	87b2      	tj.n	160a <egpio_set_func+0x6e>
+    16a4:	a384      	tmovs	r3, #132	; 0x84
+    16a6:	f05b      	tshftls	r3, r3, #1
+    16a8:	029c      	tcmp	r4, r3
+    16aa:	c042      	tjeq.n	1732 <egpio_set_func+0x196>
+    16ac:	029c      	tcmp	r4, r3
+    16ae:	c861      	tjhi.n	1774 <egpio_set_func+0x1d8>
+    16b0:	a381      	tmovs	r3, #129	; 0x81
+    16b2:	f05b      	tshftls	r3, r3, #1
+    16b4:	029c      	tcmp	r4, r3
+    16b6:	c100      	tjne.n	16ba <egpio_set_func+0x11e>
+    16b8:	80a9      	tj.n	180e <egpio_set_func+0x272>
+    16ba:	a382      	tmovs	r3, #130	; 0x82
+    16bc:	f05b      	tshftls	r3, r3, #1
+    16be:	029c      	tcmp	r4, r3
+    16c0:	c100      	tjne.n	16c4 <egpio_set_func+0x128>
+    16c2:	80b9      	tj.n	1838 <egpio_set_func+0x29c>
+    16c4:	0b80      	tloadr	r3, [pc, #512]	; (18c8 <egpio_set_func+0x32c>)
+    16c6:	029c      	tcmp	r4, r3
+    16c8:	c000      	tjeq.n	16cc <egpio_set_func+0x130>
+    16ca:	8790      	tj.n	15ee <egpio_set_func+0x52>
+    16cc:	ad17      	tcmp	r5, #23
+    16ce:	c100      	tjne.n	16d2 <egpio_set_func+0x136>
+    16d0:	81ad      	tj.n	1a2e <egpio_set_func+0x492>
+    16d2:	ad03      	tcmp	r5, #3
+    16d4:	c100      	tjne.n	16d8 <egpio_set_func+0x13c>
+    16d6:	81e0      	tj.n	1a9a <egpio_set_func+0x4fe>
+    16d8:	ad0d      	tcmp	r5, #13
+    16da:	c100      	tjne.n	16de <egpio_set_func+0x142>
+    16dc:	826d      	tj.n	1bba <egpio_set_func+0x61e>
+    16de:	a200      	tmovs	r2, #0
+    16e0:	a1fc      	tmovs	r1, #252	; 0xfc
+    16e2:	8792      	tj.n	160a <egpio_set_func+0x6e>
+    16e4:	ad1b      	tcmp	r5, #27
+    16e6:	c100      	tjne.n	16ea <egpio_set_func+0x14e>
+    16e8:	81b0      	tj.n	1a4c <egpio_set_func+0x4b0>
+    16ea:	ad06      	tcmp	r5, #6
+    16ec:	c100      	tjne.n	16f0 <egpio_set_func+0x154>
+    16ee:	81d7      	tj.n	1aa0 <egpio_set_func+0x504>
+    16f0:	ad03      	tcmp	r5, #3
+    16f2:	c100      	tjne.n	16f6 <egpio_set_func+0x15a>
+    16f4:	8267      	tj.n	1bc6 <egpio_set_func+0x62a>
+    16f6:	a200      	tmovs	r2, #0
+    16f8:	a13f      	tmovs	r1, #63	; 0x3f
+    16fa:	8786      	tj.n	160a <egpio_set_func+0x6e>
+    16fc:	ad15      	tcmp	r5, #21
+    16fe:	c100      	tjne.n	1702 <egpio_set_func+0x166>
+    1700:	8183      	tj.n	1a0a <egpio_set_func+0x46e>
+    1702:	ad03      	tcmp	r5, #3
+    1704:	c100      	tjne.n	1708 <egpio_set_func+0x16c>
+    1706:	820a      	tj.n	1b1e <egpio_set_func+0x582>
+    1708:	ad04      	tcmp	r5, #4
+    170a:	c100      	tjne.n	170e <egpio_set_func+0x172>
+    170c:	8246      	tj.n	1b9c <egpio_set_func+0x600>
+    170e:	a200      	tmovs	r2, #0
+    1710:	a13f      	tmovs	r1, #63	; 0x3f
+    1712:	877a      	tj.n	160a <egpio_set_func+0x6e>
+    1714:	ef2b      	tsubs	r3, r5, #4
+    1716:	f61b      	tshftls	r3, r3, #24
+    1718:	fe1b      	tshftrs	r3, r3, #24
+    171a:	ab01      	tcmp	r3, #1
+    171c:	c800      	tjhi.n	1720 <egpio_set_func+0x184>
+    171e:	81b3      	tj.n	1a88 <egpio_set_func+0x4ec>
+    1720:	ad03      	tcmp	r5, #3
+    1722:	c100      	tjne.n	1726 <egpio_set_func+0x18a>
+    1724:	81b3      	tj.n	1a8e <egpio_set_func+0x4f2>
+    1726:	ad15      	tcmp	r5, #21
+    1728:	c100      	tjne.n	172c <egpio_set_func+0x190>
+    172a:	823a      	tj.n	1ba2 <egpio_set_func+0x606>
+    172c:	a200      	tmovs	r2, #0
+    172e:	a13f      	tmovs	r1, #63	; 0x3f
+    1730:	876b      	tj.n	160a <egpio_set_func+0x6e>
+    1732:	ad1a      	tcmp	r5, #26
+    1734:	c100      	tjne.n	1738 <egpio_set_func+0x19c>
+    1736:	818c      	tj.n	1a52 <egpio_set_func+0x4b6>
+    1738:	ad03      	tcmp	r5, #3
+    173a:	c100      	tjne.n	173e <egpio_set_func+0x1a2>
+    173c:	81b3      	tj.n	1aa6 <egpio_set_func+0x50a>
+    173e:	a200      	tmovs	r2, #0
+    1740:	a13f      	tmovs	r1, #63	; 0x3f
+    1742:	8762      	tj.n	160a <egpio_set_func+0x6e>
+    1744:	ac20      	tcmp	r4, #32
+    1746:	c100      	tjne.n	174a <egpio_set_func+0x1ae>
+    1748:	80c0      	tj.n	18cc <egpio_set_func+0x330>
+    174a:	ac40      	tcmp	r4, #64	; 0x40
+    174c:	c100      	tjne.n	1750 <egpio_set_func+0x1b4>
+    174e:	80bd      	tj.n	18cc <egpio_set_func+0x330>
+    1750:	ac10      	tcmp	r4, #16
+    1752:	c000      	tjeq.n	1756 <egpio_set_func+0x1ba>
+    1754:	874b      	tj.n	15ee <egpio_set_func+0x52>
+    1756:	ef2b      	tsubs	r3, r5, #4
+    1758:	f61b      	tshftls	r3, r3, #24
+    175a:	fe1b      	tshftrs	r3, r3, #24
+    175c:	ab01      	tcmp	r3, #1
+    175e:	c800      	tjhi.n	1762 <egpio_set_func+0x1c6>
+    1760:	818c      	tj.n	1a7c <egpio_set_func+0x4e0>
+    1762:	ad03      	tcmp	r5, #3
+    1764:	c100      	tjne.n	1768 <egpio_set_func+0x1cc>
+    1766:	81cb      	tj.n	1b00 <egpio_set_func+0x564>
+    1768:	ad16      	tcmp	r5, #22
+    176a:	c100      	tjne.n	176e <egpio_set_func+0x1d2>
+    176c:	81f2      	tj.n	1b54 <egpio_set_func+0x5b8>
+    176e:	a200      	tmovs	r2, #0
+    1770:	a1fc      	tmovs	r1, #252	; 0xfc
+    1772:	874a      	tj.n	160a <egpio_set_func+0x6e>
+    1774:	a390      	tmovs	r3, #144	; 0x90
+    1776:	f05b      	tshftls	r3, r3, #1
+    1778:	029c      	tcmp	r4, r3
+    177a:	c100      	tjne.n	177e <egpio_set_func+0x1e2>
+    177c:	80f4      	tj.n	1968 <egpio_set_func+0x3cc>
+    177e:	a3a0      	tmovs	r3, #160	; 0xa0
+    1780:	f05b      	tshftls	r3, r3, #1
+    1782:	029c      	tcmp	r4, r3
+    1784:	c100      	tjne.n	1788 <egpio_set_func+0x1ec>
+    1786:	80d5      	tj.n	1934 <egpio_set_func+0x398>
+    1788:	a388      	tmovs	r3, #136	; 0x88
+    178a:	f05b      	tshftls	r3, r3, #1
+    178c:	029c      	tcmp	r4, r3
+    178e:	c000      	tjeq.n	1792 <egpio_set_func+0x1f6>
+    1790:	872d      	tj.n	15ee <egpio_set_func+0x52>
+    1792:	ad09      	tcmp	r5, #9
+    1794:	c100      	tjne.n	1798 <egpio_set_func+0x1fc>
+    1796:	8123      	tj.n	19e0 <egpio_set_func+0x444>
+    1798:	ad18      	tcmp	r5, #24
+    179a:	c100      	tjne.n	179e <egpio_set_func+0x202>
+    179c:	81a4      	tj.n	1ae8 <egpio_set_func+0x54c>
+    179e:	ad0c      	tcmp	r5, #12
+    17a0:	c100      	tjne.n	17a4 <egpio_set_func+0x208>
+    17a2:	81e3      	tj.n	1b6c <egpio_set_func+0x5d0>
+    17a4:	a200      	tmovs	r2, #0
+    17a6:	a1fc      	tmovs	r1, #252	; 0xfc
+    17a8:	872f      	tj.n	160a <egpio_set_func+0x6e>
+    17aa:	a3c8      	tmovs	r3, #200	; 0xc8
+    17ac:	f09b      	tshftls	r3, r3, #2
+    17ae:	029c      	tcmp	r4, r3
+    17b0:	c100      	tjne.n	17b4 <egpio_set_func+0x218>
+    17b2:	80cd      	tj.n	1950 <egpio_set_func+0x3b4>
+    17b4:	029c      	tcmp	r4, r3
+    17b6:	c900      	tjls.n	17ba <egpio_set_func+0x21e>
+    17b8:	80ed      	tj.n	1996 <egpio_set_func+0x3fa>
+    17ba:	a3c4      	tmovs	r3, #196	; 0xc4
+    17bc:	f09b      	tshftls	r3, r3, #2
+    17be:	029c      	tcmp	r4, r3
+    17c0:	c000      	tjeq.n	17c4 <egpio_set_func+0x228>
+    17c2:	8714      	tj.n	15ee <egpio_set_func+0x52>
+    17c4:	ad02      	tcmp	r5, #2
+    17c6:	c100      	tjne.n	17ca <egpio_set_func+0x22e>
+    17c8:	8113      	tj.n	19f2 <egpio_set_func+0x456>
+    17ca:	ad06      	tcmp	r5, #6
+    17cc:	c100      	tjne.n	17d0 <egpio_set_func+0x234>
+    17ce:	8191      	tj.n	1af4 <egpio_set_func+0x558>
+    17d0:	ad1c      	tcmp	r5, #28
+    17d2:	c100      	tjne.n	17d6 <egpio_set_func+0x23a>
+    17d4:	81dc      	tj.n	1b90 <egpio_set_func+0x5f4>
+    17d6:	a200      	tmovs	r2, #0
+    17d8:	a1fc      	tmovs	r1, #252	; 0xfc
+    17da:	8716      	tj.n	160a <egpio_set_func+0x6e>
+    17dc:	a388      	tmovs	r3, #136	; 0x88
+    17de:	f09b      	tshftls	r3, r3, #2
+    17e0:	029c      	tcmp	r4, r3
+    17e2:	c03e      	tjeq.n	1862 <egpio_set_func+0x2c6>
+    17e4:	a390      	tmovs	r3, #144	; 0x90
+    17e6:	f09b      	tshftls	r3, r3, #2
+    17e8:	029c      	tcmp	r4, r3
+    17ea:	c01c      	tjeq.n	1826 <egpio_set_func+0x28a>
+    17ec:	a384      	tmovs	r3, #132	; 0x84
+    17ee:	f09b      	tshftls	r3, r3, #2
+    17f0:	029c      	tcmp	r4, r3
+    17f2:	c000      	tjeq.n	17f6 <egpio_set_func+0x25a>
+    17f4:	86fb      	tj.n	15ee <egpio_set_func+0x52>
+    17f6:	ad16      	tcmp	r5, #22
+    17f8:	c100      	tjne.n	17fc <egpio_set_func+0x260>
+    17fa:	8112      	tj.n	1a22 <egpio_set_func+0x486>
+    17fc:	ad03      	tcmp	r5, #3
+    17fe:	c100      	tjne.n	1802 <egpio_set_func+0x266>
+    1800:	8199      	tj.n	1b36 <egpio_set_func+0x59a>
+    1802:	ad1a      	tcmp	r5, #26
+    1804:	c100      	tjne.n	1808 <egpio_set_func+0x26c>
+    1806:	819c      	tj.n	1b42 <egpio_set_func+0x5a6>
+    1808:	a200      	tmovs	r2, #0
+    180a:	a1fc      	tmovs	r1, #252	; 0xfc
+    180c:	86fd      	tj.n	160a <egpio_set_func+0x6e>
+    180e:	ad18      	tcmp	r5, #24
+    1810:	c100      	tjne.n	1814 <egpio_set_func+0x278>
+    1812:	810f      	tj.n	1a34 <egpio_set_func+0x498>
+    1814:	ad03      	tcmp	r5, #3
+    1816:	c100      	tjne.n	181a <egpio_set_func+0x27e>
+    1818:	8175      	tj.n	1b06 <egpio_set_func+0x56a>
+    181a:	ad0d      	tcmp	r5, #13
+    181c:	c100      	tjne.n	1820 <egpio_set_func+0x284>
+    181e:	819f      	tj.n	1b60 <egpio_set_func+0x5c4>
+    1820:	a200      	tmovs	r2, #0
+    1822:	a1f3      	tmovs	r1, #243	; 0xf3
+    1824:	86f1      	tj.n	160a <egpio_set_func+0x6e>
+    1826:	ad0d      	tcmp	r5, #13
+    1828:	c100      	tjne.n	182c <egpio_set_func+0x290>
+    182a:	80fd      	tj.n	1a28 <egpio_set_func+0x48c>
+    182c:	ad1e      	tcmp	r5, #30
+    182e:	c100      	tjne.n	1832 <egpio_set_func+0x296>
+    1830:	8163      	tj.n	1afa <egpio_set_func+0x55e>
+    1832:	a200      	tmovs	r2, #0
+    1834:	a1cf      	tmovs	r1, #207	; 0xcf
+    1836:	86e8      	tj.n	160a <egpio_set_func+0x6e>
+    1838:	ad19      	tcmp	r5, #25
+    183a:	c100      	tjne.n	183e <egpio_set_func+0x2a2>
+    183c:	80e8      	tj.n	1a10 <egpio_set_func+0x474>
+    183e:	ad03      	tcmp	r5, #3
+    1840:	c100      	tjne.n	1844 <egpio_set_func+0x2a8>
+    1842:	816f      	tj.n	1b24 <egpio_set_func+0x588>
+    1844:	a200      	tmovs	r2, #0
+    1846:	a1cf      	tmovs	r1, #207	; 0xcf
+    1848:	86df      	tj.n	160a <egpio_set_func+0x6e>
+    184a:	ad08      	tcmp	r5, #8
+    184c:	c100      	tjne.n	1850 <egpio_set_func+0x2b4>
+    184e:	80d9      	tj.n	1a04 <egpio_set_func+0x468>
+    1850:	ad03      	tcmp	r5, #3
+    1852:	c100      	tjne.n	1856 <egpio_set_func+0x2ba>
+    1854:	8160      	tj.n	1b18 <egpio_set_func+0x57c>
+    1856:	ad06      	tcmp	r5, #6
+    1858:	c100      	tjne.n	185c <egpio_set_func+0x2c0>
+    185a:	8184      	tj.n	1b66 <egpio_set_func+0x5ca>
+    185c:	a200      	tmovs	r2, #0
+    185e:	a1f3      	tmovs	r1, #243	; 0xf3
+    1860:	86d3      	tj.n	160a <egpio_set_func+0x6e>
+    1862:	ad1d      	tcmp	r5, #29
+    1864:	c100      	tjne.n	1868 <egpio_set_func+0x2cc>
+    1866:	80d6      	tj.n	1a16 <egpio_set_func+0x47a>
+    1868:	ad03      	tcmp	r5, #3
+    186a:	c100      	tjne.n	186e <egpio_set_func+0x2d2>
+    186c:	815d      	tj.n	1b2a <egpio_set_func+0x58e>
+    186e:	ad0d      	tcmp	r5, #13
+    1870:	c100      	tjne.n	1874 <egpio_set_func+0x2d8>
+    1872:	8172      	tj.n	1b5a <egpio_set_func+0x5be>
+    1874:	a200      	tmovs	r2, #0
+    1876:	a1f3      	tmovs	r1, #243	; 0xf3
+    1878:	86c7      	tj.n	160a <egpio_set_func+0x6e>
+    187a:	ad02      	tcmp	r5, #2
+    187c:	c100      	tjne.n	1880 <egpio_set_func+0x2e4>
+    187e:	80cd      	tj.n	1a1c <egpio_set_func+0x480>
+    1880:	ad03      	tcmp	r5, #3
+    1882:	c100      	tjne.n	1886 <egpio_set_func+0x2ea>
+    1884:	8154      	tj.n	1b30 <egpio_set_func+0x594>
+    1886:	a200      	tmovs	r2, #0
+    1888:	a13f      	tmovs	r1, #63	; 0x3f
+    188a:	86be      	tj.n	160a <egpio_set_func+0x6e>
+    188c:	ad0d      	tcmp	r5, #13
+    188e:	c100      	tjne.n	1892 <egpio_set_func+0x2f6>
+    1890:	80e2      	tj.n	1a58 <egpio_set_func+0x4bc>
+    1892:	ad1f      	tcmp	r5, #31
+    1894:	c100      	tjne.n	1898 <egpio_set_func+0x2fc>
+    1896:	8109      	tj.n	1aac <egpio_set_func+0x510>
+    1898:	a200      	tmovs	r2, #0
+    189a:	a13f      	tmovs	r1, #63	; 0x3f
+    189c:	86b5      	tj.n	160a <egpio_set_func+0x6e>
+    189e:	ad05      	tcmp	r5, #5
+    18a0:	c100      	tjne.n	18a4 <egpio_set_func+0x308>
+    18a2:	80e2      	tj.n	1a6a <egpio_set_func+0x4ce>
+    18a4:	ad03      	tcmp	r5, #3
+    18a6:	c100      	tjne.n	18aa <egpio_set_func+0x30e>
+    18a8:	810f      	tj.n	1aca <egpio_set_func+0x52e>
+    18aa:	ad14      	tcmp	r5, #20
+    18ac:	c100      	tjne.n	18b0 <egpio_set_func+0x314>
+    18ae:	814b      	tj.n	1b48 <egpio_set_func+0x5ac>
+    18b0:	a200      	tmovs	r2, #0
+    18b2:	a1cf      	tmovs	r1, #207	; 0xcf
+    18b4:	86a9      	tj.n	160a <egpio_set_func+0x6e>
+    18b6:	46c0      	tnop			; (mov r8, r8)
+    18b8:	00000202 	tandeq	r0, r0, r2, lsl #4
+    18bc:	00000201 	tandeq	r0, r0, r1, lsl #4
+    18c0:	00000302 	tandeq	r0, r0, r2, lsl #6
+    18c4:	00000301 	tandeq	r0, r0, r1, lsl #6
+    18c8:	00000101 	tandeq	r0, r0, r1, lsl #2
+    18cc:	ec20      	tadds	r0, r4, #0
+    18ce:	a101      	tmovs	r1, #1
+    18d0:	97ff 9e18 	tjl	1504 <egpio_set_input_en>
+    18d4:	a800      	tcmp	r0, #0
+    18d6:	c000      	tjeq.n	18da <egpio_set_func+0x33e>
+    18d8:	86aa      	tj.n	1630 <egpio_set_func+0x94>
+    18da:	a200      	tmovs	r2, #0
+    18dc:	a1ff      	tmovs	r1, #255	; 0xff
+    18de:	8694      	tj.n	160a <egpio_set_func+0x6e>
+    18e0:	ad05      	tcmp	r5, #5
+    18e2:	c100      	tjne.n	18e6 <egpio_set_func+0x34a>
+    18e4:	80bb      	tj.n	1a5e <egpio_set_func+0x4c2>
+    18e6:	ad06      	tcmp	r5, #6
+    18e8:	c100      	tjne.n	18ec <egpio_set_func+0x350>
+    18ea:	80e2      	tj.n	1ab2 <egpio_set_func+0x516>
+    18ec:	ad17      	tcmp	r5, #23
+    18ee:	c100      	tjne.n	18f2 <egpio_set_func+0x356>
+    18f0:	813f      	tj.n	1b72 <egpio_set_func+0x5d6>
+    18f2:	a200      	tmovs	r2, #0
+    18f4:	a1cf      	tmovs	r1, #207	; 0xcf
+    18f6:	8688      	tj.n	160a <egpio_set_func+0x6e>
+    18f8:	ad0c      	tcmp	r5, #12
+    18fa:	c074      	tjeq.n	19e6 <egpio_set_func+0x44a>
+    18fc:	ad03      	tcmp	r5, #3
+    18fe:	c100      	tjne.n	1902 <egpio_set_func+0x366>
+    1900:	80f5      	tj.n	1aee <egpio_set_func+0x552>
+    1902:	a200      	tmovs	r2, #0
+    1904:	a1f3      	tmovs	r1, #243	; 0xf3
+    1906:	8680      	tj.n	160a <egpio_set_func+0x6e>
+    1908:	ad04      	tcmp	r5, #4
+    190a:	c066      	tjeq.n	19da <egpio_set_func+0x43e>
+    190c:	ad1e      	tcmp	r5, #30
+    190e:	c100      	tjne.n	1912 <egpio_set_func+0x376>
+    1910:	80e7      	tj.n	1ae2 <egpio_set_func+0x546>
+    1912:	ad03      	tcmp	r5, #3
+    1914:	c100      	tjne.n	1918 <egpio_set_func+0x37c>
+    1916:	8147      	tj.n	1ba8 <egpio_set_func+0x60c>
+    1918:	a200      	tmovs	r2, #0
+    191a:	a1fc      	tmovs	r1, #252	; 0xfc
+    191c:	8675      	tj.n	160a <egpio_set_func+0x6e>
+    191e:	ad14      	tcmp	r5, #20
+    1920:	c06a      	tjeq.n	19f8 <egpio_set_func+0x45c>
+    1922:	ad03      	tcmp	r5, #3
+    1924:	c100      	tjne.n	1928 <egpio_set_func+0x38c>
+    1926:	80d6      	tj.n	1ad6 <egpio_set_func+0x53a>
+    1928:	ad04      	tcmp	r5, #4
+    192a:	c100      	tjne.n	192e <egpio_set_func+0x392>
+    192c:	812a      	tj.n	1b84 <egpio_set_func+0x5e8>
+    192e:	a200      	tmovs	r2, #0
+    1930:	a1cf      	tmovs	r1, #207	; 0xcf
+    1932:	866a      	tj.n	160a <egpio_set_func+0x6e>
+    1934:	ad09      	tcmp	r5, #9
+    1936:	c059      	tjeq.n	19ec <egpio_set_func+0x450>
+    1938:	ef2b      	tsubs	r3, r5, #4
+    193a:	f61b      	tshftls	r3, r3, #24
+    193c:	fe1b      	tshftrs	r3, r3, #24
+    193e:	ab01      	tcmp	r3, #1
+    1940:	c800      	tjhi.n	1944 <egpio_set_func+0x3a8>
+    1942:	80fb      	tj.n	1b3c <egpio_set_func+0x5a0>
+    1944:	ad03      	tcmp	r5, #3
+    1946:	c100      	tjne.n	194a <egpio_set_func+0x3ae>
+    1948:	8116      	tj.n	1b78 <egpio_set_func+0x5dc>
+    194a:	a200      	tmovs	r2, #0
+    194c:	a1cf      	tmovs	r1, #207	; 0xcf
+    194e:	865c      	tj.n	160a <egpio_set_func+0x6e>
+    1950:	ad14      	tcmp	r5, #20
+    1952:	c100      	tjne.n	1956 <egpio_set_func+0x3ba>
+    1954:	8086      	tj.n	1a64 <egpio_set_func+0x4c8>
+    1956:	ad0c      	tcmp	r5, #12
+    1958:	c100      	tjne.n	195c <egpio_set_func+0x3c0>
+    195a:	80b3      	tj.n	1ac4 <egpio_set_func+0x528>
+    195c:	ad1a      	tcmp	r5, #26
+    195e:	c100      	tjne.n	1962 <egpio_set_func+0x3c6>
+    1960:	8113      	tj.n	1b8a <egpio_set_func+0x5ee>
+    1962:	a200      	tmovs	r2, #0
+    1964:	a1f3      	tmovs	r1, #243	; 0xf3
+    1966:	8650      	tj.n	160a <egpio_set_func+0x6e>
+    1968:	ad09      	tcmp	r5, #9
+    196a:	c100      	tjne.n	196e <egpio_set_func+0x3d2>
+    196c:	8080      	tj.n	1a70 <egpio_set_func+0x4d4>
+    196e:	ad19      	tcmp	r5, #25
+    1970:	c100      	tjne.n	1974 <egpio_set_func+0x3d8>
+    1972:	80a1      	tj.n	1ab8 <egpio_set_func+0x51c>
+    1974:	ad0c      	tcmp	r5, #12
+    1976:	c100      	tjne.n	197a <egpio_set_func+0x3de>
+    1978:	810d      	tj.n	1b96 <egpio_set_func+0x5fa>
+    197a:	a200      	tmovs	r2, #0
+    197c:	a1f3      	tmovs	r1, #243	; 0xf3
+    197e:	8644      	tj.n	160a <egpio_set_func+0x6e>
+    1980:	ad04      	tcmp	r5, #4
+    1982:	c078      	tjeq.n	1a76 <egpio_set_func+0x4da>
+    1984:	ad1b      	tcmp	r5, #27
+    1986:	c100      	tjne.n	198a <egpio_set_func+0x3ee>
+    1988:	8099      	tj.n	1abe <egpio_set_func+0x522>
+    198a:	ad14      	tcmp	r5, #20
+    198c:	c100      	tjne.n	1990 <egpio_set_func+0x3f4>
+    198e:	80f6      	tj.n	1b7e <egpio_set_func+0x5e2>
+    1990:	a200      	tmovs	r2, #0
+    1992:	a1f3      	tmovs	r1, #243	; 0xf3
+    1994:	8639      	tj.n	160a <egpio_set_func+0x6e>
+    1996:	a3d0      	tmovs	r3, #208	; 0xd0
+    1998:	f09b      	tshftls	r3, r3, #2
+    199a:	029c      	tcmp	r4, r3
+    199c:	c012      	tjeq.n	19c4 <egpio_set_func+0x428>
+    199e:	a3e0      	tmovs	r3, #224	; 0xe0
+    19a0:	f09b      	tshftls	r3, r3, #2
+    19a2:	029c      	tcmp	r4, r3
+    19a4:	c000      	tjeq.n	19a8 <egpio_set_func+0x40c>
+    19a6:	8622      	tj.n	15ee <egpio_set_func+0x52>
+    19a8:	ef2b      	tsubs	r3, r5, #4
+    19aa:	f61b      	tshftls	r3, r3, #24
+    19ac:	fe1b      	tshftrs	r3, r3, #24
+    19ae:	ab01      	tcmp	r3, #1
+    19b0:	c967      	tjls.n	1a82 <egpio_set_func+0x4e6>
+    19b2:	ad06      	tcmp	r5, #6
+    19b4:	c100      	tjne.n	19b8 <egpio_set_func+0x41c>
+    19b6:	808b      	tj.n	1ad0 <egpio_set_func+0x534>
+    19b8:	ad03      	tcmp	r5, #3
+    19ba:	c100      	tjne.n	19be <egpio_set_func+0x422>
+    19bc:	80f7      	tj.n	1bae <egpio_set_func+0x612>
+    19be:	a200      	tmovs	r2, #0
+    19c0:	a13f      	tmovs	r1, #63	; 0x3f
+    19c2:	8622      	tj.n	160a <egpio_set_func+0x6e>
+    19c4:	ad05      	tcmp	r5, #5
+    19c6:	c01a      	tjeq.n	19fe <egpio_set_func+0x462>
+    19c8:	ad03      	tcmp	r5, #3
+    19ca:	c100      	tjne.n	19ce <egpio_set_func+0x432>
+    19cc:	8086      	tj.n	1adc <egpio_set_func+0x540>
+    19ce:	ad0d      	tcmp	r5, #13
+    19d0:	c100      	tjne.n	19d4 <egpio_set_func+0x438>
+    19d2:	80bc      	tj.n	1b4e <egpio_set_func+0x5b2>
+    19d4:	a200      	tmovs	r2, #0
+    19d6:	a1cf      	tmovs	r1, #207	; 0xcf
+    19d8:	8617      	tj.n	160a <egpio_set_func+0x6e>
+    19da:	a200      	tmovs	r2, #0
+    19dc:	a1fc      	tmovs	r1, #252	; 0xfc
+    19de:	8614      	tj.n	160a <egpio_set_func+0x6e>
+    19e0:	a200      	tmovs	r2, #0
+    19e2:	a1fc      	tmovs	r1, #252	; 0xfc
+    19e4:	8611      	tj.n	160a <egpio_set_func+0x6e>
+    19e6:	a204      	tmovs	r2, #4
+    19e8:	a1f3      	tmovs	r1, #243	; 0xf3
+    19ea:	860e      	tj.n	160a <egpio_set_func+0x6e>
+    19ec:	a200      	tmovs	r2, #0
+    19ee:	a1cf      	tmovs	r1, #207	; 0xcf
+    19f0:	860b      	tj.n	160a <egpio_set_func+0x6e>
+    19f2:	a200      	tmovs	r2, #0
+    19f4:	a1fc      	tmovs	r1, #252	; 0xfc
+    19f6:	8608      	tj.n	160a <egpio_set_func+0x6e>
+    19f8:	a200      	tmovs	r2, #0
+    19fa:	a1cf      	tmovs	r1, #207	; 0xcf
+    19fc:	8605      	tj.n	160a <egpio_set_func+0x6e>
+    19fe:	a200      	tmovs	r2, #0
+    1a00:	a1cf      	tmovs	r1, #207	; 0xcf
+    1a02:	8602      	tj.n	160a <egpio_set_func+0x6e>
+    1a04:	a200      	tmovs	r2, #0
+    1a06:	a1f3      	tmovs	r1, #243	; 0xf3
+    1a08:	85ff      	tj.n	160a <egpio_set_func+0x6e>
+    1a0a:	a200      	tmovs	r2, #0
+    1a0c:	a13f      	tmovs	r1, #63	; 0x3f
+    1a0e:	85fc      	tj.n	160a <egpio_set_func+0x6e>
+    1a10:	a200      	tmovs	r2, #0
+    1a12:	a1cf      	tmovs	r1, #207	; 0xcf
+    1a14:	85f9      	tj.n	160a <egpio_set_func+0x6e>
+    1a16:	a200      	tmovs	r2, #0
+    1a18:	a1f3      	tmovs	r1, #243	; 0xf3
+    1a1a:	85f6      	tj.n	160a <egpio_set_func+0x6e>
+    1a1c:	a200      	tmovs	r2, #0
+    1a1e:	a13f      	tmovs	r1, #63	; 0x3f
+    1a20:	85f3      	tj.n	160a <egpio_set_func+0x6e>
+    1a22:	a200      	tmovs	r2, #0
+    1a24:	a1fc      	tmovs	r1, #252	; 0xfc
+    1a26:	85f0      	tj.n	160a <egpio_set_func+0x6e>
+    1a28:	a210      	tmovs	r2, #16
+    1a2a:	a1cf      	tmovs	r1, #207	; 0xcf
+    1a2c:	85ed      	tj.n	160a <egpio_set_func+0x6e>
+    1a2e:	a200      	tmovs	r2, #0
+    1a30:	a1fc      	tmovs	r1, #252	; 0xfc
+    1a32:	85ea      	tj.n	160a <egpio_set_func+0x6e>
+    1a34:	a200      	tmovs	r2, #0
+    1a36:	a1f3      	tmovs	r1, #243	; 0xf3
+    1a38:	85e7      	tj.n	160a <egpio_set_func+0x6e>
+    1a3a:	a200      	tmovs	r2, #0
+    1a3c:	a13f      	tmovs	r1, #63	; 0x3f
+    1a3e:	85e4      	tj.n	160a <egpio_set_func+0x6e>
+    1a40:	a200      	tmovs	r2, #0
+    1a42:	a1fc      	tmovs	r1, #252	; 0xfc
+    1a44:	85e1      	tj.n	160a <egpio_set_func+0x6e>
+    1a46:	a201      	tmovs	r2, #1
+    1a48:	a1fc      	tmovs	r1, #252	; 0xfc
+    1a4a:	85de      	tj.n	160a <egpio_set_func+0x6e>
+    1a4c:	a200      	tmovs	r2, #0
+    1a4e:	a13f      	tmovs	r1, #63	; 0x3f
+    1a50:	85db      	tj.n	160a <egpio_set_func+0x6e>
+    1a52:	a200      	tmovs	r2, #0
+    1a54:	a13f      	tmovs	r1, #63	; 0x3f
+    1a56:	85d8      	tj.n	160a <egpio_set_func+0x6e>
+    1a58:	a240      	tmovs	r2, #64	; 0x40
+    1a5a:	a13f      	tmovs	r1, #63	; 0x3f
+    1a5c:	85d5      	tj.n	160a <egpio_set_func+0x6e>
+    1a5e:	a200      	tmovs	r2, #0
+    1a60:	a1cf      	tmovs	r1, #207	; 0xcf
+    1a62:	85d2      	tj.n	160a <egpio_set_func+0x6e>
+    1a64:	a200      	tmovs	r2, #0
+    1a66:	a1f3      	tmovs	r1, #243	; 0xf3
+    1a68:	85cf      	tj.n	160a <egpio_set_func+0x6e>
+    1a6a:	a200      	tmovs	r2, #0
+    1a6c:	a1cf      	tmovs	r1, #207	; 0xcf
+    1a6e:	85cc      	tj.n	160a <egpio_set_func+0x6e>
+    1a70:	a200      	tmovs	r2, #0
+    1a72:	a1f3      	tmovs	r1, #243	; 0xf3
+    1a74:	85c9      	tj.n	160a <egpio_set_func+0x6e>
+    1a76:	a200      	tmovs	r2, #0
+    1a78:	a1f3      	tmovs	r1, #243	; 0xf3
+    1a7a:	85c6      	tj.n	160a <egpio_set_func+0x6e>
+    1a7c:	a200      	tmovs	r2, #0
+    1a7e:	a1fc      	tmovs	r1, #252	; 0xfc
+    1a80:	85c3      	tj.n	160a <egpio_set_func+0x6e>
+    1a82:	a200      	tmovs	r2, #0
+    1a84:	a13f      	tmovs	r1, #63	; 0x3f
+    1a86:	85c0      	tj.n	160a <egpio_set_func+0x6e>
+    1a88:	a200      	tmovs	r2, #0
+    1a8a:	a13f      	tmovs	r1, #63	; 0x3f
+    1a8c:	85bd      	tj.n	160a <egpio_set_func+0x6e>
+    1a8e:	a240      	tmovs	r2, #64	; 0x40
+    1a90:	a13f      	tmovs	r1, #63	; 0x3f
+    1a92:	85ba      	tj.n	160a <egpio_set_func+0x6e>
+    1a94:	a201      	tmovs	r2, #1
+    1a96:	a1fc      	tmovs	r1, #252	; 0xfc
+    1a98:	85b7      	tj.n	160a <egpio_set_func+0x6e>
+    1a9a:	a201      	tmovs	r2, #1
+    1a9c:	a1fc      	tmovs	r1, #252	; 0xfc
+    1a9e:	85b4      	tj.n	160a <egpio_set_func+0x6e>
+    1aa0:	a240      	tmovs	r2, #64	; 0x40
+    1aa2:	a13f      	tmovs	r1, #63	; 0x3f
+    1aa4:	85b1      	tj.n	160a <egpio_set_func+0x6e>
+    1aa6:	a240      	tmovs	r2, #64	; 0x40
+    1aa8:	a13f      	tmovs	r1, #63	; 0x3f
+    1aaa:	85ae      	tj.n	160a <egpio_set_func+0x6e>
+    1aac:	a280      	tmovs	r2, #128	; 0x80
+    1aae:	a13f      	tmovs	r1, #63	; 0x3f
+    1ab0:	85ab      	tj.n	160a <egpio_set_func+0x6e>
+    1ab2:	a210      	tmovs	r2, #16
+    1ab4:	a1cf      	tmovs	r1, #207	; 0xcf
+    1ab6:	85a8      	tj.n	160a <egpio_set_func+0x6e>
+    1ab8:	a204      	tmovs	r2, #4
+    1aba:	a1f3      	tmovs	r1, #243	; 0xf3
+    1abc:	85a5      	tj.n	160a <egpio_set_func+0x6e>
+    1abe:	a204      	tmovs	r2, #4
+    1ac0:	a1f3      	tmovs	r1, #243	; 0xf3
+    1ac2:	85a2      	tj.n	160a <egpio_set_func+0x6e>
+    1ac4:	a204      	tmovs	r2, #4
+    1ac6:	a1f3      	tmovs	r1, #243	; 0xf3
+    1ac8:	859f      	tj.n	160a <egpio_set_func+0x6e>
+    1aca:	a210      	tmovs	r2, #16
+    1acc:	a1cf      	tmovs	r1, #207	; 0xcf
+    1ace:	859c      	tj.n	160a <egpio_set_func+0x6e>
+    1ad0:	a240      	tmovs	r2, #64	; 0x40
+    1ad2:	a13f      	tmovs	r1, #63	; 0x3f
+    1ad4:	8599      	tj.n	160a <egpio_set_func+0x6e>
+    1ad6:	a210      	tmovs	r2, #16
+    1ad8:	a1cf      	tmovs	r1, #207	; 0xcf
+    1ada:	8596      	tj.n	160a <egpio_set_func+0x6e>
+    1adc:	a210      	tmovs	r2, #16
+    1ade:	a1cf      	tmovs	r1, #207	; 0xcf
+    1ae0:	8593      	tj.n	160a <egpio_set_func+0x6e>
+    1ae2:	a201      	tmovs	r2, #1
+    1ae4:	a1fc      	tmovs	r1, #252	; 0xfc
+    1ae6:	8590      	tj.n	160a <egpio_set_func+0x6e>
+    1ae8:	a201      	tmovs	r2, #1
+    1aea:	a1fc      	tmovs	r1, #252	; 0xfc
+    1aec:	858d      	tj.n	160a <egpio_set_func+0x6e>
+    1aee:	a208      	tmovs	r2, #8
+    1af0:	a1f3      	tmovs	r1, #243	; 0xf3
+    1af2:	858a      	tj.n	160a <egpio_set_func+0x6e>
+    1af4:	a201      	tmovs	r2, #1
+    1af6:	a1fc      	tmovs	r1, #252	; 0xfc
+    1af8:	8587      	tj.n	160a <egpio_set_func+0x6e>
+    1afa:	a220      	tmovs	r2, #32
+    1afc:	a1cf      	tmovs	r1, #207	; 0xcf
+    1afe:	8584      	tj.n	160a <egpio_set_func+0x6e>
+    1b00:	a201      	tmovs	r2, #1
+    1b02:	a1fc      	tmovs	r1, #252	; 0xfc
+    1b04:	8581      	tj.n	160a <egpio_set_func+0x6e>
+    1b06:	a204      	tmovs	r2, #4
+    1b08:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b0a:	857e      	tj.n	160a <egpio_set_func+0x6e>
+    1b0c:	a240      	tmovs	r2, #64	; 0x40
+    1b0e:	a13f      	tmovs	r1, #63	; 0x3f
+    1b10:	857b      	tj.n	160a <egpio_set_func+0x6e>
+    1b12:	a202      	tmovs	r2, #2
+    1b14:	a1fc      	tmovs	r1, #252	; 0xfc
+    1b16:	8578      	tj.n	160a <egpio_set_func+0x6e>
+    1b18:	a204      	tmovs	r2, #4
+    1b1a:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b1c:	8575      	tj.n	160a <egpio_set_func+0x6e>
+    1b1e:	a240      	tmovs	r2, #64	; 0x40
+    1b20:	a13f      	tmovs	r1, #63	; 0x3f
+    1b22:	8572      	tj.n	160a <egpio_set_func+0x6e>
+    1b24:	a210      	tmovs	r2, #16
+    1b26:	a1cf      	tmovs	r1, #207	; 0xcf
+    1b28:	856f      	tj.n	160a <egpio_set_func+0x6e>
+    1b2a:	a204      	tmovs	r2, #4
+    1b2c:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b2e:	856c      	tj.n	160a <egpio_set_func+0x6e>
+    1b30:	a240      	tmovs	r2, #64	; 0x40
+    1b32:	a13f      	tmovs	r1, #63	; 0x3f
+    1b34:	8569      	tj.n	160a <egpio_set_func+0x6e>
+    1b36:	a201      	tmovs	r2, #1
+    1b38:	a1fc      	tmovs	r1, #252	; 0xfc
+    1b3a:	8566      	tj.n	160a <egpio_set_func+0x6e>
+    1b3c:	a210      	tmovs	r2, #16
+    1b3e:	a1cf      	tmovs	r1, #207	; 0xcf
+    1b40:	8563      	tj.n	160a <egpio_set_func+0x6e>
+    1b42:	a202      	tmovs	r2, #2
+    1b44:	a1fc      	tmovs	r1, #252	; 0xfc
+    1b46:	8560      	tj.n	160a <egpio_set_func+0x6e>
+    1b48:	a220      	tmovs	r2, #32
+    1b4a:	a1cf      	tmovs	r1, #207	; 0xcf
+    1b4c:	855d      	tj.n	160a <egpio_set_func+0x6e>
+    1b4e:	a220      	tmovs	r2, #32
+    1b50:	a1cf      	tmovs	r1, #207	; 0xcf
+    1b52:	855a      	tj.n	160a <egpio_set_func+0x6e>
+    1b54:	a202      	tmovs	r2, #2
+    1b56:	a1fc      	tmovs	r1, #252	; 0xfc
+    1b58:	8557      	tj.n	160a <egpio_set_func+0x6e>
+    1b5a:	a208      	tmovs	r2, #8
+    1b5c:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b5e:	8554      	tj.n	160a <egpio_set_func+0x6e>
+    1b60:	a208      	tmovs	r2, #8
+    1b62:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b64:	8551      	tj.n	160a <egpio_set_func+0x6e>
+    1b66:	a208      	tmovs	r2, #8
+    1b68:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b6a:	854e      	tj.n	160a <egpio_set_func+0x6e>
+    1b6c:	a202      	tmovs	r2, #2
+    1b6e:	a1fc      	tmovs	r1, #252	; 0xfc
+    1b70:	854b      	tj.n	160a <egpio_set_func+0x6e>
+    1b72:	a220      	tmovs	r2, #32
+    1b74:	a1cf      	tmovs	r1, #207	; 0xcf
+    1b76:	8548      	tj.n	160a <egpio_set_func+0x6e>
+    1b78:	a220      	tmovs	r2, #32
+    1b7a:	a1cf      	tmovs	r1, #207	; 0xcf
+    1b7c:	8545      	tj.n	160a <egpio_set_func+0x6e>
+    1b7e:	a208      	tmovs	r2, #8
+    1b80:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b82:	8542      	tj.n	160a <egpio_set_func+0x6e>
+    1b84:	a220      	tmovs	r2, #32
+    1b86:	a1cf      	tmovs	r1, #207	; 0xcf
+    1b88:	853f      	tj.n	160a <egpio_set_func+0x6e>
+    1b8a:	a208      	tmovs	r2, #8
+    1b8c:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b8e:	853c      	tj.n	160a <egpio_set_func+0x6e>
+    1b90:	a202      	tmovs	r2, #2
+    1b92:	a1fc      	tmovs	r1, #252	; 0xfc
+    1b94:	8539      	tj.n	160a <egpio_set_func+0x6e>
+    1b96:	a208      	tmovs	r2, #8
+    1b98:	a1f3      	tmovs	r1, #243	; 0xf3
+    1b9a:	8536      	tj.n	160a <egpio_set_func+0x6e>
+    1b9c:	a280      	tmovs	r2, #128	; 0x80
+    1b9e:	a13f      	tmovs	r1, #63	; 0x3f
+    1ba0:	8533      	tj.n	160a <egpio_set_func+0x6e>
+    1ba2:	a280      	tmovs	r2, #128	; 0x80
+    1ba4:	a13f      	tmovs	r1, #63	; 0x3f
+    1ba6:	8530      	tj.n	160a <egpio_set_func+0x6e>
+    1ba8:	a202      	tmovs	r2, #2
+    1baa:	a1fc      	tmovs	r1, #252	; 0xfc
+    1bac:	852d      	tj.n	160a <egpio_set_func+0x6e>
+    1bae:	a280      	tmovs	r2, #128	; 0x80
+    1bb0:	a13f      	tmovs	r1, #63	; 0x3f
+    1bb2:	852a      	tj.n	160a <egpio_set_func+0x6e>
+    1bb4:	a202      	tmovs	r2, #2
+    1bb6:	a1fc      	tmovs	r1, #252	; 0xfc
+    1bb8:	8527      	tj.n	160a <egpio_set_func+0x6e>
+    1bba:	a202      	tmovs	r2, #2
+    1bbc:	a1fc      	tmovs	r1, #252	; 0xfc
+    1bbe:	8524      	tj.n	160a <egpio_set_func+0x6e>
+    1bc0:	a280      	tmovs	r2, #128	; 0x80
+    1bc2:	a13f      	tmovs	r1, #63	; 0x3f
+    1bc4:	8521      	tj.n	160a <egpio_set_func+0x6e>
+    1bc6:	a280      	tmovs	r2, #128	; 0x80
+    1bc8:	a13f      	tmovs	r1, #63	; 0x3f
+    1bca:	851e      	tj.n	160a <egpio_set_func+0x6e>
+
+00001bcc <egpio_set_up_down_resistor>:
+egpio_set_up_down_resistor():
+    1bcc:	6530      	tpush	{r4, r5, lr}
+    1bce:	f400      	tshftls	r0, r0, #16
+    1bd0:	fc04      	tshftrs	r4, r0, #16
+    1bd2:	a311      	tmovs	r3, #17
+    1bd4:	0223      	tnand	r3, r4
+    1bd6:	c120      	tjne.n	1c1a <egpio_set_up_down_resistor+0x4e>
+    1bd8:	a322      	tmovs	r3, #34	; 0x22
+    1bda:	0223      	tnand	r3, r4
+    1bdc:	c013      	tjeq.n	1c06 <egpio_set_up_down_resistor+0x3a>
+    1bde:	a502      	tmovs	r5, #2
+    1be0:	a3f3      	tmovs	r3, #243	; 0xf3
+    1be2:	fa22      	tshftrs	r2, r4, #8
+    1be4:	f052      	tshftls	r2, r2, #1
+    1be6:	a0f0      	tmovs	r0, #240	; 0xf0
+    1be8:	0004      	tands	r4, r0
+    1bea:	ee60      	tsubs	r0, r4, #1
+    1bec:	0184      	tsubcs	r4, r0
+    1bee:	e910      	tadds	r0, r2, r4
+    1bf0:	b00e      	tadds	r0, #14
+    1bf2:	f600      	tshftls	r0, r0, #24
+    1bf4:	fe00      	tshftrs	r0, r0, #24
+    1bf6:	a203      	tmovs	r2, #3
+    1bf8:	0011      	tands	r1, r2
+    1bfa:	ec0a      	tadds	r2, r1, #0
+    1bfc:	00aa      	tshftls	r2, r5
+    1bfe:	ec19      	tadds	r1, r3, #0
+    1c00:	97ff 9ad4 	tjl	11ac <swire_and_or_ana>
+    1c04:	6d30      	tpop	{r4, r5, pc}
+    1c06:	a344      	tmovs	r3, #68	; 0x44
+    1c08:	0223      	tnand	r3, r4
+    1c0a:	c109      	tjne.n	1c20 <egpio_set_up_down_resistor+0x54>
+    1c0c:	a001      	tmovs	r0, #1
+    1c0e:	a388      	tmovs	r3, #136	; 0x88
+    1c10:	0223      	tnand	r3, r4
+    1c12:	c0f7      	tjeq.n	1c04 <egpio_set_up_down_resistor+0x38>
+    1c14:	a506      	tmovs	r5, #6
+    1c16:	a33f      	tmovs	r3, #63	; 0x3f
+    1c18:	87e3      	tj.n	1be2 <egpio_set_up_down_resistor+0x16>
+    1c1a:	a500      	tmovs	r5, #0
+    1c1c:	a3fc      	tmovs	r3, #252	; 0xfc
+    1c1e:	87e0      	tj.n	1be2 <egpio_set_up_down_resistor+0x16>
+    1c20:	a504      	tmovs	r5, #4
+    1c22:	a3cf      	tmovs	r3, #207	; 0xcf
+    1c24:	87dd      	tj.n	1be2 <egpio_set_up_down_resistor+0x16>
+    1c26:	46c0      	tnop			; (mov r8, r8)
+
+00001c28 <egpio_init>:
+egpio_init():
+    1c28:	65f0      	tpush	{r4, r5, r6, r7, lr}
+    1c2a:	ec16      	tadds	r6, r2, #0
+    1c2c:	ec1f      	tadds	r7, r3, #0
+    1c2e:	f404      	tshftls	r4, r0, #16
+    1c30:	fc24      	tshftrs	r4, r4, #16
+    1c32:	f60d      	tshftls	r5, r1, #24
+    1c34:	fe2d      	tshftrs	r5, r5, #24
+    1c36:	ec20      	tadds	r0, r4, #0
+    1c38:	3905      	tloadr	r1, [sp, #20]
+    1c3a:	97ff 9c2f 	tjl	149c <egpio_write>
+    1c3e:	a800      	tcmp	r0, #0
+    1c40:	c000      	tjeq.n	1c44 <egpio_init+0x1c>
+    1c42:	6df0      	tpop	{r4, r5, r6, r7, pc}
+    1c44:	ec20      	tadds	r0, r4, #0
+    1c46:	ec29      	tadds	r1, r5, #0
+    1c48:	97ff 9ca8 	tjl	159c <egpio_set_func>
+    1c4c:	a800      	tcmp	r0, #0
+    1c4e:	c1f8      	tjne.n	1c42 <egpio_init+0x1a>
+    1c50:	ec20      	tadds	r0, r4, #0
+    1c52:	ec31      	tadds	r1, r6, #0
+    1c54:	97ff 9c56 	tjl	1504 <egpio_set_input_en>
+    1c58:	a800      	tcmp	r0, #0
+    1c5a:	c1f2      	tjne.n	1c42 <egpio_init+0x1a>
+    1c5c:	ec20      	tadds	r0, r4, #0
+    1c5e:	ec39      	tadds	r1, r7, #0
+    1c60:	97ff 9c02 	tjl	1468 <egpio_set_output_en>
+    1c64:	87ed      	tj.n	1c42 <egpio_init+0x1a>
+    1c66:	46c0      	tnop			; (mov r8, r8)
+
+00001c68 <espi_init>:
+espi_init():
+    1c68:	6530      	tpush	{r4, r5, lr}
+    1c6a:	6082      	tsub	sp, #8
+    1c6c:	ec04      	tadds	r4, r0, #0
+    1c6e:	a063      	tmovs	r0, #99	; 0x63
+    1c70:	a1ff      	tmovs	r1, #255	; 0xff
+    1c72:	a201      	tmovs	r2, #1
+    1c74:	97ff 9a08 	tjl	1088 <swire_and_or_reg>
+    1c78:	a800      	tcmp	r0, #0
+    1c7a:	c001      	tjeq.n	1c80 <espi_init+0x18>
+    1c7c:	6002      	tadd	sp, #8
+    1c7e:	6d30      	tpop	{r4, r5, pc}
+    1c80:	4862      	tloadrb	r2, [r4, #1]
+    1c82:	0b54      	tloadr	r3, [pc, #336]	; (1dd4 <espi_init+0x16c>)
+    1c84:	401a      	tstorerb	r2, [r3, #0]
+    1c86:	4862      	tloadrb	r2, [r4, #1]
+    1c88:	f212      	tshftls	r2, r2, #8
+    1c8a:	48a3      	tloadrb	r3, [r4, #2]
+    1c8c:	f41b      	tshftls	r3, r3, #16
+    1c8e:	0313      	tors	r3, r2
+    1c90:	0a51      	tloadr	r2, [pc, #324]	; (1dd8 <espi_init+0x170>)
+    1c92:	0313      	tors	r3, r2
+    1c94:	0d51      	tloadr	r5, [pc, #324]	; (1ddc <espi_init+0x174>)
+    1c96:	4922      	tloadrb	r2, [r4, #4]
+    1c98:	f212      	tshftls	r2, r2, #8
+    1c9a:	48e1      	tloadrb	r1, [r4, #3]
+    1c9c:	030a      	tors	r2, r1
+    1c9e:	202a      	tstorerh	r2, [r5, #0]
+    1ca0:	f39b      	tshftls	r3, r3, #14
+    1ca2:	fb9b      	tshftrs	r3, r3, #14
+    1ca4:	3301      	tstorer	r3, [sp, #4]
+    1ca6:	a009      	tmovs	r0, #9
+    1ca8:	7901      	tadd	r1, sp, #4
+    1caa:	a203      	tmovs	r2, #3
+    1cac:	97ff 9928 	tjl	f00 <swire_write_bytes>
+    1cb0:	4823      	tloadrb	r3, [r4, #0]
+    1cb2:	ab00      	tcmp	r3, #0
+    1cb4:	c044      	tjeq.n	1d40 <espi_init+0xd8>
+    1cb6:	084a      	tloadr	r0, [pc, #296]	; (1de0 <espi_init+0x178>)
+    1cb8:	a131      	tmovs	r1, #49	; 0x31
+    1cba:	0249      	tnegs	r1, r1
+    1cbc:	a2c0      	tmovs	r2, #192	; 0xc0
+    1cbe:	97ff 99e3 	tjl	1088 <swire_and_or_reg>
+    1cc2:	a800      	tcmp	r0, #0
+    1cc4:	c1da      	tjne.n	1c7c <espi_init+0x14>
+    1cc6:	0847      	tloadr	r0, [pc, #284]	; (1de4 <espi_init+0x17c>)
+    1cc8:	a1c4      	tmovs	r1, #196	; 0xc4
+    1cca:	0249      	tnegs	r1, r1
+    1ccc:	a20c      	tmovs	r2, #12
+    1cce:	97ff 99db 	tjl	1088 <swire_and_or_reg>
+    1cd2:	a800      	tcmp	r0, #0
+    1cd4:	c1d2      	tjne.n	1c7c <espi_init+0x14>
+    1cd6:	0844      	tloadr	r0, [pc, #272]	; (1de8 <espi_init+0x180>)
+    1cd8:	a1c1      	tmovs	r1, #193	; 0xc1
+    1cda:	0249      	tnegs	r1, r1
+    1cdc:	a200      	tmovs	r2, #0
+    1cde:	97ff 99d3 	tjl	1088 <swire_and_or_reg>
+    1ce2:	a800      	tcmp	r0, #0
+    1ce4:	c1ca      	tjne.n	1c7c <espi_init+0x14>
+    1ce6:	0841      	tloadr	r0, [pc, #260]	; (1dec <espi_init+0x184>)
+    1ce8:	a1a1      	tmovs	r1, #161	; 0xa1
+    1cea:	0249      	tnegs	r1, r1
+    1cec:	a250      	tmovs	r2, #80	; 0x50
+    1cee:	97ff 99cb 	tjl	1088 <swire_and_or_reg>
+    1cf2:	a800      	tcmp	r0, #0
+    1cf4:	c1c2      	tjne.n	1c7c <espi_init+0x14>
+    1cf6:	a0bd      	tmovs	r0, #189	; 0xbd
+    1cf8:	a1ff      	tmovs	r1, #255	; 0xff
+    1cfa:	a240      	tmovs	r2, #64	; 0x40
+    1cfc:	97ff 9a56 	tjl	11ac <swire_and_or_ana>
+    1d00:	a800      	tcmp	r0, #0
+    1d02:	c1bb      	tjne.n	1c7c <espi_init+0x14>
+    1d04:	282b      	tloadrh	r3, [r5, #0]
+    1d06:	ab00      	tcmp	r3, #0
+    1d08:	c157      	tjne.n	1dba <espi_init+0x152>
+    1d0a:	0839      	tloadr	r0, [pc, #228]	; (1df0 <espi_init+0x188>)
+    1d0c:	a131      	tmovs	r1, #49	; 0x31
+    1d0e:	0249      	tnegs	r1, r1
+    1d10:	a200      	tmovs	r2, #0
+    1d12:	97ff 99b9 	tjl	1088 <swire_and_or_reg>
+    1d16:	a800      	tcmp	r0, #0
+    1d18:	c1b0      	tjne.n	1c7c <espi_init+0x14>
+    1d1a:	0836      	tloadr	r0, [pc, #216]	; (1df4 <espi_init+0x18c>)
+    1d1c:	a105      	tmovs	r1, #5
+    1d1e:	0249      	tnegs	r1, r1
+    1d20:	a200      	tmovs	r2, #0
+    1d22:	97ff 99b1 	tjl	1088 <swire_and_or_reg>
+    1d26:	a800      	tcmp	r0, #0
+    1d28:	c1a8      	tjne.n	1c7c <espi_init+0x14>
+    1d2a:	282b      	tloadrh	r3, [r5, #0]
+    1d2c:	ab00      	tcmp	r3, #0
+    1d2e:	c0a5      	tjeq.n	1c7c <espi_init+0x14>
+    1d30:	a201      	tmovs	r2, #1
+    1d32:	3200      	tstorer	r2, [sp, #0]
+    1d34:	ec18      	tadds	r0, r3, #0
+    1d36:	a100      	tmovs	r1, #0
+    1d38:	a301      	tmovs	r3, #1
+    1d3a:	97ff 9f75 	tjl	1c28 <egpio_init>
+    1d3e:	879d      	tj.n	1c7c <espi_init+0x14>
+    1d40:	0827      	tloadr	r0, [pc, #156]	; (1de0 <espi_init+0x178>)
+    1d42:	a141      	tmovs	r1, #65	; 0x41
+    1d44:	0249      	tnegs	r1, r1
+    1d46:	a2b0      	tmovs	r2, #176	; 0xb0
+    1d48:	97ff 999e 	tjl	1088 <swire_and_or_reg>
+    1d4c:	a800      	tcmp	r0, #0
+    1d4e:	c000      	tjeq.n	1d52 <espi_init+0xea>
+    1d50:	8794      	tj.n	1c7c <espi_init+0x14>
+    1d52:	0824      	tloadr	r0, [pc, #144]	; (1de4 <espi_init+0x17c>)
+    1d54:	a13d      	tmovs	r1, #61	; 0x3d
+    1d56:	0249      	tnegs	r1, r1
+    1d58:	a203      	tmovs	r2, #3
+    1d5a:	97ff 9995 	tjl	1088 <swire_and_or_reg>
+    1d5e:	a800      	tcmp	r0, #0
+    1d60:	c000      	tjeq.n	1d64 <espi_init+0xfc>
+    1d62:	878b      	tj.n	1c7c <espi_init+0x14>
+    1d64:	a0b5      	tmovs	r0, #181	; 0xb5
+    1d66:	f0c0      	tshftls	r0, r0, #3
+    1d68:	a1f1      	tmovs	r1, #241	; 0xf1
+    1d6a:	0249      	tnegs	r1, r1
+    1d6c:	a200      	tmovs	r2, #0
+    1d6e:	97ff 998b 	tjl	1088 <swire_and_or_reg>
+    1d72:	a800      	tcmp	r0, #0
+    1d74:	c000      	tjeq.n	1d78 <espi_init+0x110>
+    1d76:	8781      	tj.n	1c7c <espi_init+0x14>
+    1d78:	081f      	tloadr	r0, [pc, #124]	; (1df8 <espi_init+0x190>)
+    1d7a:	a104      	tmovs	r1, #4
+    1d7c:	0249      	tnegs	r1, r1
+    1d7e:	a200      	tmovs	r2, #0
+    1d80:	97ff 9982 	tjl	1088 <swire_and_or_reg>
+    1d84:	a800      	tcmp	r0, #0
+    1d86:	c000      	tjeq.n	1d8a <espi_init+0x122>
+    1d88:	8778      	tj.n	1c7c <espi_init+0x14>
+    1d8a:	081c      	tloadr	r0, [pc, #112]	; (1dfc <espi_init+0x194>)
+    1d8c:	a1ff      	tmovs	r1, #255	; 0xff
+    1d8e:	a208      	tmovs	r2, #8
+    1d90:	97ff 997a 	tjl	1088 <swire_and_or_reg>
+    1d94:	a800      	tcmp	r0, #0
+    1d96:	c000      	tjeq.n	1d9a <espi_init+0x132>
+    1d98:	8770      	tj.n	1c7c <espi_init+0x14>
+    1d9a:	282b      	tloadrh	r3, [r5, #0]
+    1d9c:	ab00      	tcmp	r3, #0
+    1d9e:	c112      	tjne.n	1dc6 <espi_init+0x15e>
+    1da0:	0811      	tloadr	r0, [pc, #68]	; (1de8 <espi_init+0x180>)
+    1da2:	a131      	tmovs	r1, #49	; 0x31
+    1da4:	0249      	tnegs	r1, r1
+    1da6:	a200      	tmovs	r2, #0
+    1da8:	97ff 996e 	tjl	1088 <swire_and_or_reg>
+    1dac:	0811      	tloadr	r0, [pc, #68]	; (1df4 <espi_init+0x18c>)
+    1dae:	a141      	tmovs	r1, #65	; 0x41
+    1db0:	0249      	tnegs	r1, r1
+    1db2:	a200      	tmovs	r2, #0
+    1db4:	97ff 9968 	tjl	1088 <swire_and_or_reg>
+    1db8:	87b5      	tj.n	1d26 <espi_init+0xbe>
+    1dba:	080e      	tloadr	r0, [pc, #56]	; (1df4 <espi_init+0x18c>)
+    1dbc:	a1ff      	tmovs	r1, #255	; 0xff
+    1dbe:	a204      	tmovs	r2, #4
+    1dc0:	97ff 9962 	tjl	1088 <swire_and_or_reg>
+    1dc4:	87af      	tj.n	1d26 <espi_init+0xbe>
+    1dc6:	080b      	tloadr	r0, [pc, #44]	; (1df4 <espi_init+0x18c>)
+    1dc8:	a1ff      	tmovs	r1, #255	; 0xff
+    1dca:	a240      	tmovs	r2, #64	; 0x40
+    1dcc:	97ff 995c 	tjl	1088 <swire_and_or_reg>
+    1dd0:	87a9      	tj.n	1d26 <espi_init+0xbe>
+    1dd2:	46c0      	tnop			; (mov r8, r8)
+    1dd4:	00843268 	taddeq	r3, r4, r8, ror #4
+    1dd8:	00008003 	tandeq	r8, r0, r3
+    1ddc:	0084326a 	taddeq	r3, r4, sl, ror #4
+    1de0:	000005b6 	undefined instruction 0x000005b6
+    1de4:	000005b7 	undefined instruction 0x000005b7
+    1de8:	000005af 	tandeq	r0, r0, pc, lsr #11
+    1dec:	000005ab 	tandeq	r0, r0, fp, lsr #11
+    1df0:	000005ae 	tandeq	r0, r0, lr, lsr #11
+    1df4:	0000059e 	tmuleq	r0, lr, r5
+    1df8:	000005a9 	tandeq	r0, r0, r9, lsr #11
+    1dfc:	00000581 	tandeq	r0, r0, r1, lsl #11
+
+Disassembly of section .rodata:
+
+00001e00 <.rodata>:
+    1e00:	00000b40 	tandeq	r0, r0, r0, asr #22
+    1e04:	00000972 	tandeq	r0, r0, r2, ror r9
+    1e08:	00000942 	tandeq	r0, r0, r2, asr #18
+    1e0c:	00000ae0 	tandeq	r0, r0, r0, ror #21
+    1e10:	00000ace 	tandeq	r0, r0, lr, asr #21
+    1e14:	00000af0 	undefined instruction 0x00000af0
+    1e18:	000008aa 	tandeq	r0, r0, sl, lsr #17
+    1e1c:	00000aa6 	tandeq	r0, r0, r6, lsr #21
+    1e20:	00000a88 	tandeq	r0, r0, r8, lsl #21
+    1e24:	00000928 	tandeq	r0, r0, r8, lsr #18
+    1e28:	000008fc 	undefined instruction 0x000008fc
+    1e2c:	000009cc 	tandeq	r0, r0, ip, asr #19
+    1e30:	000009ae 	tandeq	r0, r0, lr, lsr #19
+    1e34:	00000a06 	tandeq	r0, r0, r6, lsl #20
+    1e38:	00000870 	tandeq	r0, r0, r0, ror r8
+    1e3c:	00000860 	tandeq	r0, r0, r0, ror #16
+    1e40:	000007fa 	undefined instruction 0x000007fa
+    1e44:	0000084a 	tandeq	r0, r0, sl, asr #16
+    1e48:	000007ca 	tandeq	r0, r0, sl, asr #15
+    1e4c:	000007bc 	undefined instruction 0x000007bc
+    1e50:	00000b52 	tandeq	r0, r0, r2, asr fp
+    1e54:	00000dfc 	undefined instruction 0x00000dfc
+    1e58:	00000dba 	undefined instruction 0x00000dba
+    1e5c:	00000d4a 	tandeq	r0, r0, sl, asr #26
+    1e60:	00000ce6 	tandeq	r0, r0, r6, ror #25
+    1e64:	00000c58 	tandeq	r0, r0, r8, asr ip
+    1e68:	00000e36 	tandeq	r0, r0, r6, lsr lr
+
+Disassembly of section .data:
+
+00842800 <_start_data_>:
+_start_data_():
+  842800:	070c0f0c 	tstorereq	r0, [ip, -ip, lsl #30]
+  842804:	0507020c 	tstorereq	r0, [r7, #-524]	; 0x20c
+  842808:	0305010c 	tnandeq	r5, #3
+  84280c:	02030303 	tandeq	r0, r3, #201326592	; 0xc000000
+  842810:	00000103 	tandeq	r0, r0, r3, lsl #2
+
+00842814 <new_uart_baud>:
+  842814:	00000301 	tandeq	r0, r0, r1, lsl #6
+
+00842815 <swire_addr_len>:
+  842815:	5a000003 	tjpl	842829 <sws_pr_txb+0x5>
+
+00842818 <swire_cmd_cpu_stop>:
+  842818:	0206005a 	tandeq	r0, r6, #90	; 0x5a
+  84281c:	00000500 	tandeq	r0, r0, r0, lsl #10
+
+Disassembly of section .bss:
+
+00842820 <MCU_PROD_ID>:
+_start_bss_():
+  842820:	00000000 	tandeq	r0, r0, r0
+
+00842824 <sws_pr_txb>:
+	...
+
+00842a2a <cur_uart_baud>:
+	...
+
+00842a2b <MCU_PROD__TID>:
+	...
+
+00842a2c <flg_wait_rx>:
+  842a2c:	00000000 	tandeq	r0, r0, r0
+
+00842a30 <utxb>:
+	...
+
+00842e44 <MCU_PROD__ID>:
+  842e44:	00000000 	tandeq	r0, r0, r0
+
+00842e48 <wrsp_buf>:
+	...
+
+00842e54 <urxb>:
+	...
+
+00843268 <spi_div>:
+	...
+
+0084326a <spi_cs_pin>:
+	...
+
+0084326c <crcTable>:
+	...
+
+Disassembly of section .comment:
+
+00000000 <.comment>:
+   0:	3a434347 	tjcc	10d0d24 <_end_bss_+0x88d8b8>
+   4:	4e472820 	undefined instruction 0x4e472820
+   8:	34202955 	tstorertcc	r2, [r0], #-2389	; 0x955
+   c:	312e352e 	teqcc	lr, lr, lsr #10
+  10:	3363742d 	tcmpncc	r3, #754974720	; 0x2d000000
+  14:	2e312d32 	undefined instruction 0x2e312d32
+  18:	Address 0x00000018 is out of bounds.
+
+
+Disassembly of section .TC32.attributes:
+
+00000000 <.TC32.attributes>:
+   0:	00000f41 	tandeq	r0, r0, r1, asr #30
+   4:	61656100 	tcmpnvs	r5, r0, lsl #2
+   8:	01006962 	tnandeq	r0, r2, ror #18
+   c:	00000005 	tandeq	r0, r0, r5

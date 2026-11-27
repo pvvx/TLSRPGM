@@ -486,7 +486,10 @@ def main():
 		sys.exit(6)
 	print('------------------------------------------------')
 	if args.operation == 'rf':
-		serialPort.timeout = 1024*12/args.baud + 0.004
+		if platform.system() == "Linux":
+			serialPort.timeout = 0.15
+		else:
+			serialPort.timeout = 1024*12/args.baud + 0.004
 		print('Read Flash from 0x%06x to 0x%06x...' % (args.address, args.address+args.size))
 		print('Outfile: %s' % args.filename)
 		try:
