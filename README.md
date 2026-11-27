@@ -34,12 +34,12 @@ The firmware for the module works with all types of TLSR82xx chips via SWM-SWS c
 ```
 usage: TlsrPgm [-h] [-p PORT] [-b BAUD] [-t TRST] [-a ACT] [-z ZW] [-s] [-c]
                [-r] [-g] [-m] [-d DIV] [-o OSWS] [-u] [-w]
-               {rf,we,wf,es,ea,fsr,fsw,rs,ws,wsb,wsw,wsd,bkp,stp,ra,ro,wa,i,ds,df,da,do,dc,sws} ...
+               {rf,we,wf,es,ea,fsr,fsw,rs,ws,wsb,wsw,wsd,bkp,stp,ra,wa,esi,erf,gie,udr,egr,ro,i,ds,df,da,do,dc,sws} ...
 
-TLSR82xx TlsrPgm version 26.04.26
+TLSR82xx TlsrPgm version 27.11.26
 
 positional arguments:
-  {rf,we,wf,es,ea,fsr,fsw,rs,ws,wsb,wsw,wsd,bkp,stp,ra,ro,wa,i,ds,df,da,do,dc,sws}
+  {rf,we,wf,es,ea,fsr,fsw,rs,ws,wsb,wsw,wsd,bkp,stp,ra,wa,esi,erf,gie,udr,egr,ro,i,ds,df,da,do,dc,sws}
                         Run TlsrPgm {command} -h for additional help
     rf                  Read Flash to binary file
     we                  Write file to Flash with sectors erases
@@ -53,11 +53,16 @@ positional arguments:
     wsb                 Write byte to Swire addres
     wsw                 Write 16-bit word to Swire address
     wsd                 Write 32-bit word to Swire address
-    bkp                 Set break-point address (TLSR825x)
+    bkp                 Set break-point address (TLSR8258)
     stp                 CPU Step
     ra                  Read Analog Registers to binary file
-    ro                  Read TLSR8208 OTP to binary file
     wa                  Write file to Analog Registers
+    esi                 External SPI Init
+    erf                 Read External SPI-Flash to binary file
+    gie                 GPIO initialization on an external chip
+    udr                 Ext.GPIO set up/down resistor
+    egr                 Read All GPIO from external chip
+    ro                  Read TLSR8208 OTP to binary file
     i                   External Chip Information
     ds                  Dump Swire (Registers or SRAM)
     df                  Dump Flash
@@ -136,24 +141,25 @@ REGISTERS:
 > **Read Full Flash:** TlsrPgm.py -w -t100 -a200 -s -pCOM3 -b1500000 rf 0 0x80000 ff_512k.bin
 ```
 =======================================================
-TLSR825x TlsrPgm version 25.11.20
+TLSR82xx TlsrPgm version 18.11.26
 -------------------------------------------------------
-Open COM3, 230400 bit/s... ok
-PGM: ChipID: 0x5562 (TLSR825x), ver: 0.0.0.1
+Open COM21, 230400 bit/s... ok
+PGM: ChipID: 0x5562 (TLSR8258), ver: 0.0.0.9
 swdiv 5, addrlen 3, swbuf [5a 00 06 02 00 05], pwr On
 SWire bit rate: 0.9600 Mbits/s
-Set Speed UART PGM board 3000000 bits/s... ok
-ReOpen COM3, 3000000 bit/s... ok
+Set Speed UART PGM board 1500000 bits/s... ok
+ReOpen COM21, 1500000 bit/s... ok
 === PreProcess ========================================
-Hard reset Ext.MCU 5 ms... ok
-Activate 20 ms... ok
-CPU PC=0x000000
-CPU Stall... ok
+Hard reset Ext.MCU 100 ms... ok
+Activate 200 ms... ok
+CPU PC=0x00000000
+CPU Stop... ok
 === Process ===========================================
 Outfile: ff_512k.bin
 Read Flash from 0x000000 to 0x080000...
-                               
- Worked Time: 11.305 sec
+...                               
+Done
+ Worked Time: 13.180 sec
 ```
 
 > **Read the dump of RAM (on the fly, waiting for the SoC to exit sleep):** TlsrPgm.py -pCOM6 -b1500000 -z10 -c -g ds 0x848000 0x10
